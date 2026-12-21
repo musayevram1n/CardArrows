@@ -112,3 +112,17 @@ Heç bir əmr bloklanmadı, heç bir işdə 10 dəqiqədən çox ilişib qalmad�
 7. **Sikkə qaydasını təsdiqləyin:** tam mükafat yalnız ilk qələbədə verilir.
 8. **Telefonda:** indi iOS build-i işə salmağa dəyər (GitHub → Actions → "iOS test build").
    Ox və kart rəngləri artıq şəkil olduğu üçün telefonda boş kvadrat çıxmamalıdır.
+
+---
+
+## 22 dekabr, ikinci hissə
+
+- GDD.md yeniləndi (`a7271c5`): sikkə qaydası, öyrətmə səviyyələrinin kart sayı (6 / 8 / 10), yeni oyunçunun dərhal
+  1-ci səviyyəyə düşməsi.
+- **Ədalətli koloda** (`Core/FairStock.cs`, GDD 2.2): ilişəndə kolodadan gələn kart yolu açıq kartlardan birinə ±1
+  uyğun olur. Adi səviyyədə hər dəfə, çətin səviyyədə yalnız 3 və daha az kart qalanda; 1–2 kart qalanda həmişə.
+  Ayrıca testlər: `Tests/EditMode/FairStockTests.cs` (13 test). Hamısı birlikdə 71/71 keçir.
+- **Qalan kiçik məsələ:** İpucu həlledicisi kolodanı generatorun qurduğu kimi hesablayır, ədalətli kolodanı nəzərə
+  almır. Ona görə nadir hallarda "qələbə yolu yoxdur" deyə bilər, halbuki ədalətli koloda oyunçunu xilas edərdi.
+- **Yoxlayın:** çətin olmayan səviyyədə qəsdən ilişin və "Çək" basın: gələn kart açıq kartlardan birinə uyğun
+  olmalıdır. Son 1–2 kartda da çəkiş həmişə uyğun gəlməlidir.

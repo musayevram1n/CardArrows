@@ -39,6 +39,13 @@ Məqsəd: masadakı bütün kartları götürmək.
 ### 2.2 Masa kartı və koloda
 - Ekranın yuxarısında **masa kartı** (foundation) var.
 - Yanında **koloda** (stock): sayı məhduddur. Toxunanda növbəti kart masa kartı olur.
+- **Ədalətli koloda** (oyunçu bunu görmür, kart adi çəkiş kimi gəlir):
+  - Oyunçu **ilişəndə** (götürülə bilən kart yoxdur) kolodadan gələn kart gizli şəkildə elə seçilir ki, yolu açıq kartlardan biri ilə ±1 uyğun gəlsin (K↔A daxil).
+  - **Adi səviyyələrdə** bu hər ilişmədə işləyir; **çətin səviyyələrdə** (hər 5-ci) yalnız lövhədə 3 və daha az kart qalanda.
+  - Lövhədə **1–2 kart** qalanda növbəti çəkiş həmişə uyğun gəlir (ilişmə olmasa da, çətin səviyyədə də).
+  - Oyunçu ilişməyəndə koloda generatorun qurduğu kimi qalır.
+  - Kolodanın əsl kartı artıq açıq kartlardan birinə uyğundursa, o dəyişdirilmir; ona görə generatorun planlanmış həlli pozulmur.
+  - Seçim sabitdir: "Geri al"dan sonra yenidən çəkəndə eyni kart gəlir.
 
 ### 2.3 Hərəkət
 Oyunçu lövhədəki karta toxunur:

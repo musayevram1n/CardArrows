@@ -24,6 +24,13 @@ namespace CardArrows.Generation
         public List<FaceCard> Stock;
         public List<SolutionStep> Solution;
 
-        public GameState CreateState() { return new GameState(Board, Top, Stock); }
+        /// <summary>Every 5th level is hard (GDD 4.2); it gets the stricter fair-stock rule.</summary>
+        public bool IsHard { get { return Number % 5 == 0; } }
+
+        /// <summary>Play state with the fair-stock rule on (GDD 2.2).</summary>
+        public GameState CreateState() { return new GameState(Board, Top, Stock, GameState.StartLives, new FairStock(IsHard, Seed)); }
+
+        /// <summary>Play state with the stock exactly as generated (for tests and tools).</summary>
+        public GameState CreateRawState() { return new GameState(Board, Top, Stock); }
     }
 }

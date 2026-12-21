@@ -48,8 +48,12 @@ namespace CardArrows.Core
         readonly Stack<Snapshot> _history = new Stack<Snapshot>();
         public bool CanUndo { get { return _history.Count > 0 && Status == GameStatus.Playing; } }
 
-        public GameState(Board board, FaceCard top, IEnumerable<FaceCard> stock, int lives = StartLives)
+        /// <summary>Optional fair-stock rule; null = the stock is drawn exactly as generated.</summary>
+        public FairStock Fair { get; private set; }
+
+        public GameState(Board board, FaceCard top, IEnumerable<FaceCard> stock, int lives = StartLives, FairStock fair = null)
         {
+            Fair = fair;
             Board = board.Clone();
             Top = top;
             _stock = new List<FaceCard>(stock);
@@ -60,6 +64,7 @@ namespace CardArrows.Core
 
         GameState(GameState o)
         {
+            Fair = o.Fair;
             Board = o.Board.Clone();
             Top = o.Top;
             _stock = o._stock;          // never modified, safe to share
@@ -129,7 +134,9 @@ namespace CardArrows.Core
         {
             if (Status != GameStatus.Playing || StockCount == 0) return false;
             Push(-1, -1);
-            Top = _stock[_stockIndex++];
+            var natural = _stock[_stockIndex];
+            Top = Fair != null ? Fair.Choose(this, natural) : natural;   // decided before the index moves
+            _stockIndex++;
             UpdateStatus();
             return true;
         }
