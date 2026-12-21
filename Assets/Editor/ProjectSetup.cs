@@ -13,7 +13,7 @@ namespace CardArrows.EditorTools
     {
         // Fill in the final bundle id (e.g. "com.yourname.cardarrows") and re-run the menu item.
         // Empty = leave the current bundle id untouched.
-        const string BundleId = "";
+        const string BundleId = "com.tosu.cardarrows";
         const string ProductName = "Card Arrows";
         const string DoneKey = "CardArrows.ProjectSetup.v1";
 

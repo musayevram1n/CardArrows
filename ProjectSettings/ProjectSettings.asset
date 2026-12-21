@@ -172,6 +172,7 @@ PlayerSettings:
   applicationIdentifier:
     Android: com.DefaultCompany.urp_2d
     Standalone: com.DefaultCompany.2D-URP
+    iPhone: com.tosu.cardarrows
   buildNumber:
     Standalone: 0
     VisionOS: 0
