@@ -316,7 +316,8 @@ namespace CardArrows.UI
         /// <summary>The one-sentence lesson of tutorial levels 1-3; empty on other levels.</summary>
         string DefaultMessage()
         {
-            return _levelNumber <= 3 ? Localization.T("tutorial." + _levelNumber) : "";
+            string key = Tutorial.MessageKey(_levelNumber, _state.AnyMove(), _state.StockCount);
+            return key == null ? "" : Localization.T(key);
         }
 
         /// <summary>
@@ -335,7 +336,7 @@ namespace CardArrows.UI
                     else ShowPointer(_views[s.Y * _state.Board.Cols + s.X].Rect);
                 }
             }
-            else if (_levelNumber == 3 && !_state.AnyMove() && _state.StockCount > 0)
+            else if (Tutorial.PointAtStock(_levelNumber, _state.AnyMove(), _state.StockCount))
                 ShowPointer((RectTransform)_stockButton.transform);
         }
 
