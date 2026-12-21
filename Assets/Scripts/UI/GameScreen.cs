@@ -88,7 +88,7 @@ namespace CardArrows.UI
             var menu = UiFactory.TextButton(_root, "Menu", Vector2.zero, Vector2.zero,
                 Localization.T("ui.menu"), 36, Theme.ButtonDark, Color.white);
             UiFactory.Place((RectTransform)menu.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(20, -16), new Vector2(220, 96));
-            menu.onClick.AddListener(() => _app.ShowHome());
+            menu.onClick.AddListener(() => LeaveWithConfirm("confirm.leave", () => _app.ShowHome()));
             _hearts = new Image[GameState.StartLives];
             for (int i = 0; i < _hearts.Length; i++)
             {
@@ -103,7 +103,7 @@ namespace CardArrows.UI
             var restart = UiFactory.TextButton(_root, "Restart", Vector2.zero, Vector2.zero,
                 Localization.T("ui.restart"), 36, Theme.ButtonDark, Color.white);
             UiFactory.Place((RectTransform)restart.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -16), new Vector2(220, 96));
-            restart.onClick.AddListener(() => _app.ShowGame(_levelNumber));
+            restart.onClick.AddListener(() => LeaveWithConfirm("confirm.restart", () => _app.ShowGame(_levelNumber)));
             var coin = UiFactory.IconImage(_root, "CoinIcon", Vector2.zero, Vector2.zero, Icon.Coin, Theme.StarOn);
             UiFactory.Place(coin.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-196, -128), new Vector2(60, 60));
             _coinsText = UiFactory.Label(_root, "Coins", Vector2.zero, Vector2.zero, "", 40, Color.white, TextAnchor.MiddleLeft);
@@ -260,6 +260,19 @@ namespace CardArrows.UI
             Refresh();
         }
 
+        // ---------- leaving ----------
+
+        /// <summary>
+        /// Menu / Restart during a level: ask first if leaving would throw away progress (GDD 10);
+        /// before the first move or after the level ended, go at once.
+        /// </summary>
+        void LeaveWithConfirm(string questionKey, System.Action leave)
+        {
+            if (_state.Status != GameStatus.Playing || !_state.HasProgress) { leave(); return; }
+            if (_root.Find(ConfirmDialog.ObjectName) != null) return;
+            ConfirmDialog.Show(_app, _root, Localization.T(questionKey), leave);
+        }
+
         // ---------- end of level ----------
 
         void CheckEnd()
@@ -275,7 +288,7 @@ namespace CardArrows.UI
                 RefreshCoins();
                 _app.StartCoroutine(ShowEndPanelLater(true, text));
             }
-            else _app.StartCoroutine(ShowEndPanelLater(false, ""));
+            else _app.StartCoroutine(ShowEndPanelLater(false, Localization.T("lose.cards_left", _state.Board.Count)));
         }
 
         IEnumerator ShowEndPanelLater(bool won, string reward)

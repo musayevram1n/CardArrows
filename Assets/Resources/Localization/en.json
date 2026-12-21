@@ -239,6 +239,26 @@
     {
       "key": "msg.no_winning_move_restart",
       "value": "No winning move from here. Restart the level."
+    },
+    {
+      "key": "confirm.leave",
+      "value": "Leave the level? Your progress will be lost."
+    },
+    {
+      "key": "confirm.restart",
+      "value": "Restart the level? Your progress will be lost."
+    },
+    {
+      "key": "ui.yes",
+      "value": "Yes"
+    },
+    {
+      "key": "ui.no",
+      "value": "No"
+    },
+    {
+      "key": "lose.cards_left",
+      "value": "{0} cards left on the board"
     }
   ]
 }

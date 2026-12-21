@@ -24,6 +24,12 @@ namespace CardArrows.Core
         public FaceCard Top { get; private set; }
         public int Lives { get; private set; }
         public int LivesLost { get { return StartLives - Lives; } }
+
+        /// <summary>
+        /// True once something happened that leaving the level would throw away: a take, a draw, a joker or a lost life.
+        /// Undo does not clear it (the booster is spent). Used for the "leave level?" confirmation (GDD 10).
+        /// </summary>
+        public bool HasProgress { get; private set; }
         public GameStatus Status { get; private set; }
         public LoseReason LoseReason { get; private set; }
 
@@ -78,6 +84,7 @@ namespace CardArrows.Core
         {
             Fair = o.Fair;
             ForgiveBlocked = o.ForgiveBlocked;
+            HasProgress = o.HasProgress;
             Board = o.Board.Clone();
             Top = o.Top;
             _stock = o._stock;          // never modified, safe to share
@@ -165,7 +172,7 @@ namespace CardArrows.Core
             int bx, by;
             if (Board.FindBlocker(x, y, c.Arrow, out bx, out by))
             {
-                if (!ForgiveBlocked) Lives--;
+                if (!ForgiveBlocked) { Lives--; HasProgress = true; }
                 LastBlockerX = bx; LastBlockerY = by;
                 UpdateStatus();
                 return MoveResult.Blocked;
@@ -173,6 +180,7 @@ namespace CardArrows.Core
             if (!Top.Accepts(c.Rank)) return MoveResult.WrongRank;
 
             Push(x, y);
+            HasProgress = true;
             Board.Remove(x, y);
             Top = new FaceCard(c.Rank, c.Suit);
             UpdateStatus();
@@ -184,6 +192,7 @@ namespace CardArrows.Core
         {
             if (Status != GameStatus.Playing || StockCount == 0) return false;
             Push(-1, -1);
+            HasProgress = true;
             var natural = _stock[_stockIndex];
             Top = Fair != null ? Fair.Choose(this, natural) : natural;   // decided before the index moves
             _drawn[_stockIndex] = Top;
@@ -197,6 +206,7 @@ namespace CardArrows.Core
         {
             if (Status != GameStatus.Playing || Top.IsJoker) return false;
             Push(-1, -1);
+            HasProgress = true;
             Top = FaceCard.Joker();
             UpdateStatus();
             return true;
