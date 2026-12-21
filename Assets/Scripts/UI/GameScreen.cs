@@ -191,7 +191,8 @@ namespace CardArrows.UI
         {
             if (_state.Status != GameStatus.Playing) return;
             var boosters = _app.Boosters;
-            if (!boosters.CanAfford(t)) { SetMessage(Localization.T("msg.no_coins", Boosters.Price(t))); return; }
+            bool free = t == BoosterType.Hint && HintRules.IsFree(_app.Settings.Highlight, _state.LegalMoveCount());
+            if (!free && !boosters.CanAfford(t)) { SetMessage(Localization.T("msg.no_coins", Boosters.Price(t))); return; }
 
             switch (t)
             {
@@ -199,10 +200,10 @@ namespace CardArrows.UI
                     SolutionStep step;
                     if (HintFinder.Find(_level, _state, out step) == HintResult.NoWinningMove)
                     {
-                        SetMessage(Localization.T("msg.no_winning_move"));
+                        SetMessage(Localization.T(HintRules.NoWinningMoveKey(_levelNumber)));
                         return;
                     }
-                    boosters.TryConsume(t);
+                    if (!free) boosters.TryConsume(t);
                     if (step.IsDraw) ShowPointer((RectTransform)_stockButton.transform);
                     else ShowPointer(_views[step.Y * _state.Board.Cols + step.X].Rect);
                     SetMessage("");

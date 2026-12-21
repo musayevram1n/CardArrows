@@ -235,6 +235,10 @@
     {
       "key": "msg.blocked_tutorial",
       "value": "Oxun yolunu qırmızı kart kəsir. Əvvəlcə onu götür."
+    },
+    {
+      "key": "msg.no_winning_move_restart",
+      "value": "Qələbə yolu yoxdur. Yenidən başla."
     }
   ]
 }

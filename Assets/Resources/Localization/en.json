@@ -86,7 +86,7 @@
     },
     {
       "key": "msg.no_winning_move",
-      "value": "No winning move from here. Try Undo or restart."
+      "value": "No winning move from here. Try Undo or Restart."
     },
     {
       "key": "msg.nothing_to_undo",
@@ -235,6 +235,10 @@
     {
       "key": "msg.blocked_tutorial",
       "value": "The arrow's path is blocked by the red card. Take that one first."
+    },
+    {
+      "key": "msg.no_winning_move_restart",
+      "value": "No winning move from here. Restart the level."
     }
   ]
 }

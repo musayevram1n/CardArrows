@@ -113,6 +113,17 @@ namespace CardArrows.Core
             return r;
         }
 
+        /// <summary>Number of legal moves now: takeable cards, plus one if the stock can be drawn.</summary>
+        public int LegalMoveCount()
+        {
+            if (Status != GameStatus.Playing) return 0;
+            int n = _stockIndex < _stock.Count ? 1 : 0;
+            for (int y = 0; y < Board.Rows; y++)
+                for (int x = 0; x < Board.Cols; x++)
+                    if (CanTake(x, y)) n++;
+            return n;
+        }
+
         /// <summary>Ranks of the whole stock in draw order (already drawn ones included; see StockIndex).</summary>
         public int[] StockRanks()
         {
