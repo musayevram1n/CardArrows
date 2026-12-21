@@ -27,6 +27,9 @@ namespace CardArrows.UI
         readonly Dictionary<BoosterType, Button> _boosterButtons = new Dictionary<BoosterType, Button>();
         RectTransform _pointer;
         Coroutine _pointerAnim;
+        Coroutine _messageTimer;
+        /// <summary>A mistake message stays this long, then the normal line (tutorial lesson) comes back.</summary>
+        public const float MistakeMessageSeconds = 2f;
 
         public GameScreen(App app, int levelNumber)
         {
@@ -154,14 +157,14 @@ namespace CardArrows.UI
                     _app.StartCoroutine(Anim.FlyTo(view, _root, _topCard, () => _app.StartCoroutine(Anim.Pop(_topCard))));
                     break;
                 case MoveResult.Blocked:
-                    SetMessage(Localization.T(_state.ForgiveBlocked ? "msg.blocked_tutorial" : "msg.blocked"));
+                    SetTemporaryMessage(Localization.T(_state.ForgiveBlocked ? "msg.blocked_tutorial" : "msg.blocked"));
                     _app.StartCoroutine(Anim.Shake(view.Rect));
                     if (_state.Lives < _hearts.Length) _app.StartCoroutine(Anim.Pop(_hearts[_state.Lives].transform, 0.4f, 0.35f));
                     var blocker = _views[_state.LastBlockerY * _state.Board.Cols + _state.LastBlockerX];
                     if (blocker != null) _app.StartCoroutine(Anim.FlashRed(blocker));
                     break;
                 case MoveResult.WrongRank:
-                    SetMessage(Localization.T("msg.wrong_rank", Theme.Ranks[card.Rank], Theme.Ranks[oldTop.Rank]));
+                    SetTemporaryMessage(Localization.T("msg.wrong_rank", Theme.Ranks[card.Rank], Theme.Ranks[oldTop.Rank]));
                     _app.StartCoroutine(Anim.Shake(view.Rect));
                     break;
             }
@@ -307,7 +310,28 @@ namespace CardArrows.UI
 
         void RefreshCoins() { _coinsText.text = _app.Progress.Coins.ToString(); }
 
-        void SetMessage(string text) { _messageText.text = text; }
+        void SetMessage(string text)
+        {
+            if (_messageTimer != null) { _app.StopCoroutine(_messageTimer); _messageTimer = null; }
+            _messageText.text = text;
+        }
+
+        /// <summary>Shows a mistake explanation, then returns to the normal line after MistakeMessageSeconds.</summary>
+        void SetTemporaryMessage(string text)
+        {
+            SetMessage(text);
+            _messageTimer = _app.StartCoroutine(RestoreMessageLater());
+        }
+
+        IEnumerator RestoreMessageLater()
+        {
+            yield return new WaitForSecondsRealtime(MistakeMessageSeconds);
+            _messageTimer = null;
+            if (_state.Status == GameStatus.Playing) _messageText.text = DefaultMessage();
+        }
+
+        /// <summary>The line under the board (for tests).</summary>
+        public string MessageText { get { return _messageText.text; } }
 
         static string BoosterName(BoosterType t) { return Localization.T("booster." + t.ToString().ToLowerInvariant()); }
 
