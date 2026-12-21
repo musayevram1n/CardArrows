@@ -46,7 +46,12 @@ namespace CardArrows.UI
             var circle = UiFactory.IconImage(cell, "Circle", new Vector2(0.12f, 0.28f), new Vector2(0.88f, 0.98f), Icon.Circle,
                 !unlocked ? Theme.Locked : hard ? Theme.HardRed : Theme.CardWhite);
             circle.raycastTarget = true;
-            if (current) circle.gameObject.AddComponent<Outline>().effectColor = Theme.Glow;
+            if (current)
+            {
+                var ring = circle.gameObject.AddComponent<Outline>();
+                ring.effectColor = Theme.Glow;
+                ring.effectDistance = new Vector2(6, 6);
+            }
 
             if (unlocked)
             {

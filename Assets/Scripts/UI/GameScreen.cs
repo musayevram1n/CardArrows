@@ -21,6 +21,7 @@ namespace CardArrows.UI
         CardView[] _views;
         Text _levelText, _messageText, _topText, _coinsText;
         Image _topSuit;
+        RectTransform _topCard;
         Image[] _hearts;
         Button _stockButton;
         readonly Dictionary<BoosterType, Button> _boosterButtons = new Dictionary<BoosterType, Button>();
@@ -94,6 +95,7 @@ namespace CardArrows.UI
         void BuildFoundationAndStock()
         {
             var top = UiFactory.RoundBox(_root, "Top", new Vector2(0.14f, 0.02f), new Vector2(0.40f, 0.20f), Theme.CardWhite);
+            _topCard = top.rectTransform;
             _topText = UiFactory.Label(top.transform, "Rank", new Vector2(0, 0.5f), new Vector2(1, 0.95f), "", 90, Theme.Ink, TextAnchor.MiddleCenter);
             _topSuit = UiFactory.IconImage(top.transform, "Suit", new Vector2(0.25f, 0.08f), new Vector2(0.75f, 0.5f), Icon.Spade, Theme.Ink);
 
@@ -141,11 +143,12 @@ namespace CardArrows.UI
             {
                 case MoveResult.Taken:
                     SetMessage(DefaultMessage());
-                    _app.StartCoroutine(Anim.FlyOut(view));
+                    _app.StartCoroutine(Anim.FlyTo(view, _root, _topCard, () => _app.StartCoroutine(Anim.Pop(_topCard))));
                     break;
                 case MoveResult.Blocked:
                     SetMessage(Localization.T("msg.blocked"));
                     _app.StartCoroutine(Anim.Shake(view.Rect));
+                    if (_state.Lives < _hearts.Length) _app.StartCoroutine(Anim.Pop(_hearts[_state.Lives].transform, 0.4f, 0.35f));
                     var blocker = _views[_state.LastBlockerY * _state.Board.Cols + _state.LastBlockerX];
                     if (blocker != null) _app.StartCoroutine(Anim.FlashRed(blocker));
                     break;
@@ -163,7 +166,11 @@ namespace CardArrows.UI
         {
             if (_state.Status != GameStatus.Playing) return;
             HidePointer();
-            if (_state.DrawFromStock()) SetMessage(DefaultMessage());
+            if (_state.DrawFromStock())
+            {
+                SetMessage(DefaultMessage());
+                _app.StartCoroutine(Anim.Pop(_topCard));
+            }
             Refresh();
             CheckEnd();
             UpdateTutorialPointer();
@@ -204,6 +211,7 @@ namespace CardArrows.UI
                     if (_state.Top.IsJoker) return;
                     boosters.TryConsume(t);
                     _state.UseJoker();
+                    _app.StartCoroutine(Anim.Pop(_topCard, 0.25f, 0.3f));
                     HidePointer();
                     SetMessage(Localization.T("msg.joker"));
                     break;
@@ -232,7 +240,7 @@ namespace CardArrows.UI
         IEnumerator ShowEndPanelLater(bool won, string reward)
         {
             yield return new WaitForSecondsRealtime(0.35f);
-            EndPanel.Show(_root, won, _state.Stars, won ? Localization.T("win.title")
+            EndPanel.Show(_app, _root, won, _state.Stars, won ? Localization.T("win.title")
                     : Localization.T(_state.LoseReason == LoseReason.NoLives ? "lose.lives" : "lose.moves"), reward,
                 won ? Localization.T("ui.next") : Localization.T("ui.retry"),
                 () => _app.ShowGame(won ? Mathf.Min(_levelNumber + 1, Cities.TotalLevels) : _levelNumber),

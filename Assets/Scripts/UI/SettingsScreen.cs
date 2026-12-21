@@ -35,7 +35,7 @@ namespace CardArrows.UI
                 string lang = code;
                 bool selected = Localization.Current == lang;
                 var b = UiFactory.TextButton(root, "Lang " + lang, new Vector2(x, y + 0.008f), new Vector2(x + 0.2f, y + 0.062f),
-                    Localization.T("lang." + lang), 40, selected ? Theme.ButtonGreen : Theme.ButtonDark, Color.white);
+                    Localization.T("lang." + lang), 34, selected ? Theme.ButtonGreen : Theme.ButtonDark, Color.white);
                 b.onClick.AddListener(() =>
                 {
                     s.Language = lang;

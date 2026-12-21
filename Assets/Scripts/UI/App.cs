@@ -18,15 +18,20 @@ namespace CardArrows.UI
         RectTransform _screenRoot;
         IScreen _current;
 
-        void Awake()
+        public Canvas Canvas { get; private set; }
+
+        void Awake() { Init(new PlayerPrefsSaveService(), true); }
+
+        /// <summary>Sets up services and the canvas. The screen preview tool calls it with an in-memory save.</summary>
+        public void Init(ISaveService save, bool showStartScreen)
         {
-            var save = new PlayerPrefsSaveService();
             Progress = new Progress(save);
             Boosters = new Boosters(Progress);
             Settings = new Settings(save);
             Localization.Load(string.IsNullOrEmpty(Settings.Language) ? Localization.LanguageFromSystem() : Settings.Language);
             BuildEventSystem();
             BuildCanvas();
+            if (!showStartScreen) return;
             // GDD 9: a new player goes straight into level 1; a returning player sees the home screen.
             if (Progress.HighestUnlocked <= 1 && Progress.GetStars(1) == 0) ShowGame(1);
             else ShowHome();
@@ -39,7 +44,11 @@ namespace CardArrows.UI
         public void Show(IScreen screen)
         {
             StopAllCoroutines();
-            if (_screenRoot != null) Destroy(_screenRoot.gameObject);
+            if (_screenRoot != null)
+            {
+                if (Application.isPlaying) Destroy(_screenRoot.gameObject);
+                else DestroyImmediate(_screenRoot.gameObject);
+            }
             _screenRoot = UiFactory.Rect(_safeRoot, screen.GetType().Name, Vector2.zero, Vector2.one);
             _current = screen;
             screen.Build(_screenRoot);
@@ -63,7 +72,8 @@ namespace CardArrows.UI
         {
             var canvasGo = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
             canvasGo.transform.SetParent(transform, false);
-            canvasGo.GetComponent<Canvas>().renderMode = RenderMode.ScreenSpaceOverlay;
+            Canvas = canvasGo.GetComponent<Canvas>();
+            Canvas.renderMode = RenderMode.ScreenSpaceOverlay;
             var scaler = canvasGo.GetComponent<CanvasScaler>();
             scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
             scaler.referenceResolution = new Vector2(1080, 1920);

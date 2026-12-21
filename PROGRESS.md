@@ -65,3 +65,13 @@ Each task: compile check, EditMode tests in batch mode, separate commit, push to
 - Music / sound / vibration switches are saved but do nothing yet: there is no audio or haptics until M5.
 - Privacy policy, terms and "Restore purchases" are left for M6 (they need the IAP and the website).
 - New test: en.json and az.json must have the same keys and no empty texts.
+
+### 7. Animations
+- Taken card flies in a small arc onto the table card, then the table card "pops".
+- Drawing from the stock and using the joker also pop the table card.
+- Blocked tap: card shakes, the blocking card flashes red (as before) and the lost heart pulses.
+- Win/lose panel scales in; on a win the stars appear one by one.
+- All animations are code-only (`UI/Anim.cs`), no Animator assets.
+- Dev tool: menu `CardArrows > Export screen previews` renders Home, Levels, Settings and three play screens in
+  en and az to `Logs/ScreenPreview/*.png` (in-memory save, real progress untouched). I used it to check the layout.
+  It cannot show animations: those are **not visually checked**.
