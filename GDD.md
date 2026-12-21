@@ -35,6 +35,8 @@ Məqsəd: masadakı bütün kartları götürmək.
 - Kartlar düzbucaqlı şəbəkədə yerləşir (məsələn, 5 sütun × 6 sıra). Bəzi xanalar boşdur.
 - Hər kartın rəqəmi (A, 2–10, J, Q, K), rəngi (♠ ♥ ♦ ♣) və bir oxu (↑ → ↓ ←) var.
 - Rəng (suit) oyun qaydasına təsir etmir, yalnız görünüş üçündür.
+- **Hər kart (rəqəm + rəng) səviyyədə ən çox bir dəfə olur**, adi kart dəstindəki kimi: lövhə, başlanğıc masa kartı, koloda və ədalətli kolodanın gətirdiyi kartlar birlikdə. Ona görə bir rəqəm səviyyədə ən çox 4 dəfə görünür.
+- Lövhədə 12 və daha çox kart olan səviyyədə ən azı 8 fərqli rəqəm olur (rəqəmlər geniş yayılır).
 
 ### 2.2 Masa kartı və koloda
 - Ekranın yuxarısında **masa kartı** (foundation) var.
@@ -46,6 +48,7 @@ Məqsəd: masadakı bütün kartları götürmək.
   - Oyunçu ilişməyəndə koloda generatorun qurduğu kimi qalır.
   - Kolodanın əsl kartı artıq açıq kartlardan birinə uyğundursa, o dəyişdirilmir; ona görə generatorun planlanmış həlli pozulmur.
   - Seçim sabitdir: "Geri al"dan sonra yenidən çəkəndə eyni kart gəlir.
+  - Gətirilən kart səviyyədə hələ olmayan rəqəm + rəng olur (bax: 2.1).
 
 ### 2.3 Hərəkət
 Oyunçu lövhədəki karta toxunur:
@@ -55,6 +58,7 @@ Oyunçu lövhədəki karta toxunur:
 
 ### 2.4 Canlar
 - Hər səviyyədə **3 can** var. Can yalnız yolu bağlı karta toxunanda itirilir.
+- **1–3-cü səviyyələrdə (öyrətmə) can itirilmir:** kart yenə titrəyir, yolu kəsən kart qırmızı yanır, izah göstərilir, amma can və ulduz itmir.
 - **Ümumi enerji sistemi YOXDUR** ("30 dəqiqə gözlə" tipli). Oyunçu istədiyi qədər oynaya bilər.
 
 ### 2.5 Qələbə və uduzma
@@ -174,7 +178,7 @@ Bakı, İstanbul, Roma, Paris, London, Amsterdam, Barselona, Qahirə, Dubay, Mum
 ### 6.1 Valyuta: sikkə
 | Mənbə | Miqdar |
 |---|---|
-| Başlanğıc | 200 |
+| Başlanğıc (yeni oyunçu) | 200 |
 | Qələbə | 10 + 5 × ulduz (çətin səviyyədə 2×). Tam mükafat yalnız səviyyə **ilk dəfə** udulanda verilir; təkrar oyunda yalnız yeni qazanılan ulduzlara görə fərq verilir (məsələn, 1 ulduzdan 3 ulduza: +10). |
 | Gündəlik tapmaca | 50 (seriya bonusu ilə) |
 | Mükafatlı reklam: qələbədə "ikiqat al" | qazancın 2 qatı |
@@ -188,6 +192,8 @@ Bakı, İstanbul, Roma, Paris, London, Amsterdam, Barselona, Qahirə, Dubay, Mum
 | **Geri al** | Son hərəkəti ləğv edir (itirilmiş canı qaytarmır) | 15-ci səviyyə | 3 | 40 sikkə |
 
 - **İpucu** ədalətli kolodanı nəzərə alır (bax: 2.2). Ədalətli koloda oyunçunu xilas edə bilirsə, ipucu "qələbə yolu yoxdur" demir, "Çək" düyməsini göstərir.
+- **Pulsuz ipucu:** işıqlandırma açıqdırsa və cəmi **bir** mümkün hərəkət varsa (götürülə bilən kart və ya "Çək"), ipucu onu göstərir və sayı/sikkə xərclənmir.
+- "Qələbə yolu yoxdur" mesajı yalnız açılmış vasitələrin adını çəkir: "Geri al" hələ açılmayıbsa (15-ci səviyyədən əvvəl) mesaj "Qələbə yolu yoxdur. Yenidən başla." olur.
 
 Rəqəmlər ilkindir, test zamanı tənzimlənəcək.
 
@@ -242,7 +248,9 @@ Qiymətlər buraxılışdan əvvəl rəqiblərə baxılaraq təyin ediləcək (o
 - **Yeni oyunçu** oyunu açanda menyu görmür, **dərhal 1-ci səviyyə başlayır**. Uzun giriş yoxdur. Qayıdan oyunçu (1-ci səviyyəni artıq udub) ana ekranı görür.
 - **1-ci səviyyə** (6 kart, rəqəmlər bir düz ardıcıllıqdır, koloda lazım deyil): əl işarəsi götürülə bilən karta işarə edir. Mətn: "Kartın oxu açıq yola baxanda onu götürə bilərsən."
 - **2-ci səviyyə** (8 kart): rəqəm qaydası öyrədilir. Mətn: "Masa kartından bir vahid böyük və ya kiçik kart götür."
-- **3-cü səviyyə** (10 kart, koloda mütləq lazımdır): koloda öyrədilir. Mətn: "Hərəkət yoxdursa, kolodadan kart çək."
+- **3-cü səviyyə** (10 kart, koloda mütləq lazımdır): koloda öyrədilir. Götürülə bilən kart varsa əsas qayda mətni göstərilir; "Hərəkət yoxdursa, kolodadan kart çək." mətni və "Çək" düyməsinə işarə edən əl yalnız götürülə bilən kart olmayanda çıxır.
+- Əl işarəsi kartın aşağı-sağ küncünə işarə edir (ox və rəqəm görünür qalır) və ekrandan çıxmır.
+- Səhv toxunuşun izahı 2 saniyədən sonra yox olur, öyrətmə mətni geri qayıdır.
 - Hər kömək vasitəsi açılanda qısa göstəriş və pulsuz ədədlər verilir.
 - Mətnlər qısadır, bir cümlə. Mümkün olan yerdə göstərmə mətndən üstündür.
 
@@ -299,8 +307,11 @@ Qiymətlər buraxılışdan əvvəl rəqiblərə baxılaraq təyin ediləcək (o
 1. **Yükləmə** (qısa, loqo)
 2. **Xəritə** (əsas ekran): səviyyə yolu, sikkə, gündəlik tapmaca düyməsi, ayarlar, mağaza
 3. **Oyun:** yuxarıda canlar, səviyyə nömrəsi, fasilə. Ortada lövhə. Aşağıda masa kartı, koloda, kömək vasitələri.
+   - Lövhə yuxarı və aşağı panellər arasındakı bütün yeri tutur. Kartlar sütun/sıra sayına görə mümkün qədər böyükdür, nisbəti həmişə 2:3, aralarında kiçik boşluq.
+   - Bütün ekranlar və pop-up-lar təhlükəsiz zonanın (safe area: kəsik, home indicator) içindədir.
+   - **Menyu / Yenidən başla** səviyyənin ortasında təsdiq soruşur: "Səviyyədən çıxırsan? İrəliləyiş itəcək." (Bəli / Xeyr). Hələ heç bir hərəkət edilməyibsə (kart götürülməyib, çəkilməyib, joker işlənməyib, can itməyib) soruşmadan çıxır.
 4. **Qələbə:** ulduzlar, sikkə, "ikiqat al" (reklam), "Növbəti"
-5. **Uduzma:** "davam et" təklifi, "Yenidən başla"
+5. **Uduzma:** "davam et" təklifi, "Yenidən başla", "Lövhədə N kart qaldı"
 6. **Fasilə:** davam et, yenidən başla, ayarlar, xəritəyə qayıt
 7. **Mağaza:** sikkə paketləri, reklamı sil, başlanğıc paketi
 8. **Gündəlik tapmaca təqvimi**
