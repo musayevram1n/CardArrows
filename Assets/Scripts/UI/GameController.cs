@@ -12,8 +12,6 @@ namespace CardArrows.UI
     public sealed class GameController : MonoBehaviour
     {
         static readonly string[] Ranks = { "", "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K" };
-        static readonly string[] Suits = { "\u2660", "\u2665", "\u2666", "\u2663" };
-        static readonly string[] Arrows = { "\u2191", "\u2192", "\u2193", "\u2190" };
 
         static readonly Color Felt = new Color(0.12f, 0.36f, 0.23f);
         static readonly Color CardWhite = new Color(0.98f, 0.97f, 0.93f);
@@ -21,6 +19,16 @@ namespace CardArrows.UI
         static readonly Color Ink = new Color(0.1f, 0.1f, 0.12f);
         static readonly Color RedInk = new Color(0.78f, 0.1f, 0.1f);
         static readonly Color Glow = new Color(1f, 0.85f, 0.2f, 1f);
+        static readonly Color HeartOn = new Color(1f, 0.35f, 0.35f);
+        static readonly Color HeartOff = new Color(1f, 1f, 1f, 0.3f);
+        static readonly Color StarOn = new Color(0.98f, 0.72f, 0.1f);
+        static readonly Color StarOff = new Color(0.75f, 0.72f, 0.65f);
+
+        /// <summary>Arrow sprite points up; rotate it to the card's direction.</summary>
+        static float ArrowAngle(Direction d)
+        {
+            switch (d) { case Direction.Right: return -90f; case Direction.Down: return 180f; case Direction.Left: return 90f; default: return 0f; }
+        }
 
         sealed class CardView
         {
@@ -38,11 +46,12 @@ namespace CardArrows.UI
 
         RectTransform _root, _boardArea;
         CardView[] _views;
-        Text _livesText, _levelText, _messageText, _topText;
-        Image _topCardBg;
+        Text _levelText, _messageText, _topText;
+        Image _topCardBg, _topSuit;
+        Image[] _hearts, _overlayStarImages;
         Button _stockButton;
         GameObject _overlay;
-        Text _overlayTitle, _overlayStars;
+        Text _overlayTitle;
         Button _overlayButton;
 
         void Awake()
@@ -83,8 +92,10 @@ namespace CardArrows.UI
             _root.anchorMax = new Vector2(sa.xMax / Screen.width, sa.yMax / Screen.height);
 
             // Top bar
-            _livesText = UiFactory.Label(_root, "Lives", new Vector2(0.03f, 0.92f), new Vector2(0.35f, 0.99f),
-                "", 64, Color.white, TextAnchor.MiddleLeft);
+            _hearts = new Image[GameState.StartLives];
+            for (int i = 0; i < _hearts.Length; i++)
+                _hearts[i] = UiFactory.IconImage(_root, "Heart" + i, new Vector2(0.03f + i * 0.09f, 0.93f),
+                    new Vector2(0.11f + i * 0.09f, 0.98f), Icon.Heart, HeartOn);
             _levelText = UiFactory.Label(_root, "Level", new Vector2(0.35f, 0.92f), new Vector2(0.68f, 0.99f),
                 "", 56, Color.white, TextAnchor.MiddleCenter);
             var restart = UiFactory.TextButton(_root, "Restart", new Vector2(0.70f, 0.93f), new Vector2(0.97f, 0.98f),
@@ -99,8 +110,9 @@ namespace CardArrows.UI
                 "", 38, Color.white, TextAnchor.MiddleCenter);
 
             // Foundation (current top card)
-            _topCardBg = UiFactory.Box(_root, "Top", new Vector2(0.14f, 0.04f), new Vector2(0.40f, 0.21f), CardWhite);
-            _topText = UiFactory.Label(_topCardBg.transform, "Face", Vector2.zero, Vector2.one, "", 110, Ink, TextAnchor.MiddleCenter);
+            _topCardBg = UiFactory.RoundBox(_root, "Top", new Vector2(0.14f, 0.04f), new Vector2(0.40f, 0.21f), CardWhite);
+            _topText = UiFactory.Label(_topCardBg.transform, "Rank", new Vector2(0, 0.5f), new Vector2(1, 0.95f), "", 100, Ink, TextAnchor.MiddleCenter);
+            _topSuit = UiFactory.IconImage(_topCardBg.transform, "Suit", new Vector2(0.25f, 0.08f), new Vector2(0.75f, 0.5f), Icon.Spade, Ink);
 
             // Stock
             _stockButton = UiFactory.TextButton(_root, "Stock", new Vector2(0.55f, 0.04f), new Vector2(0.86f, 0.21f),
@@ -114,12 +126,14 @@ namespace CardArrows.UI
         {
             var dim = UiFactory.Box(canvas, "Overlay", Vector2.zero, Vector2.one, new Color(0, 0, 0, 0.6f));
             _overlay = dim.gameObject;
-            var box = UiFactory.Box(_overlay.transform, "Box", new Vector2(0.1f, 0.35f), new Vector2(0.9f, 0.65f),
+            var box = UiFactory.RoundBox(_overlay.transform, "Box", new Vector2(0.1f, 0.35f), new Vector2(0.9f, 0.65f),
                 new Color(0.97f, 0.95f, 0.88f));
             _overlayTitle = UiFactory.Label(box.transform, "Title", new Vector2(0.05f, 0.62f), new Vector2(0.95f, 0.95f),
                 "", 80, Ink, TextAnchor.MiddleCenter);
-            _overlayStars = UiFactory.Label(box.transform, "Stars", new Vector2(0.05f, 0.38f), new Vector2(0.95f, 0.64f),
-                "", 90, new Color(0.95f, 0.65f, 0.05f), TextAnchor.MiddleCenter);
+            _overlayStarImages = new Image[3];
+            for (int i = 0; i < 3; i++)
+                _overlayStarImages[i] = UiFactory.IconImage(box.transform, "Star" + i, new Vector2(0.22f + i * 0.2f, 0.38f),
+                    new Vector2(0.38f + i * 0.2f, 0.64f), Icon.Star, StarOn);
             _overlayButton = UiFactory.TextButton(box.transform, "Button", new Vector2(0.2f, 0.07f), new Vector2(0.8f, 0.33f),
                 "", 56, new Color(0.16f, 0.45f, 0.3f), Color.white);
             _overlayButton.onClick.AddListener(OnOverlayButton);
@@ -155,16 +169,19 @@ namespace CardArrows.UI
                         new Vector2(x * cw, 1f - (y + 1) * ch), new Vector2((x + 1) * cw, 1f - y * ch));
                     rt.offsetMin = new Vector2(6, 6); rt.offsetMax = new Vector2(-6, -6);
                     var bg = rt.gameObject.AddComponent<Image>();
+                    bg.sprite = Icons.Get(Icon.RoundRect);
+                    bg.type = Image.Type.Sliced;
                     bg.color = CardWhite;
                     var glow = rt.gameObject.AddComponent<Outline>();
                     glow.effectColor = Glow; glow.effectDistance = new Vector2(7, 7); glow.enabled = false;
                     var btn = rt.gameObject.AddComponent<Button>();
                     btn.targetGraphic = bg;
                     var ink = card.IsRedSuit ? RedInk : Ink;
-                    UiFactory.Label(rt, "Rank", new Vector2(0.04f, 0.62f), new Vector2(0.6f, 0.98f),
-                        Ranks[card.Rank] + Suits[card.Suit], 44, ink, TextAnchor.UpperLeft);
-                    UiFactory.Label(rt, "Arrow", new Vector2(0, 0), new Vector2(1, 0.78f),
-                        Arrows[(int)card.Arrow], 96, Ink, TextAnchor.MiddleCenter);
+                    UiFactory.Label(rt, "Rank", new Vector2(0.07f, 0.66f), new Vector2(0.6f, 0.97f),
+                        Ranks[card.Rank], 44, ink, TextAnchor.UpperLeft);
+                    UiFactory.IconImage(rt, "Suit", new Vector2(0.62f, 0.7f), new Vector2(0.93f, 0.95f), Icons.Suit(card.Suit), ink);
+                    var arrow = UiFactory.IconImage(rt, "Arrow", new Vector2(0.18f, 0.05f), new Vector2(0.82f, 0.69f), Icon.Arrow, Ink);
+                    arrow.rectTransform.localEulerAngles = new Vector3(0, 0, ArrowAngle(card.Arrow));
                     var view = new CardView { X = x, Y = y, Rect = rt, Background = bg, Glow = glow };
                     _views[y * b.Cols + x] = view;
                     int cx = x, cy = y;
@@ -222,13 +239,17 @@ namespace CardArrows.UI
             if (_state.Status == GameStatus.Won)
             {
                 _overlayTitle.text = Localization.T("win.title");
-                _overlayStars.text = new string('\u2605', _state.Stars) + new string('\u2606', 3 - _state.Stars);
+                for (int i = 0; i < 3; i++)
+                {
+                    _overlayStarImages[i].gameObject.SetActive(true);
+                    _overlayStarImages[i].color = i < _state.Stars ? StarOn : StarOff;
+                }
                 UiFactory.SetLabel(_overlayButton, Localization.T("ui.next"));
             }
             else
             {
                 _overlayTitle.text = Localization.T(_state.LoseReason == LoseReason.NoLives ? "lose.lives" : "lose.moves");
-                _overlayStars.text = "";
+                foreach (var st in _overlayStarImages) st.gameObject.SetActive(false);
                 UiFactory.SetLabel(_overlayButton, Localization.T("ui.retry"));
             }
         }
@@ -247,18 +268,16 @@ namespace CardArrows.UI
                 v.Glow.enabled = _highlightMoves && _state.Status == GameStatus.Playing && _state.CanTake(v.X, v.Y);
             }
 
-            var hearts = new System.Text.StringBuilder();
-            for (int i = 0; i < GameState.StartLives; i++)
-                hearts.Append(i < _state.Lives ? "<color=#FF5A5A>\u2665</color>" : "<color=#FFFFFF55>\u2665</color>");
-            _livesText.text = hearts.ToString();
-            _livesText.supportRichText = true;
+            for (int i = 0; i < _hearts.Length; i++) _hearts[i].color = i < _state.Lives ? HeartOn : HeartOff;
 
             var p = LevelParams.ForLevel(_levelNumber);
-            _levelText.text = Localization.T("ui.level", _levelNumber) + (p.IsHard ? "  \u2022 " + Localization.T("ui.hard") : "");
+            _levelText.text = Localization.T("ui.level", _levelNumber) + (p.IsHard ? "  - " + Localization.T("ui.hard") : "");
             _levelText.color = p.IsHard ? new Color(1f, 0.55f, 0.5f) : Color.white;
 
-            _topText.text = Ranks[_state.Top.Rank] + Suits[_state.Top.Suit];
+            _topText.text = Ranks[_state.Top.Rank];
             _topText.color = _state.Top.IsRedSuit ? RedInk : Ink;
+            _topSuit.sprite = Icons.Get(Icons.Suit(_state.Top.Suit));
+            _topSuit.color = _topText.color;
             UiFactory.SetLabel(_stockButton, Localization.T("ui.draw", _state.StockCount));
             _stockButton.interactable = _state.StockCount > 0 && _state.Status == GameStatus.Playing;
         }

@@ -50,11 +50,29 @@ namespace CardArrows.UI
         public static Button TextButton(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax,
                                         string text, int size, Color bg, Color fg)
         {
-            var img = Box(parent, name, anchorMin, anchorMax, bg);
+            var img = RoundBox(parent, name, anchorMin, anchorMax, bg);
             var btn = img.gameObject.AddComponent<Button>();
             btn.targetGraphic = img;
             Label(img.transform, "Label", Vector2.zero, Vector2.one, text, size, fg, TextAnchor.MiddleCenter);
             return btn;
+        }
+
+        public static Image IconImage(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Icon icon, Color color)
+        {
+            var img = Box(parent, name, anchorMin, anchorMax, color);
+            img.sprite = Icons.Get(icon);
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+            return img;
+        }
+
+        /// <summary>Image with the rounded 9-sliced sprite (cards, buttons, panels).</summary>
+        public static Image RoundBox(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Color color)
+        {
+            var img = Box(parent, name, anchorMin, anchorMax, color);
+            img.sprite = Icons.Get(Icon.RoundRect);
+            img.type = Image.Type.Sliced;
+            return img;
         }
 
         public static void SetLabel(Button b, string text)
