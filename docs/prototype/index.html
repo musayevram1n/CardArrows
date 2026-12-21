@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Üç oyun prototipi</title>
+<meta name="claude:search" content="Three small playable mobile puzzle game prototypes on one page, switched with tabs. A hexagon logic puzzle where bees are placed one per row, slanted line and colored region; a conveyor game where paint brushes travel around a pixel picture and fill it in; and a card game mixing solitaire runs with arrow escape rules. Similar in spirit to Queens, Pixel Flow and TriPeaks solitaire.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#16171d);--ink:light-dark(#1f2230,#f1f1f4);--mut:light-dark(#5d6274,#a9adbb);--card:light-dark(#ffffff,#22242d);--line:light-dark(#ece4d3,#33363f);--acc:#f6b400;--hot:#e5402a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{line-height:1.08;margin:0}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{padding:22px 16px 8px;max-width:1240px;margin:0 auto}
+header h1{font-size:clamp(30px,6vw,46px);font-weight:900}
+header p{margin:6px 0 0;color:var(--mut);max-width:62ch}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+nav div{max-width:1240px;margin:0 auto;padding:10px 16px;display:flex;gap:8px;flex-wrap:wrap}
+nav button{min-height:44px;padding:8px 16px;border-radius:999px;border:2px solid var(--line);background:var(--card);font-weight:800}
+nav button[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+</style>
+<header>
+  <h1>Üç oyun prototipi</h1>
+  <p>Hər birini bir neçə dəqiqə oynayın və hansının daha maraqlı olduğunu hiss edin. Qrafika hələ sadədir, burada yalnız mexanikanı yoxlayırıq.</p>
+</header>
+<nav><div role="tablist">
+  <button role="tab" id="t-petek" data-tab="petek" aria-selected="true">1A · Pətək</button>
+  <button role="tab" id="t-boya" data-tab="boya" aria-selected="false">3B · Boya axını</button>
+  <button role="tab" id="t-kart" data-tab="kart" aria-selected="false">4A · Kart oxları</button>
+</div></nav>
+
+<style>
+main{max-width:1240px;margin:0 auto;padding:16px}
+.panel{display:none;gap:20px;grid-template-columns:minmax(0,1.35fr) minmax(0,1fr);align-items:start}
+.panel.on{display:grid}
+@media(max-width:820px){.panel.on{grid-template-columns:minmax(0,1fr)}}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:14px;position:relative}
+.how{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px}
+.how h2{font-size:26px;font-weight:900;margin-bottom:8px}
+.how ol{padding-left:20px;margin:8px 0 12px}.how li{margin:4px 0}
+.how .diff{border-top:1px solid var(--line);padding-top:10px;color:var(--mut)}
+.how .diff b{color:var(--ink)}
+.bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+.bar button{min-height:44px;padding:6px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:700}
+.bar button.sel{border-color:var(--ink)}
+.msg{min-height:28px;font-weight:800;margin-top:8px}
+.msg.win{color:#1b8a4c}.msg.lose{color:var(--hot)}
+.note{font-size:13px;color:var(--mut);margin-top:6px}
+</style>
+<main>
+
+<!-- PƏTƏK -->
+<section class="panel on" id="p-petek">
+  <div class="stage">
+    <div class="bar">
+      <button data-n="5" class="sel">Asan 5×5</button>
+      <button data-n="6">Orta 6×6</button>
+      <button data-n="7">Çətin 7×7</button>
+      <button id="hx-clear">Təmizlə</button>
+    </div>
+    <svg id="hx" width="100%" role="img" aria-label="Pətək lövhəsi"></svg>
+    <div class="msg" id="hx-msg"></div>
+  </div>
+  <div class="how">
+    <h2>Pətək</h2>
+    <p>Hər rəngli sahəyə bir arı yerləşdir.</p>
+    <ol>
+      <li>Hər <b>üfüqi sırada</b> düz bir arı olmalıdır.</li>
+      <li>Hər <b>maili xətdə</b> (yuxarı soldan aşağı sağa) düz bir arı olmalıdır.</li>
+      <li>Hər <b>rəngli sahədə</b> düz bir arı olmalıdır.</li>
+      <li>Arılar bir-birinə <b>toxunmamalıdır</b>, yan-yana duran altıbucaqlılarda ola bilməz.</li>
+    </ol>
+    <p>Xanaya bir dəfə toxun: <b>nöqtə</b> qoyulur ("burada arı yoxdur" qeydi). İki dəfə toxun: <b>arı</b> qoyulur. Qaydaya zidd arılar qırmızı görünür.</p>
+    <p class="diff"><b>Niyə fərqlidir:</b> Queens kvadrat şəbəkədədir. Altıbucaqlıda hər xananın 6 qonşusu var, maili xətlər də başqa cür düşünməyə məcbur edir. Hər tapmacanın yalnız bir həlli var və onları kompüter sonsuz sayda yaradır.</p>
+  </div>
+</section>
+
+<!-- BOYA -->
+<style>
+#bq{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:10px}
+.col{display:flex;flex-direction:column;align-items:center;gap:4px;padding:6px;border-radius:14px;background:var(--bg);border:1px solid var(--line)}
+.br{width:46px;height:46px;border-radius:50%;border:3px solid rgba(0,0,0,.25);display:grid;place-items:center;font-weight:900;color:#fff;text-shadow:0 1px 2px rgba(0,0,0,.5);padding:0}
+.br.small{width:32px;height:32px;font-size:13px;opacity:.55;cursor:default}
+.br.go{box-shadow:0 0 0 3px var(--card),0 0 0 6px var(--ink)}
+#bs{display:flex;gap:8px;justify-content:center;margin-top:10px}
+.slot{width:52px;height:52px;border-radius:14px;border:2px dashed var(--line);display:grid;place-items:center}
+#bc{display:block;width:100%;height:auto;touch-action:manipulation}
+.lab{font-size:13px;color:var(--mut);text-align:center;margin-top:8px}
+</style>
+<section class="panel" id="p-boya">
+  <div class="stage">
+    <div class="bar">
+      <button data-pic="0" class="sel">Ürək</button>
+      <button data-pic="1">Gül</button>
+      <button data-pic="2">Balıq</button>
+      <button id="b-re">Yenidən</button>
+    </div>
+    <canvas id="bc" aria-label="Boya axını lövhəsi"></canvas>
+    <div class="lab">Gözləmə yerləri (5)</div>
+    <div id="bs"></div>
+    <div class="lab">Fırça növbəsi: hər sütunun ən üstdəkinə toxun</div>
+    <div id="bq"></div>
+    <div class="msg" id="b-msg"></div>
+  </div>
+  <div class="how">
+    <h2>Boya axını</h2>
+    <p>Boş şəkli rəngləyib tamamla.</p>
+    <ol>
+      <li>Aşağıdakı sütunlardan bir <b>fırçaya</b> toxun. O, şəklin ətrafındakı yola çıxır.</li>
+      <li>Fırça yol boyu hərəkət edir və baxdığı istiqamətdə <b>ilk boş xananı</b> rəngləyir, amma yalnız o xana <b>fırçanın öz rəngindədirsə</b>.</li>
+      <li>Fırçanın üstündəki rəqəm onda nə qədər boya qaldığını göstərir. Boya bitəndə fırça yox olur.</li>
+      <li>Fırça tam dövrə vurub hələ də boyası qalırsa, <b>gözləmə yerinə</b> düşür. Oradan yenidən göndərə bilərsən.</li>
+      <li>5 gözləmə yeri dolarsa, <b>uduzursan</b>. Fırçaları düzgün ardıcıllıqla göndər.</li>
+    </ol>
+    <p class="diff"><b>Niyə fərqlidir:</b> Pixel Flow və Food Hunt dolu şəkli silir. Burada isə boş şəkil rənglənir və sonda gözəl şəkil yaranır. Bu, rəngləmə oyunlarının rahatladıcı hissini flow mexanikası ilə birləşdirir.</p>
+  </div>
+</section>
+
+<!-- KART -->
+<style>
+.ktop{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-bottom:12px}
+.hearts{font-size:22px;letter-spacing:2px;color:var(--hot);font-weight:900}
+#kg{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;background:#17784f;padding:10px;border-radius:16px}
+.cell{aspect-ratio:5/7}
+.kc{width:100%;height:100%;border-radius:9px;background:#fff;color:#1f2230;border:2px solid #d9d4c7;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:0;line-height:1;transition:transform .25s,opacity .25s}
+.kc .rk{font-size:clamp(15px,4.2vw,24px);font-weight:900}
+.kc .ar{font-size:clamp(18px,5vw,30px);font-weight:900;color:#17784f;margin-top:2px}
+.kc.red .rk{color:#d22f27}
+.kc.ok{border-color:#f6b400;box-shadow:0 0 0 2px #f6b400}
+.kc.bad{animation:shake .35s}
+.kc.block{background:#ffe2dc}
+.kc.gone{opacity:0;transform:scale(.6)}
+@keyframes shake{25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+.pile{display:flex;gap:12px;align-items:center}
+.found{width:64px;aspect-ratio:5/7;border-radius:9px;background:#fff;color:#1f2230;border:3px solid #f6b400;display:grid;place-items:center;font-size:24px;font-weight:900}
+.found.red{color:#d22f27}
+#k-stock{min-height:44px;padding:8px 14px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:800}
+</style>
+<section class="panel" id="p-kart">
+  <div class="stage">
+    <div class="ktop">
+      <div class="hearts" id="k-h" aria-label="Canlar"></div>
+      <div class="pile">
+        <div><div class="note" style="margin:0 0 4px">Masa kartı</div><div class="found" id="k-f"></div></div>
+        <button id="k-stock"></button>
+      </div>
+      <div class="bar" style="margin:0"><button id="k-new">Yeni oyun</button></div>
+    </div>
+    <div id="kg"></div>
+    <div class="msg" id="k-msg"></div>
+  </div>
+  <div class="how">
+    <h2>Kart oxları</h2>
+    <p>Masadakı bütün kartları götür.</p>
+    <ol>
+      <li>Kartı götürmək üçün iki şərt lazımdır: <b>oxun yolu açıq olmalıdır</b> (oxun göstərdiyi istiqamətdə kənara qədər başqa kart olmamalıdır) və kartın dəyəri yuxarıdakı <b>masa kartından bir vahid böyük və ya kiçik</b> olmalıdır.</li>
+      <li>Məsələn, masada 7 varsa, 6 və ya 8 götürə bilərsən. K ilə A da bir-birinin qonşusudur.</li>
+      <li>Yolu bağlı kartı götürməyə çalışsan, <b>can itirirsən</b> (3 can var).</li>
+      <li>Hərəkət yoxdursa, <b>kolodadan</b> yeni masa kartı çək. Kolodadakı kartlar məhduddur.</li>
+    </ol>
+    <p>Götürülə bilən kartların çərçivəsi sarı yanır.</p>
+    <p class="diff"><b>Niyə fərqlidir:</b> hazırda ən çox yüklənən iki mexanikanı, Arrows və Solitaire-i birləşdirir. Hər hərəkətdə iki şeyi düşünürsən: yol açıqdırmı və rəqəm uyğundurmu. Hər oyun mütləq həll oluna bilən şəkildə yaradılır.</p>
+  </div>
+</section>
+
+</main>
+
+<script>
+{
+/*LOGIC-START*/
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+
+/* ---------- Pətək ---------- */
+const HX_DIRS = [[1,0],[-1,0],[0,1],[0,-1],[1,-1],[-1,1]];
+function hexPerm(N) {
+  const p = [], used = new Array(N).fill(false);
+  const rec = r => {
+    if (r === N) return true;
+    for (const q of shuffle([...Array(N).keys()])) {
+      if (used[q]) continue;
+      if (r > 0 && (q === p[r-1] || q === p[r-1] - 1)) continue;
+      used[q] = true; p[r] = q;
+      if (rec(r + 1)) return true;
+      used[q] = false;
+    }
+    return false;
+  };
+  return rec(0) ? p : null;
+}
+function hexGrow(N, p) {
+  const reg = Array.from({length: N}, () => new Array(N).fill(-1));
+  const front = [];
+  for (let r = 0; r < N; r++) { reg[r][p[r]] = r; front.push([[p[r], r]]); }
+  let left = N * N - N;
+  while (left > 0) {
+    const g = R(0, N - 1), f = front[g];
+    if (!f.length) continue;
+    const [q, r] = f[R(0, f.length - 1)];
+    const opts = HX_DIRS.map(([dq, dr]) => [q + dq, r + dr]).filter(([a, b]) => a >= 0 && b >= 0 && a < N && b < N && reg[b][a] < 0);
+    if (!opts.length) { f.splice(f.findIndex(c => c[0] === q && c[1] === r), 1); continue; }
+    const [a, b] = opts[R(0, opts.length - 1)];
+    reg[b][a] = g; f.push([a, b]); left--;
+  }
+  return reg;
+}
+function hexCount(N, reg, limit) {
+  let cnt = 0;
+  const uc = new Array(N).fill(false), ug = new Array(N).fill(false), p = [];
+  const rec = r => {
+    if (cnt >= limit) return;
+    if (r === N) { cnt++; return; }
+    for (let q = 0; q < N; q++) {
+      if (uc[q]) continue;
+      const g = reg[r][q];
+      if (ug[g]) continue;
+      if (r > 0 && (q === p[r-1] || q === p[r-1] - 1)) continue;
+      uc[q] = ug[g] = true; p[r] = q;
+      rec(r + 1);
+      uc[q] = ug[g] = false;
+    }
+  };
+  rec(0);
+  return cnt;
+}
+function hexGen(N) {
+  for (let t = 0; t < 20000; t++) {
+    const p = hexPerm(N);
+    const reg = hexGrow(N, p);
+    if (hexCount(N, reg, 2) === 1) return { N, reg, sol: p, tries: t + 1 };
+  }
+  return null;
+}
+function hexConflicts(N, reg, bees) {
+  // bees: array of [q,r]; returns Set of "q,r" that break a rule
+  const bad = new Set(), key = (q, r) => q + ',' + r;
+  for (let i = 0; i < bees.length; i++) for (let j = i + 1; j < bees.length; j++) {
+    const [a, b] = bees[i], [c, d] = bees[j];
+    const touch = HX_DIRS.some(([dq, dr]) => a + dq === c && b + dr === d);
+    if (a === c || b === d || reg[b][a] === reg[d][c] || touch) { bad.add(key(a, b)); bad.add(key(c, d)); }
+  }
+  return bad;
+}
+
+/* ---------- Boya axını ---------- */
+const PICS = [
+  { name: 'Ürək', pal: { R: '#e5402a', P: '#ff9aa8' }, rows: [
+    '.RRR.RRR.',
+    'RPPRRRRRR',
+    'RPRRRRRRR',
+    'RRRRRRRRR',
+    '.RRRRRRR.',
+    '..RRRRR..',
+    '...RRR...',
+    '....R....'] },
+  { name: 'Gül', pal: { Y: '#ffc21a', O: '#ff7a1a', G: '#2fa35a' }, rows: [
+    '..YYYYY..',
+    '.YYOOOYY.',
+    'YYOOOOOYY',
+    '.YYOOOYY.',
+    '..YYGYY..',
+    '....G....',
+    '.GG.G.GG.',
+    '..GGGGG..',
+    '....G....'] },
+  { name: 'Balıq', pal: { B: '#2f7fe0', T: '#16b3a6', K: '#1f2230' }, rows: [
+    '....BBB...',
+    '..BBBBBB.T',
+    '.BKBBBBBTT',
+    'BBBBBBBBTT',
+    '.BBBBBBBTT',
+    '..BBBBBB.T',
+    '....BBB...'] }
+];
+function paintLevel(pi) {
+  const pic = PICS[pi], H = pic.rows.length, W = pic.rows[0].length;
+  const grid = pic.rows.map(s => [...s].map(ch => ch === '.' ? null : ch));
+  const painted = grid.map(row => row.map(c => c === null));
+  const counts = {};
+  grid.flat().forEach(c => { if (c) counts[c] = (counts[c] || 0) + 1; });
+  const brushes = [];
+  for (const [c, n] of Object.entries(counts)) {
+    let left = n;
+    while (left > 0) {
+      let k = Math.min(left, R(3, 6));
+      if (left - k > 0 && left - k < 3) k = left;
+      brushes.push({ c, paint: k });
+      left -= k;
+    }
+  }
+  shuffle(brushes);
+  const cols = [[], [], []];
+  brushes.forEach((b, i) => cols[i % 3].push(b));
+  return { pi, W, H, grid, painted, cols, belt: [], slots: [null, null, null, null, null], over: 0 };
+}
+// perimeter position -> list of cells in looking order
+function scanLine(L, pos) {
+  const { W, H } = L, out = [];
+  if (pos < W) { for (let y = 0; y < H; y++) out.push([pos, y]); }
+  else if (pos < W + H) { const y = pos - W; for (let x = W - 1; x >= 0; x--) out.push([x, y]); }
+  else if (pos < 2 * W + H) { const x = W - 1 - (pos - W - H); for (let y = H - 1; y >= 0; y--) out.push([x, y]); }
+  else { const y = H - 1 - (pos - 2 * W - H); for (let x = 0; x < W; x++) out.push([x, y]); }
+  return out;
+}
+function paintStep(L) {
+  // advance each brush one position; returns list of painted cells
+  const P = 2 * (L.W + L.H), hits = [];
+  for (const b of L.belt) {
+    b.pos++; b.steps++;
+    if (b.pos >= P) b.pos = 0;
+    const first = scanLine(L, b.pos).find(([x, y]) => !L.painted[y][x]);
+    if (first) {
+      const [x, y] = first;
+      if (L.grid[y][x] === b.c && b.paint > 0) { L.painted[y][x] = true; b.paint--; hits.push([x, y, b]); }
+    }
+  }
+  L.belt = L.belt.filter(b => {
+    if (b.paint === 0) return false;
+    if (b.steps >= P) {
+      const i = L.slots.indexOf(null);
+      if (i < 0) { L.over = -1; return false; }
+      L.slots[i] = { c: b.c, paint: b.paint };
+      return false;
+    }
+    return true;
+  });
+  if (L.painted.every(r => r.every(Boolean))) L.over = 1;
+  return hits;
+}
+function paintLaunch(L, b) {
+  if (L.belt.length >= 5 || L.over) return false;
+  L.belt.push({ c: b.c, paint: b.paint, pos: -1, steps: 0 });
+  return true;
+}
+
+/* ---------- Kart oxları ---------- */
+const KD = { U: [0, -1], R: [1, 0], D: [0, 1], L: [-1, 0] };
+const wrap = r => ((r - 1 + 13) % 13) + 1;
+function rayClear(board, C, Rr, x, y, d) {
+  const [dx, dy] = KD[d];
+  let cx = x + dx, cy = y + dy;
+  while (cx >= 0 && cy >= 0 && cx < C && cy < Rr) {
+    if (board[cy][cx]) return [cx, cy];
+    cx += dx; cy += dy;
+  }
+  return null;
+}
+function cardGen(C = 5, Rr = 6, n = 20) {
+  for (let t = 0; t < 2000; t++) {
+    const start = R(1, 13);
+    let cur = start, run = R(4, 7), dir = Math.random() < 0.5 ? 1 : -1;
+    const order = [], stock = [];
+    for (let i = 0; i < n; i++) {
+      if (run === 0) { cur = R(1, 13); stock.push(cur); run = R(4, 7); dir = Math.random() < 0.5 ? 1 : -1; }
+      if (Math.random() < 0.25) dir = -dir; // runs mostly go one way, so ranks spread out
+      cur = wrap(cur + dir);
+      order.push(cur); run--;
+    }
+    stock.push(R(1, 13), R(1, 13));
+    const board = Array.from({ length: Rr }, () => new Array(C).fill(null));
+    let ok = true;
+    for (let k = n - 1; k >= 0; k--) {
+      const cands = [];
+      for (let y = 0; y < Rr; y++) for (let x = 0; x < C; x++) if (!board[y][x])
+        for (const d of 'URDL') if (!rayClear(board, C, Rr, x, y, d)) cands.push([x, y, d]);
+      if (!cands.length) { ok = false; break; }
+      const [x, y, d] = cands[R(0, cands.length - 1)];
+      board[y][x] = { r: order[k], s: R(0, 3), d, k };
+    }
+    if (ok) return { C, Rr, board, top: { r: start, s: R(0, 3) }, stock: stock.map(r => ({ r, s: R(0, 3) })), lives: 3, over: 0 };
+  }
+  return null;
+}
+function cardCanTake(G, x, y) {
+  const c = G.board[y][x];
+  if (!c) return 'none';
+  if (rayClear(G.board, G.C, G.Rr, x, y, c.d)) return 'blocked';
+  const diff = Math.abs(c.r - G.top.r);
+  if (!(diff === 1 || diff === 12)) return 'rank';
+  return 'ok';
+}
+function cardAnyMove(G) {
+  for (let y = 0; y < G.Rr; y++) for (let x = 0; x < G.C; x++) if (cardCanTake(G, x, y) === 'ok') return true;
+  return false;
+}
+const HX_BANK = {"6": ["111000/111100/222334/233334/233344/233445", "201133/211333/211334/133534/555554/555544", "000000/001100/041122/043122/431122/355122", "000000/000001/222111/221333/224333/544444", "000114/001114/221134/221334/223344/233445", "333000/333001/330222/344452/444555/445555", "111000/111110/332314/333334/333344/333445", "333100/343122/443222/433222/443335/455555", "011112/112222/122444/124443/244455/444555", "441110/441110/443122/443335/455555/555555", "111103/441103/441223/441123/445335/455555", "001113/011223/002223/022333/223444/244445", "111100/111111/221111/423331/423335/223355", "111100/111110/311122/334222/334222/544444", "000223/422143/421433/444353/445555/455555", "330001/330011/333244/333444/534554/555554", "000002/010222/112224/112334/122444/114445", "113220/133322/133322/553342/555422/555444", "120223/122233/122333/111333/113354/115555", "332200/322201/333244/332444/354544/555544", "201115/221355/211335/413355/443445/444455", "332200/332201/333200/335540/554444/555544", "110004/110044/322444/322444/225444/555544", "111000/121100/221100/223110/433335/433355"], "7": ["4441001/4411111/4432211/4433211/4555516/4555566/4455666", "0111224/1133224/1332244/1332446/3324556/2245556/2445566", "0002225/0102225/1122335/1223345/1333445/1344455/1444556", "1110244/1112244/1122444/3224444/2255554/2555556/5556666", "0000000/0000012/0001122/0443222/4463222/6653322/6663333", "1111100/1111100/1111120/4433200/4455000/4555000/6555555", "1220000/1222000/2223040/2333344/2333445/3333456/3333456", "0112224/1122244/1223344/2233444/2336445/6336655/6666655", "1100000/1120005/2200055/2223355/2233354/2233544/2244466", "3333001/3333211/3332211/5535444/5554444/5566666/6666666", "3311110/3333112/3333122/5533444/5534444/5566666/6666666", "0000000/2020211/2222221/2232211/3354411/5544444/5664444", "3310000/3311100/3311022/3330222/3344222/5554442/5655552", "3300012/3300112/3304122/3334222/3344222/5444422/6644422", "0000001/0000011/0011112/4455333/4655333/6665533/6666555", "3002211/3022211/3322444/5324444/5556646/5566666/5566666", "4444100/4441022/4444432/4446332/4465533/6655533/6666533", "0111111/0111133/0022333/0223335/2223445/2234555/4444556", "2222000/2332001/3332211/3322211/3344111/6541111/6666111", "0112234/1112344/2223344/2333444/3334455/3665556/6666666"]}; // ready-made puzzles with exactly one solution
+/*LOGIC-END*/
+
+/* ================= UI ================= */
+const $ = id => document.getElementById(id);
+
+/* tabs */
+const TABS = ['petek', 'boya', 'kart'];
+function show(tab) {
+  if (!TABS.includes(tab)) tab = 'petek';
+  TABS.forEach(t => {
+    $('p-' + t).classList.toggle('on', t === tab);
+    $('t-' + t).setAttribute('aria-selected', t === tab);
+  });
+  if (tab === 'boya') drawPaint();
+}
+document.querySelectorAll('nav button').forEach(b => b.addEventListener('click', () => { location.hash = b.dataset.tab; }));
+addEventListener('hashchange', () => show(location.hash.slice(1)));
+
+/* ---- Pətək UI ---- */
+const HXC = ['#ffd45c', '#9fd8ff', '#ffb3c7', '#b6e8a6', '#d2b8ff', '#ffc69a', '#a7f0e4'];
+let HXL = null, HXS = null; // level, state per cell 0/1/2
+function hxNew(N) {
+  const bank = HX_BANK[N];
+  HXL = bank ? { N, reg: bank[Math.floor(Math.random() * bank.length)].split('/').map(r => [...r].map(Number)) } : hexGen(N);
+  HXS = Array.from({ length: N }, () => new Array(N).fill(0));
+  $('hx-msg').textContent = ''; $('hx-msg').className = 'msg';
+  drawHex();
+}
+function hexPath(cx, cy, s) {
+  let d = '';
+  for (let i = 0; i < 6; i++) {
+    const a = Math.PI / 180 * (60 * i - 30);
+    d += (i ? 'L' : 'M') + (cx + s * Math.cos(a)).toFixed(1) + ' ' + (cy + s * Math.sin(a)).toFixed(1);
+  }
+  return d + 'Z';
+}
+function beeSvg(x, y, s, bad) {
+  const k = s / 30;
+  return `<g transform="translate(${x} ${y}) scale(${k})">
+    <ellipse cx="-6" cy="-10" rx="8" ry="6" fill="#fff" opacity=".9" stroke="#1f2230" stroke-width="1.5"/>
+    <ellipse cx="6" cy="-10" rx="8" ry="6" fill="#fff" opacity=".9" stroke="#1f2230" stroke-width="1.5"/>
+    <ellipse cx="0" cy="2" rx="14" ry="10" fill="${bad ? '#e5402a' : '#f6b400'}" stroke="#1f2230" stroke-width="2"/>
+    <path d="M-4 -7v18M4 -7v18" stroke="#1f2230" stroke-width="4"/>
+    <circle cx="-13" cy="0" r="2" fill="#1f2230"/></g>`;
+}
+function drawHex() {
+  const { N, reg } = HXL, s = 30, k = Math.sqrt(3);
+  const bees = [];
+  for (let r = 0; r < N; r++) for (let q = 0; q < N; q++) if (HXS[r][q] === 2) bees.push([q, r]);
+  const bad = hexConflicts(N, reg, bees);
+  let out = '';
+  for (let r = 0; r < N; r++) for (let q = 0; q < N; q++) {
+    const x = s * k * (q + r / 2), y = s * 1.5 * r, st = HXS[r][q];
+    out += `<path d="${hexPath(x, y, s - 1)}" fill="${HXC[reg[r][q]]}" stroke="#ffffff" stroke-width="2.5" data-q="${q}" data-r="${r}" style="cursor:pointer"/>`;
+    if (st === 1) out += `<circle cx="${x}" cy="${y}" r="4" fill="#1f2230" opacity=".55" pointer-events="none"/>`;
+    if (st === 2) out += `<g pointer-events="none">${beeSvg(x, y, s * 0.9, bad.has(q + ',' + r))}</g>`;
+  }
+  const minX = -s * k / 2 - 4, maxX = s * k * (N - 1 + (N - 1) / 2) + s * k / 2 + 4;
+  const svg = $('hx');
+  svg.setAttribute('viewBox', `${minX} ${-s - 4} ${maxX - minX} ${s * 1.5 * (N - 1) + 2 * s + 8}`);
+  svg.innerHTML = out;
+  if (bees.length === N && bad.size === 0) {
+    $('hx-msg').textContent = 'Əla! Tapmaca həll olundu. Yenisi üçün çətinlik düyməsinə bas.';
+    $('hx-msg').className = 'msg win';
+  } else { $('hx-msg').textContent = bees.length ? `Arılar: ${bees.length} / ${N}` : ''; $('hx-msg').className = 'msg'; }
+}
+$('hx').addEventListener('click', e => {
+  const t = e.target.closest('path[data-q]');
+  if (!t) return;
+  const q = +t.dataset.q, r = +t.dataset.r;
+  HXS[r][q] = (HXS[r][q] + 1) % 3;
+  drawHex();
+});
+document.querySelectorAll('#p-petek [data-n]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#p-petek [data-n]').forEach(x => x.classList.toggle('sel', x === b));
+  hxNew(+b.dataset.n);
+}));
+$('hx-clear').addEventListener('click', () => { HXS = HXS.map(r => r.map(() => 0)); drawHex(); });
+
+/* ---- Boya UI ---- */
+let PL = null, PTimer = null, flashes = [];
+const cv = $('bc'), cx = cv.getContext('2d');
+function bNew(pi) {
+  PL = paintLevel(pi); flashes = [];
+  $('b-msg').textContent = ''; $('b-msg').className = 'msg';
+  renderPaintUI(); drawPaint();
+}
+function lanePos(L, pos) {
+  const { W, H } = L;
+  if (pos < 0) return [0.5, 0.5];
+  if (pos < W) return [pos + 1.5, 0.5];
+  if (pos < W + H) return [W + 1.5, pos - W + 1.5];
+  if (pos < 2 * W + H) return [W - (pos - W - H) + 0.5, H + 1.5];
+  return [0.5, H - (pos - 2 * W - H) + 0.5];
+}
+function drawPaint() {
+  if (!PL) return;
+  const L = PL, pal = PICS[L.pi].pal;
+  const pw = cv.parentElement.clientWidth;
+  if (!pw) return; // panel hidden
+  const w = Math.min(pw - 28, 560);
+  const cs = Math.max(14, Math.floor(w / (L.W + 2))), dpr = devicePixelRatio || 1;
+  cv.width = cs * (L.W + 2) * dpr; cv.height = cs * (L.H + 2) * dpr;
+  cv.style.maxWidth = cs * (L.W + 2) + 'px';
+  cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  const dark = matchMedia('(prefers-color-scheme: dark)').matches && document.documentElement.dataset.theme !== 'light' || document.documentElement.dataset.theme === 'dark';
+  cx.clearRect(0, 0, cs * (L.W + 2), cs * (L.H + 2));
+  // belt
+  cx.fillStyle = dark ? '#2b2e38' : '#ece6d8';
+  cx.beginPath(); cx.roundRect(0, 0, cs * (L.W + 2), cs * (L.H + 2), cs * 0.5); cx.fill();
+  cx.fillStyle = dark ? '#16171d' : '#fffaf0';
+  cx.fillRect(cs, cs, cs * L.W, cs * L.H);
+  // cells
+  for (let y = 0; y < L.H; y++) for (let x = 0; x < L.W; x++) {
+    const c = L.grid[y][x];
+    if (!c) continue;
+    const px = cs * (x + 1), py = cs * (y + 1);
+    if (L.painted[y][x]) {
+      cx.fillStyle = pal[c]; cx.fillRect(px + 1, py + 1, cs - 2, cs - 2);
+    } else {
+      cx.fillStyle = dark ? '#22242d' : '#ffffff'; cx.fillRect(px + 1, py + 1, cs - 2, cs - 2);
+      cx.strokeStyle = dark ? '#3a3e4a' : '#d8d1c1'; cx.lineWidth = 1; cx.strokeRect(px + 1.5, py + 1.5, cs - 3, cs - 3);
+      cx.fillStyle = pal[c]; cx.beginPath(); cx.arc(px + cs / 2, py + cs / 2, cs * 0.14, 0, 7); cx.fill();
+    }
+  }
+  // flashes (lines from brush to painted cell)
+  const now = performance.now();
+  flashes = flashes.filter(f => now - f.t < 180);
+  for (const f of flashes) {
+    cx.strokeStyle = pal[f.c]; cx.lineWidth = cs * 0.18; cx.lineCap = 'round';
+    cx.beginPath(); cx.moveTo(f.bx * cs, f.by * cs); cx.lineTo(cs * (f.x + 1.5), cs * (f.y + 1.5)); cx.stroke();
+  }
+  // brushes
+  for (const b of L.belt) {
+    const [bx, by] = lanePos(L, b.pos);
+    cx.fillStyle = pal[b.c]; cx.strokeStyle = '#1f2230'; cx.lineWidth = 2;
+    cx.beginPath(); cx.arc(bx * cs, by * cs, cs * 0.42, 0, 7); cx.fill(); cx.stroke();
+    cx.fillStyle = '#fff'; cx.font = `900 ${Math.round(cs * 0.42)}px Nunito, sans-serif`;
+    cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    cx.fillText(b.paint, bx * cs, by * cs + 1);
+  }
+}
+function brushBtn(b, cls, attrs = '') {
+  return `<button class="br ${cls}" style="background:${PICS[PL.pi].pal[b.c]}" ${attrs}>${b.paint}</button>`;
+}
+function renderPaintUI() {
+  const L = PL;
+  $('bs').innerHTML = L.slots.map((b, i) => `<div class="slot">${b ? brushBtn(b, 'go', `data-slot="${i}" aria-label="Gözləmə yerindəki fırçanı göndər"`) : ''}</div>`).join('');
+  $('bq').innerHTML = L.cols.map((col, ci) => `<div class="col">${col.slice(0, 4).map((b, i) => i === 0
+    ? brushBtn(b, 'go', `data-col="${ci}" aria-label="Fırçanı göndər"`)
+    : brushBtn(b, 'small', 'tabindex="-1" disabled')).join('') || '<span class="note">boş</span>'}</div>`).join('');
+}
+function paintTick() {
+  const L = PL;
+  const hits = paintStep(L);
+  const now = performance.now();
+  hits.forEach(([x, y, b]) => { const [bx, by] = lanePos(L, b.pos); flashes.push({ x, y, c: b.c, bx, by, t: now }); });
+  if (L.over) stopPaint();
+  renderPaintUI(); drawPaint();
+  if (L.over === 1) { $('b-msg').textContent = `Şəkil tamamlandı: ${PICS[L.pi].name}!`; $('b-msg').className = 'msg win'; }
+  if (L.over === -1) { $('b-msg').textContent = 'Gözləmə yerləri doldu, uduzdun. "Yenidən" düyməsinə bas.'; $('b-msg').className = 'msg lose'; }
+  if (!L.belt.length && !L.over) stopPaint();
+}
+function startPaint() { if (!PTimer) PTimer = setInterval(paintTick, 75); }
+function stopPaint() { clearInterval(PTimer); PTimer = null; }
+$('bq').addEventListener('click', e => {
+  const b = e.target.closest('[data-col]'); if (!b) return;
+  const col = PL.cols[+b.dataset.col];
+  if (col.length && paintLaunch(PL, col[0])) { col.shift(); renderPaintUI(); startPaint(); }
+  else if (!PL.over) { $('b-msg').textContent = 'Yolda eyni anda ən çox 5 fırça ola bilər.'; $('b-msg').className = 'msg'; }
+});
+$('bs').addEventListener('click', e => {
+  const b = e.target.closest('[data-slot]'); if (!b) return;
+  const i = +b.dataset.slot;
+  if (paintLaunch(PL, PL.slots[i])) { PL.slots[i] = null; renderPaintUI(); startPaint(); }
+});
+document.querySelectorAll('#p-boya [data-pic]').forEach(b => b.addEventListener('click', () => {
+  document.querySelectorAll('#p-boya [data-pic]').forEach(x => x.classList.toggle('sel', x === b));
+  stopPaint(); bNew(+b.dataset.pic);
+}));
+$('b-re').addEventListener('click', () => { stopPaint(); bNew(PL.pi); });
+const ro = new ResizeObserver(() => drawPaint()); ro.observe(cv.parentElement);
+
+/* ---- Kart UI ---- */
+const SU = ['♠', '♥', '♦', '♣'], RK = ['', 'A', '2', '3', '4', '5', '6', '7', '8', '9', '10', 'J', 'Q', 'K'], AR = { U: '↑', R: '→', D: '↓', L: '←' };
+let KG = null;
+function kNew() { KG = cardGen(); $('k-msg').textContent = ''; $('k-msg').className = 'msg'; drawCards(); }
+function drawCards(flag) {
+  const G = KG;
+  let h = '';
+  for (let y = 0; y < G.Rr; y++) for (let x = 0; x < G.C; x++) {
+    const c = G.board[y][x];
+    if (!c) { h += '<div class="cell"></div>'; continue; }
+    const st = cardCanTake(G, x, y), red = c.s === 1 || c.s === 2;
+    const cls = ['kc', red ? 'red' : '', st === 'ok' && !G.over ? 'ok' : '', flag && flag.x === x && flag.y === y ? 'bad' : '', flag && flag.bx === x && flag.by === y ? 'block' : ''].join(' ');
+    h += `<div class="cell"><button class="${cls}" data-x="${x}" data-y="${y}" aria-label="${RK[c.r]} ${SU[c.s]}, ox ${AR[c.d]}"><span class="rk">${RK[c.r]}${SU[c.s]}</span><span class="ar">${AR[c.d]}</span></button></div>`;
+  }
+  $('kg').innerHTML = h;
+  const f = $('k-f'); f.textContent = RK[G.top.r] + SU[G.top.s]; f.className = 'found' + (G.top.s === 1 || G.top.s === 2 ? ' red' : '');
+  $('k-h').textContent = '♥'.repeat(G.lives) + '♡'.repeat(3 - G.lives);
+  $('k-stock').textContent = `Kolodadan çək (${G.stock.length})`;
+  $('k-stock').disabled = !G.stock.length || !!G.over;
+}
+function kCheckEnd() {
+  const G = KG, left = G.board.flat().filter(Boolean).length;
+  if (!left) { G.over = 1; $('k-msg').textContent = 'Qələbə! Bütün kartlar götürüldü.'; $('k-msg').className = 'msg win'; }
+  else if (G.lives <= 0) { G.over = -1; $('k-msg').textContent = 'Canlar bitdi. "Yeni oyun" düyməsinə bas.'; $('k-msg').className = 'msg lose'; }
+  else if (!G.stock.length && !cardAnyMove(G)) { G.over = -1; $('k-msg').textContent = `Hərəkət qalmadı, masada ${left} kart qaldı.`; $('k-msg').className = 'msg lose'; }
+}
+$('kg').addEventListener('click', e => {
+  const b = e.target.closest('[data-x]'); if (!b || KG.over) return;
+  const x = +b.dataset.x, y = +b.dataset.y, G = KG, c = G.board[y][x];
+  const st = cardCanTake(G, x, y);
+  if (st === 'blocked') {
+    const [bx, by] = rayClear(G.board, G.C, G.Rr, x, y, c.d);
+    G.lives--; $('k-msg').textContent = 'Oxun yolu bağlıdır, bir can itirdin.'; $('k-msg').className = 'msg lose';
+    kCheckEnd(); drawCards({ x, y, bx, by }); return;
+  }
+  if (st === 'rank') { $('k-msg').textContent = `Bu kart ${RK[G.top.r]} ilə ardıcıl deyil.`; $('k-msg').className = 'msg'; drawCards({ x, y }); return; }
+  b.classList.add('gone');
+  setTimeout(() => {
+    G.board[y][x] = null; G.top = { r: c.r, s: c.s };
+    $('k-msg').textContent = ''; $('k-msg').className = 'msg';
+    kCheckEnd(); drawCards();
+  }, 220);
+});
+$('k-stock').addEventListener('click', () => {
+  const G = KG; if (!G.stock.length || G.over) return;
+  G.top = G.stock.shift(); $('k-msg').textContent = ''; kCheckEnd(); drawCards();
+});
+$('k-new').addEventListener('click', kNew);
+
+/* boot */
+for (const f of [() => hxNew(5), () => bNew(0), kNew]) { try { f(); } catch (err) { console.error(err); } }
+show(location.hash.slice(1));
+window.claude?.hot?.snapshot?.(() => ({ tab: location.hash.slice(1) }));
+}
+</script>
+</body>
+</html>
