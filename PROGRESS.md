@@ -127,3 +127,58 @@ Heç bir əmr bloklanmadı, heç bir işdə 10 dəqiqədən çox ilişib qalmad�
   Testlər: `Tests/EditMode/FairStockHintTests.cs` (5 test). Hamısı birlikdə 76/76 keçir.
 - **Yoxlayın:** çətin olmayan səviyyədə qəsdən ilişin və "Çək" basın: gələn kart açıq kartlardan birinə uyğun
   olmalıdır. Son 1–2 kartda da çəkiş həmişə uyğun gəlməlidir.
+
+---
+
+## 22 dekabr, üçüncü hissə: 13 problem
+
+Unity redaktoru açıq idi (layihəni kilidləyir), ona görə testləri və ekran şəkillərini layihənin
+müvəqqəti surətində batchmode ilə işlətdim. Redaktoru bağlamadım. Yeni faylların `.meta` faylları da o surətdən
+götürülüb, ona görə GUID-lər sabitdir. Redaktora qayıdanda Unity yeni faylları özü import edəcək.
+Testlər: **EditMode 94/94, PlayMode 9/9 keçir.** `CardArrows.slnx` və `ProjectSettings.asset`
+(redaktorun öz dəyişiklikləri) yenə commit edilmədi.
+
+| # | Problem | Nə etdim | Commit |
+|---|---|---|---|
+| 1 | Kartlar toxunuşa cavab vermir | `UI/RaycastProbe.cs`: hər kartın mərkəzinə və 4 küncünə `EventSystem.RaycastAll` atır. Menyu: **CardArrows → Debug raycast** (Play rejimində). PlayMode test 1–20-ci səviyyələri yoxlayır, uçan kart zamanı da. Uçan kart artıq toxunuşu tutmur (`CanvasGroup.blocksRaycasts=false`). | `ffcb225`, `72184cf` |
+| 2 | Təkrar kartlar | Rəqəm səviyyədə ən çox 4 dəfə; rənglər real dəstdəki kimi paylanır. Ədalətli koloda yalnız boş rəqəm+rəng gətirir. Testlər: 1–300, 1000 təsadüfi seed, ədalətli koloda ilə "səhlənkar oyun". | `87fa9ec` |
+| 3 | Rəqəmlər dar aralıqda | Yeni ardıcıllıq cari rəqəmdən 3+ addım uzaqda, az işlənmiş rəqəmdən başlayır. 12+ kartlı səviyyədə ≥8 fərqli rəqəm (4–300 test). Həll oluna bilmə testləri keçir. | `2636d0a` |
+| 4 | 1–3-də can itməsin | `GameState.ForgiveBlocked`; titrəmə, qırmızı kart və izah qalır, can/ulduz itmir. | `622a3f7` |
+| 5 | 3-cü səviyyənin mətni | `Meta/Tutorial.cs`: "Çək" mətni və əl yalnız hərəkət olmayanda; qalan vaxt əsas qayda mətni. | `084b8af` |
+| 6 | Əl kartı örtür | Barmaq kartın aşağı-sağ küncündə; sağ kənarda əl güzgü kimi çevrilir, aşağıda yuxarıdan göstərir, ekrandan çıxmır. PlayMode test. | `2822e3b` |
+| 7 | Səhv mesajı qalır | 2 saniyədən sonra öyrətmə mətni qayıdır. PlayMode test. | `c570a60` |
+| 8 | İpucu + ədalətli koloda | Əvvəl edilmişdi (`68fd7a0`), testləri (`FairStockHintTests`) yenə keçir. | `68fd7a0` |
+| 9 | "Qələbə yolu yoxdur" mesajı | 15-ci səviyyədən əvvəl (Geri al yoxdur): "Qələbə yolu yoxdur. Yenidən başla." | `bc05ff8` |
+| 10 | Tək hərəkət = pulsuz ipucu | İşıqlandırma açıq və cəmi 1 hərəkət (kart və ya "Çək") varsa, ipucu pulsuzdur. | `bc05ff8` (9 ilə bir commit) |
+| 11 | Safe area | Bütün ekranlar və pop-up-lar safe area içində; dəyişəndə yenidən tətbiq olunur. Ekran şəkilləri indi iPhone SE və iPhone 12 Pro ölçüsündə. | `6557c2a` |
+| 12 | Lövhə bütün yeri tutsun | Yuxarı və aşağı panellər sabit hündürlükdə, lövhə aradakı bütün yeri tutur; kartlar maksimum, həmişə 2:3. SE-də sığır (şəkillərdə yoxladım). | `6557c2a` (11 ilə bir commit) |
+| 13 | Pop-up və naviqasiya | Uduzma paneli "Lövhədə N kart qaldı" yazır, hündürlüyü məzmuna görədir. Menyu/Yenidən səviyyənin ortasında Bəli/Xeyr soruşur, hərəkət yoxdursa soruşmur. | `dd4a8c1` |
+| GDD | | 200 başlanğıc sikkə, 1–3-də can itmir, unikal kartlar, pulsuz ipucu, təsdiq qaydası, lövhə düzülüşü. | `ff174ad` |
+
+### Şübhəli və ya həll olunmamış
+- **Problem 1:** testlərdə heç bir kartın üstündə gizli element tapılmadı (mərkəz + 4 künc, 1–20-ci səviyyələr,
+  uçan kart zamanı da). Tapılan yeganə real səbəb uçan kartın 0,28 saniyə ərzində başqa kartların üstündən
+  keçərkən toxunuşu tutması idi; düzəldildi. Yeni düzülüşdə kartlar da tamamilə yenidən yerləşdirildi.
+  Problem yenə olsa: Play rejimində **CardArrows → Debug raycast** basın və Console-dakı sarı sətirləri mənə göndərin.
+  Telefonda (toxunuşla) ayrıca yoxlamaq lazımdır, çünki testlər siçan/kod toxunuşu ilə işləyir.
+- 9 və 10, həmçinin 11 və 12 bir-birinə çox bağlı olduğu üçün cüt-cüt bir commit-də getdi.
+- Kart üzərindəki rəqəm şrifti indi kartla birlikdə böyüyür; çox böyük kartlarda (1-ci səviyyə) rəqəm iri görünür.
+
+### Redaktorda yoxlayın (problem nömrəsinə görə)
+1. Play → bir neçə səviyyədə kartların **sağ yarısına**, xüsusən sağ sütunda, toxunun. Sonra **CardArrows → Debug raycast**:
+   Console-da "all cards receive taps" yazmalıdır.
+2. Bir səviyyədə eyni kartı (məs. iki dənə 7♥) axtarın: olmamalıdır. Çəkişlərdə də.
+3. 6-cı səviyyəyə baxın: rəqəmlər A-dan K-ya qədər geniş yayılmalıdır.
+4. 1–3-cü səviyyədə qəsdən bağlı karta toxunun: ürək itməməlidir, qələbədə 3 ulduz.
+5. 3-cü səviyyə: əvvəl əsas qayda mətni; hərəkət qalmayanda "Hərəkət yoxdursa…" və "Çək"ə işarə edən əl.
+6. 1-ci səviyyə və ipucu: əl kartın aşağı-sağ küncündə, ox və rəqəm görünür; sağ və aşağı kənardakı kartlarda da.
+7. Səhv toxunuşdan sonra mesaj 2 saniyəyə itir, öyrətmə mətni qayıdır.
+8. Adi səviyyədə ilişin və İpucu basın: "Çək" göstərilməlidir.
+9. 5–14-cü səviyyədə qələbə yolu itəndə İpucu: "Qələbə yolu yoxdur. Yenidən başla."
+10. Ayarlarda işıqlandırma açıq, tək bir hərəkət qalanda İpucu: sayı azalmamalıdır.
+11–12. Game görünüşündə ölçünü dəyişin (məs. 750×1334 və 1170×2532) və ya **Device Simulator**-da iPhone SE /
+   iPhone 12 Pro seçin: hər şey safe area içində, lövhə panellər arasında, kartlar 2:3.
+   Hazır şəkillər: **CardArrows → Export screen previews** → `Logs/ScreenPreview` (`se_*`, `12pro_*`).
+13. Uduzun: panel kiçik, "Lövhədə N kart qaldı" yazır. Bir kart götürün, sonra Menyu və Yenidən: sual çıxmalıdır;
+   yeni başlanan səviyyədə sual çıxmamalıdır.
+- **Telefon:** bu dəyişikliklər (toxunuş, safe area, düzülüş) telefonda yoxlanmağa dəyər: GitHub → Actions → "iOS test build".
