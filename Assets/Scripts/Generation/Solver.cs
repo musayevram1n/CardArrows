@@ -10,6 +10,8 @@ namespace CardArrows.Generation
     /// foundation rank, stock position). Lives do not matter: the solver never makes a blocked move.
     /// Each card's arrow path is precomputed as a bit mask, so "path clear" is one AND operation.
     /// Used by the Hint booster.
+    /// When the state has the fair-stock rule, a draw gives the same card the game would give
+    /// (the rule is a fixed function of cards left, foundation and stock position), so the search is exact.
     /// </summary>
     public sealed class Solver
     {
@@ -21,6 +23,8 @@ namespace CardArrows.Generation
         readonly ulong[] _ray;    // per cell: cells on the arrow path
         readonly int[] _stock;    // ranks of the whole stock
         readonly int _limit;
+        readonly FairStock _fair;
+        readonly Board _template;   // start board; cards not in the mask are removed to rebuild a position
         readonly HashSet<Key> _dead = new HashSet<Key>();
         int _nodes;
         bool _aborted;
@@ -44,6 +48,8 @@ namespace CardArrows.Generation
                 }
             _stock = g.StockRanks();
             _limit = limit;
+            _fair = g.Fair;
+            _template = b;
         }
 
         /// <summary>Finds a first move that keeps the level solvable. step is only valid when Solvable.</summary>
@@ -65,7 +71,7 @@ namespace CardArrows.Generation
             }
             if (si < s._stock.Length)
             {
-                bool ok = s.Solve(mask, s._stock[si], si + 1);
+                bool ok = s.Solve(mask, s.DrawRank(mask, top, si), si + 1);
                 if (s._aborted) return SolveResult.TooHard;
                 if (ok) { step = SolutionStep.Draw(); return SolveResult.Solvable; }
             }
@@ -89,6 +95,17 @@ namespace CardArrows.Generation
             public override int GetHashCode() { unchecked { return ((int)Mask ^ (int)(Mask >> 32)) * 397 ^ TopAndStock; } }
         }
 
+        /// <summary>Rank of the card drawn at stock position si, with the fair-stock rule applied if the level has it.</summary>
+        int DrawRank(ulong mask, int top, int si)
+        {
+            if (_fair == null) return _stock[si];
+            var board = _template.Clone();
+            for (int i = 0; i < _rank.Length; i++)
+                if ((mask & (1UL << i)) == 0 && board.Has(i % _cols, i / _cols)) board.Remove(i % _cols, i / _cols);
+            var topCard = top == JokerRank ? FaceCard.Joker() : new FaceCard(top, 0);
+            return _fair.Choose(board, topCard, si, new FaceCard(_stock[si], 0)).Rank;
+        }
+
         bool CanTake(ulong mask, int top, int i)
         {
             if ((mask & (1UL << i)) == 0 || (_ray[i] & mask) != 0) return false;
@@ -110,7 +127,7 @@ namespace CardArrows.Generation
             }
             if (si < _stock.Length)
             {
-                if (Solve(mask, _stock[si], si + 1)) return true;
+                if (Solve(mask, DrawRank(mask, top, si), si + 1)) return true;
                 if (_aborted) return false;
             }
             _dead.Add(key);

@@ -122,7 +122,8 @@ Heç bir əmr bloklanmadı, heç bir işdə 10 dəqiqədən çox ilişib qalmad�
 - **Ədalətli koloda** (`Core/FairStock.cs`, GDD 2.2): ilişəndə kolodadan gələn kart yolu açıq kartlardan birinə ±1
   uyğun olur. Adi səviyyədə hər dəfə, çətin səviyyədə yalnız 3 və daha az kart qalanda; 1–2 kart qalanda həmişə.
   Ayrıca testlər: `Tests/EditMode/FairStockTests.cs` (13 test). Hamısı birlikdə 71/71 keçir.
-- **Qalan kiçik məsələ:** İpucu həlledicisi kolodanı generatorun qurduğu kimi hesablayır, ədalətli kolodanı nəzərə
-  almır. Ona görə nadir hallarda "qələbə yolu yoxdur" deyə bilər, halbuki ədalətli koloda oyunçunu xilas edərdi.
+- **İpucu ədalətli kolodanı nəzərə alır:** həlledici hər çəkişdə oyunun verəcəyi eyni kartı hesablayır.
+  Ədalətli koloda xilas edə bilirsə, əl "Çək" düyməsini göstərir, "qələbə yolu yoxdur" demir.
+  Testlər: `Tests/EditMode/FairStockHintTests.cs` (5 test). Hamısı birlikdə 76/76 keçir.
 - **Yoxlayın:** çətin olmayan səviyyədə qəsdən ilişin və "Çək" basın: gələn kart açıq kartlardan birinə uyğun
   olmalıdır. Son 1–2 kartda da çəkiş həmişə uyğun gəlməlidir.

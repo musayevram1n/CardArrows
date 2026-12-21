@@ -187,6 +187,8 @@ Bakı, İstanbul, Roma, Paris, London, Amsterdam, Barselona, Qahirə, Dubay, Mum
 | **Joker** | Masa kartını istənilən rəqəmlə uyğunlaşan joker ilə əvəz edir | 10-cu səviyyə | 2 | 90 sikkə |
 | **Geri al** | Son hərəkəti ləğv edir (itirilmiş canı qaytarmır) | 15-ci səviyyə | 3 | 40 sikkə |
 
+- **İpucu** ədalətli kolodanı nəzərə alır (bax: 2.2). Ədalətli koloda oyunçunu xilas edə bilirsə, ipucu "qələbə yolu yoxdur" demir, "Çək" düyməsini göstərir.
+
 Rəqəmlər ilkindir, test zamanı tənzimlənəcək.
 
 ### 6.3 Uduzanda "davam et"

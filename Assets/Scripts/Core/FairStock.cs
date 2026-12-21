@@ -25,39 +25,53 @@ namespace CardArrows.Core
         }
 
         /// <summary>True if the rule should act on a draw from this position (before the draw).</summary>
-        public bool Applies(GameState g)
+        public bool Applies(GameState g) { return Applies(g.Board, g.Top); }
+
+        public bool Applies(Board b, FaceCard top)
         {
-            int left = g.Board.Count;
+            int left = b.Count;
             if (left == 0) return false;
             if (left <= AlwaysFitCardLimit) return true;
-            if (g.AnyMove()) return false;
+            if (AnyMove(b, top)) return false;
             return !_hardLevel || left <= HardLevelCardLimit;
         }
 
         /// <summary>Returns the card that is actually drawn: the real one, or a fitting replacement.</summary>
-        public FaceCard Choose(GameState g, FaceCard natural)
-        {
-            if (!Applies(g)) return natural;
+        public FaceCard Choose(GameState g, FaceCard natural) { return Choose(g.Board, g.Top, g.StockIndex, natural); }
 
-            var b = g.Board;
+        /// <summary>Same as Choose(GameState, ...) for a bare position; the solver uses this to plan with fair draws.</summary>
+        public FaceCard Choose(Board b, FaceCard top, int stockIndex, FaceCard natural)
+        {
+            if (!Applies(b, top)) return natural;
+
             int clearCount = 0;
             for (int y = 0; y < b.Rows; y++)
                 for (int x = 0; x < b.Cols; x++)
-                    if (g.IsClear(x, y))
+                    if (IsClear(b, x, y))
                     {
                         if (Card.RanksAreNeighbours(b.Get(x, y).Rank, natural.Rank)) return natural;
                         clearCount++;
                     }
             if (clearCount == 0) return natural;
 
-            var rng = new Prng(Prng.SeedFor((int)(b.Mask % 1000003UL), (int)(_seed ^ (uint)g.StockIndex * 2654435761u)));
+            var rng = new Prng(Prng.SeedFor((int)(b.Mask % 1000003UL), (int)(_seed ^ (uint)stockIndex * 2654435761u)));
             int pick = rng.Next(0, clearCount - 1);
             int step = rng.NextDouble() < 0.5 ? 1 : -1;
             for (int y = 0; y < b.Rows; y++)
                 for (int x = 0; x < b.Cols; x++)
-                    if (g.IsClear(x, y) && pick-- == 0)
+                    if (IsClear(b, x, y) && pick-- == 0)
                         return new FaceCard(Card.WrapRank(b.Get(x, y).Rank + step), natural.Suit);
             return natural;
+        }
+
+        static bool IsClear(Board b, int x, int y) { return b.Has(x, y) && b.IsPathClear(x, y, b.Get(x, y).Arrow); }
+
+        static bool AnyMove(Board b, FaceCard top)
+        {
+            for (int y = 0; y < b.Rows; y++)
+                for (int x = 0; x < b.Cols; x++)
+                    if (IsClear(b, x, y) && top.Accepts(b.Get(x, y).Rank)) return true;
+            return false;
         }
     }
 }
