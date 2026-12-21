@@ -24,6 +24,8 @@ namespace CardArrows.Generation
         readonly int[] _stock;    // ranks of the whole stock
         readonly int _limit;
         readonly FairStock _fair;
+        readonly GameState _state;   // for the "card already used" check of fair draws
+        readonly int[] _stockSuit;
         readonly Board _template;   // start board; cards not in the mask are removed to rebuild a position
         readonly HashSet<Key> _dead = new HashSet<Key>();
         int _nodes;
@@ -49,6 +51,8 @@ namespace CardArrows.Generation
             _stock = g.StockRanks();
             _limit = limit;
             _fair = g.Fair;
+            _state = g;
+            _stockSuit = g.StockSuits();
             _template = b;
         }
 
@@ -103,7 +107,7 @@ namespace CardArrows.Generation
             for (int i = 0; i < _rank.Length; i++)
                 if ((mask & (1UL << i)) == 0 && board.Has(i % _cols, i / _cols)) board.Remove(i % _cols, i / _cols);
             var topCard = top == JokerRank ? FaceCard.Joker() : new FaceCard(top, 0);
-            return _fair.Choose(board, topCard, si, new FaceCard(_stock[si], 0)).Rank;
+            return _fair.Choose(board, topCard, si, new FaceCard(_stock[si], _stockSuit[si]), (r, su) => _state.IsCardUsed(r, su, si)).Rank;
         }
 
         bool CanTake(ulong mask, int top, int i)

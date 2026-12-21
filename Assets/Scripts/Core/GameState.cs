@@ -29,6 +29,10 @@ namespace CardArrows.Core
 
         readonly List<FaceCard> _stock;
         int _stockIndex;
+        // Cards of the level at the start (board + table card), never changed: used to keep every card unique.
+        readonly List<FaceCard> _startCards;
+        // The card actually shown for each stock position already drawn (differs from _stock when the fair stock helped).
+        readonly FaceCard[] _drawn;
         public int StockCount { get { return _stock.Count - _stockIndex; } }
         /// <summary>How many stock cards were already drawn.</summary>
         public int StockIndex { get { return _stockIndex; } }
@@ -57,6 +61,11 @@ namespace CardArrows.Core
             Board = board.Clone();
             Top = top;
             _stock = new List<FaceCard>(stock);
+            _drawn = new FaceCard[_stock.Count];
+            _startCards = new List<FaceCard> { top };
+            for (int y = 0; y < board.Rows; y++)
+                for (int x = 0; x < board.Cols; x++)
+                    if (board.Has(x, y)) _startCards.Add(new FaceCard(board.Get(x, y).Rank, board.Get(x, y).Suit));
             Lives = lives;
             Status = GameStatus.Playing;
             UpdateStatus();
@@ -68,10 +77,36 @@ namespace CardArrows.Core
             Board = o.Board.Clone();
             Top = o.Top;
             _stock = o._stock;          // never modified, safe to share
+            _startCards = o._startCards;
+            _drawn = (FaceCard[])o._drawn.Clone();
             _stockIndex = o._stockIndex;
             Lives = o.Lives;
             Status = o.Status;
             LoseReason = o.LoseReason;
+        }
+
+        /// <summary>
+        /// True if the card (rank, suit) already belongs to the level, seen from a draw at stock position drawIndex:
+        /// start board, start table card, stock cards still to come after it, and the cards really shown by earlier draws.
+        /// Draws later than the current position are taken as generated (the solver uses this for planning).
+        /// </summary>
+        public bool IsCardUsed(int rank, int suit, int drawIndex)
+        {
+            foreach (var c in _startCards) if (c.Rank == rank && c.Suit == suit && !c.IsJoker) return true;
+            for (int k = 0; k < _stock.Count; k++)
+            {
+                if (k == drawIndex) continue;
+                var c = k < drawIndex && k < _stockIndex ? _drawn[k] : _stock[k];
+                if (c.Rank == rank && c.Suit == suit) return true;
+            }
+            return false;
+        }
+
+        public int[] StockSuits()
+        {
+            var r = new int[_stock.Count];
+            for (int i = 0; i < r.Length; i++) r[i] = _stock[i].Suit;
+            return r;
         }
 
         /// <summary>Ranks of the whole stock in draw order (already drawn ones included; see StockIndex).</summary>
@@ -136,6 +171,7 @@ namespace CardArrows.Core
             Push(-1, -1);
             var natural = _stock[_stockIndex];
             Top = Fair != null ? Fair.Choose(this, natural) : natural;   // decided before the index moves
+            _drawn[_stockIndex] = Top;
             _stockIndex++;
             UpdateStatus();
             return true;

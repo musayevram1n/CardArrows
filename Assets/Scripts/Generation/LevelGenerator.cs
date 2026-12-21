@@ -33,7 +33,9 @@ namespace CardArrows.Generation
         static Level TryBuild(int levelNumber, LevelParams p, uint seed, Prng rng)
         {
             int n = p.Cards;
+            var count = new int[14];   // copies of each rank in the level: a real deck has only 4 (one per suit)
             int startRank = rng.Next(1, 13);
+            count[startRank]++;
             int cur = startRank;
             int run = rng.Next(p.RunMin, p.RunMax);
             int dir = rng.NextDouble() < 0.5 ? 1 : -1;
@@ -46,18 +48,32 @@ namespace CardArrows.Generation
             {
                 if (run == 0)
                 {
-                    cur = rng.Next(1, 13);
+                    cur = PickRank(rng, count, 1);
+                    if (cur == 0) return null;
+                    count[cur]++;
                     stockRanks.Add(cur);
                     drawBefore[i] = true;
                     run = rng.Next(p.RunMin, p.RunMax);
                     dir = rng.NextDouble() < 0.5 ? 1 : -1;
                 }
                 if (rng.NextDouble() < p.FlipChance) dir = -dir;
+                if (count[Card.WrapRank(cur + dir)] >= 4) dir = -dir;      // that rank is used up: turn around
+                if (count[Card.WrapRank(cur + dir)] >= 4) return null;     // both neighbours used up: try again
                 cur = Card.WrapRank(cur + dir);
+                count[cur]++;
                 order[i] = cur;
                 run--;
             }
-            for (int i = 0; i < p.Reserve; i++) stockRanks.Add(rng.Next(1, 13));
+            for (int i = 0; i < p.Reserve; i++)
+            {
+                int r = PickRank(rng, count, 1);
+                if (r == 0) return null;
+                count[r]++;
+                stockRanks.Add(r);
+            }
+
+            // Every rank + suit pair appears at most once (GDD 2.1): suits are dealt like a real deck.
+            var usedSuits = new int[14];   // bit s set = suit s of that rank is already in the level
 
             // Place cards in reverse pick order.
             var board = new Board(p.Cols, p.Rows);
@@ -76,13 +92,13 @@ namespace CardArrows.Generation
                     }
                 if (cands.Count == 0) return null;
                 var pick = cands[rng.Next(0, cands.Count - 1)];
-                board.Set(pick[0], pick[1], new Card(order[k], rng.Next(0, 3), (Direction)pick[2]));
+                board.Set(pick[0], pick[1], new Card(order[k], DealSuit(rng, usedSuits, order[k]), (Direction)pick[2]));
                 posX[k] = pick[0]; posY[k] = pick[1];
             }
 
-            var top = new FaceCard(startRank, rng.Next(0, 3));
+            var top = new FaceCard(startRank, DealSuit(rng, usedSuits, startRank));
             var stock = new List<FaceCard>(stockRanks.Count);
-            foreach (int r in stockRanks) stock.Add(new FaceCard(r, rng.Next(0, 3)));
+            foreach (int r in stockRanks) stock.Add(new FaceCard(r, DealSuit(rng, usedSuits, r)));
 
             var solution = new List<SolutionStep>(n + stockRanks.Count);
             for (int i = 0; i < n; i++)
@@ -95,6 +111,29 @@ namespace CardArrows.Generation
             {
                 Number = levelNumber, Seed = seed, Board = board, Top = top, Stock = stock, Solution = solution
             };
+        }
+
+        /// <summary>Random rank that still has fewer than 4 copies (0 if none).</summary>
+        static int PickRank(Prng rng, int[] count, int extra)
+        {
+            int free = 0;
+            for (int r = 1; r <= 13; r++) if (count[r] + extra <= 4) free++;
+            if (free == 0) return 0;
+            int pick = rng.Next(0, free - 1);
+            for (int r = 1; r <= 13; r++)
+                if (count[r] + extra <= 4 && pick-- == 0) return r;
+            return 0;
+        }
+
+        /// <summary>Random suit of this rank that is not used yet in the level; marks it used.</summary>
+        static int DealSuit(Prng rng, int[] usedSuits, int rank)
+        {
+            int free = 0;
+            for (int s = 0; s < 4; s++) if ((usedSuits[rank] & (1 << s)) == 0) free++;
+            int pick = rng.Next(0, free - 1);
+            for (int s = 0; s < 4; s++)
+                if ((usedSuits[rank] & (1 << s)) == 0 && pick-- == 0) { usedSuits[rank] |= 1 << s; return s; }
+            throw new System.InvalidOperationException("No free suit for rank " + rank);   // counts guarantee one
         }
     }
 }
