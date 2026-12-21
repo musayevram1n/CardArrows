@@ -1,0 +1,14 @@
+{
+    "name": "CardArrows.Generation",
+    "rootNamespace": "CardArrows.Generation",
+    "references": ["CardArrows.Core"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

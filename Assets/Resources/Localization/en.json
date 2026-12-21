@@ -1,0 +1,16 @@
+{
+  "entries": [
+    { "key": "ui.level", "value": "Level {0}" },
+    { "key": "ui.hard", "value": "Hard" },
+    { "key": "ui.draw", "value": "Draw ({0})" },
+    { "key": "ui.restart", "value": "Restart" },
+    { "key": "ui.next", "value": "Next" },
+    { "key": "ui.retry", "value": "Try again" },
+    { "key": "msg.blocked", "value": "The arrow's path is blocked. You lost a life." },
+    { "key": "msg.wrong_rank", "value": "{0} is not next to {1}." },
+    { "key": "msg.hint", "value": "Take a card whose arrow path is free and whose rank is one higher or lower." },
+    { "key": "win.title", "value": "You win!" },
+    { "key": "lose.lives", "value": "Out of lives." },
+    { "key": "lose.moves", "value": "No moves left." }
+  ]
+}

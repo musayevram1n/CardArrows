@@ -1,0 +1,16 @@
+{
+  "entries": [
+    { "key": "ui.level", "value": "Səviyyə {0}" },
+    { "key": "ui.hard", "value": "Çətin" },
+    { "key": "ui.draw", "value": "Çək ({0})" },
+    { "key": "ui.restart", "value": "Yenidən" },
+    { "key": "ui.next", "value": "Növbəti" },
+    { "key": "ui.retry", "value": "Yenidən cəhd et" },
+    { "key": "msg.blocked", "value": "Oxun yolu bağlıdır. Bir can itirdin." },
+    { "key": "msg.wrong_rank", "value": "{0} kartı {1} ilə ardıcıl deyil." },
+    { "key": "msg.hint", "value": "Oxunun yolu açıq və rəqəmi bir vahid böyük və ya kiçik olan kartı götür." },
+    { "key": "win.title", "value": "Qələbə!" },
+    { "key": "lose.lives", "value": "Canlar bitdi." },
+    { "key": "lose.moves", "value": "Hərəkət qalmadı." }
+  ]
+}

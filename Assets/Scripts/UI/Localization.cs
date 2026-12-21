@@ -1,0 +1,48 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+namespace CardArrows.UI
+{
+    /// <summary>Loads Resources/Localization/&lt;lang&gt;.json and returns text by key. Falls back to English, then to the key.</summary>
+    public static class Localization
+    {
+        [Serializable] class Entry { public string key; public string value; }
+        [Serializable] class Table { public Entry[] entries; }
+
+        static Dictionary<string, string> _current;
+        static Dictionary<string, string> _english;
+
+        public static void Load(string lang)
+        {
+            _english = Read("en");
+            _current = lang == "en" ? _english : Read(lang) ?? _english;
+        }
+
+        public static string LanguageFromSystem()
+        {
+            // Unity's SystemLanguage has no Azerbaijani entry, so check the OS culture name.
+            string iso = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
+            return iso == "az" ? "az" : "en";
+        }
+
+        public static string T(string key, params object[] args)
+        {
+            if (_current == null) Load(LanguageFromSystem());
+            string s;
+            if (!_current.TryGetValue(key, out s) && !_english.TryGetValue(key, out s)) s = key;
+            return args.Length == 0 ? s : string.Format(s, args);
+        }
+
+        static Dictionary<string, string> Read(string lang)
+        {
+            var asset = Resources.Load<TextAsset>("Localization/" + lang);
+            if (asset == null) return null;
+            var table = JsonUtility.FromJson<Table>(asset.text);
+            var d = new Dictionary<string, string>();
+            if (table != null && table.entries != null)
+                foreach (var e in table.entries) d[e.key] = e.value;
+            return d;
+        }
+    }
+}
