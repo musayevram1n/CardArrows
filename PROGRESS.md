@@ -1,77 +1,114 @@
 # PROGRESS
 
-Work log for the autonomous session of 22 Dec 2026 (owner away, no questions asked).
-Each task: compile check, EditMode tests in batch mode, separate commit, push to main.
+22 dekabr 2026-cı il: 1 saatlıq avtonom iş (sahib yox idi, sual verilmədi).
+Hər iş kompilyasiyadan və EditMode testlərindən keçdi (sonda **58/58**), ayrıca commit edildi və `main`-ə push olundu.
+Heç bir əmr bloklanmadı, heç bir işdə 10 dəqiqədən çox ilişib qalmadım.
 
-## Decisions
+| # | İş | Commit |
+|---|---|---|
+| 1 | Ox və kart rəngləri kodla çəkilən şəkillərlə | `1253cb1` |
+| 2 | Yaddaş: açılmış səviyyələr, ulduzlar, sikkələr | `4db9eee` |
+| 3 | Kömək vasitələri: İpucu, Geri al, Joker | `fdc1437` |
+| 4 | 1–3-cü səviyyə öyrətməsi | `6b535d1` |
+| 5 | Ana ekran və Bakının 20 səviyyəlik seçimi | `26b2e6b` |
+| 6 | Ayarlar ekranı (EN / AZ) | `e5c8199` |
+| 7 | Animasiyalar | `6210177` |
 
-### 1. Arrows and suits as code-drawn sprites
-- Chose code-drawn sprites (`Assets/Scripts/UI/Icons.cs`) over TextMeshPro: TMP needs its
-  "Essential Resources" imported by hand and a font asset that contains the glyphs; sprites need nothing.
-- Icons: arrow, 4 suits, heart (lives), star, lock, pointing hand, coin, circle, rounded rectangle
-  (9-sliced, used for cards and buttons). All white, tinted in code.
-- Dev tool: menu `CardArrows > Export icon preview` writes the icons as PNG to `Logs/IconPreview/`.
+---
 
-### 2. Saving progress (PlayerPrefs)
-- `Meta/Progress.cs` (pure C#) behind `ISaveService`; `Services/PlayerPrefsSaveService.cs` stores it.
-  Saved: highest unlocked level, best stars per level, coins. Flushed after each win and when the app pauses.
-- GDD 15.3 says a JSON file in `persistentDataPath`; you asked for PlayerPrefs. Because of the interface,
-  switching later means one new class.
-- Coins: full reward (10 + 5 x stars, x2 on hard levels) only on the **first** win of a level; replays pay only
-  for newly earned stars. Reason: otherwise level 1 could be replayed for endless coins. City bonus (+100) once,
-  on the first win of level 20, 40, ...
-- The game opens at the highest unlocked level (until the home screen exists).
+## Verdiyim qərarlar və səbəbləri
 
-### 3. Boosters: Hint, Undo, Joker
-- Rules in `Core/GameState.cs`: `Undo()` reverts the last take/draw/joker but **keeps lost lives** (GDD 6.2);
-  `UseJoker()` puts a joker on the foundation that accepts any rank.
-- Inventory in `Meta/Boosters.cs`: unlocks at level 5 (Hint), 10 (Joker), 15 (Undo); free 3 / 2 / 3 given once
-  when the level is first reached; when the count is 0, pressing the button buys one for 60 / 90 / 40 coins.
-- Hint (`Generation/HintFinder.cs`):
-  1. first checks whether the level's planned solution still works from the current position (instant);
-  2. otherwise runs the solver (`Generation/Solver.cs`, bit-mask DFS with memory, 600k-node limit);
-  3. if the search is too big, shows any legal move (best effort);
-  4. if the position is proven lost, it says so and **does not spend** the hint.
-  Reason for step 1: the solver alone needed more than 2 million positions on some big levels (e.g. 246) from the
-  start; with fewer cards left it is fast.
-- The hint is shown by a pointing hand over the card (or over the stock button).
-- UI was split into `App` (canvas, save, navigation) and screens (`GameScreen`, `EndPanel`, `CardView`, `Anim`).
+### 1. Ox və rənglər
+- TextMeshPro yox, **kodla çəkilən sprite-lar** seçdim (`UI/Icons.cs`). Səbəb: TMP-də "Essential Resources" əl ilə
+  import olunmalı və bu simvolları olan şrift tapılmalıdır. Sprite-lara heç nə lazım deyil, iPhone-da boş kvadrat çıxmır.
+- Kodla çəkilənlər: ox, 4 kart rəngi, ürək, ulduz, kilid, əl, sikkə, dairə və kartlar üçün yumru künclü düzbucaqlı.
 
-### 4. Tutorial, levels 1-3
-- Level 1: 6 cards in one straight rank run (no stock needed); the hand always points at the next good card.
-  GDD 9 (6 cards) wins over the GDD 4.2 table (8-10 cards), because it is the more specific rule.
-- Level 2: 8 cards, one run that can change direction (teaches the rank rule); text only.
-- Level 3: 10 cards in short runs, so the stock must be used; when no card can be taken the hand points at the stock.
-- Texts are the GDD 9 sentences (`tutorial.1..3` in both JSON files), shown in the message line for the whole level.
-- Note: levels 1-3 now look different from before (new generator settings).
+### 2. Yaddaş
+- Siz PlayerPrefs dediniz, GDD 15.3-də isə JSON faylı yazılıb. PlayerPrefs etdim, amma `ISaveService` interfeysi
+  arxasında. Sonra dəyişmək lazım olsa, bir sinif yazmaq kifayətdir.
+- **Sikkə (sizin təsdiqiniz lazımdır):** tam mükafat (10 + 5 × ulduz, çətin səviyyədə 2×) səviyyə yalnız
+  **ilk dəfə** udulanda verilir. Təkrar oynayanda yalnız yeni qazanılan ulduzlara görə verilir. Səbəb: əks halda
+  1-ci səviyyəni dəfələrlə oynayıb sonsuz sikkə toplamaq olar. GDD bu barədə heç nə demir.
+- Şəhər bonusu (+100) 20, 40, ... səviyyələr ilk dəfə udulanda bir dəfə verilir.
 
-### 5. Home screen and Baku level select
-- Start: a **new player goes straight into level 1** (GDD 9: "no menu at first start"); a returning player sees
-  the home screen.
-- Home (`UI/HomeScreen.cs`): title, coins, current city, "Play - Level N" (continues at the highest open level),
-  Levels, Settings.
-- Level select (`UI/LevelSelectScreen.cs`): the 20 levels of the current city in a 4 x 5 grid. Locked = grey with
-  a lock, open = number, hard (every 5th) = red circle, next level = yellow ring, best stars under each circle,
-  city star total in the corner. Built for all 15 cities (`Meta/Cities.cs`), so after Baku it shows Istanbul, etc.
-- Play screen: Menu button (top left), hearts and coins moved to a second row; win/lose panel got a Menu button.
-- This is a plain level grid, not yet the scrolling travel map of GDD 5.4 (that is still open).
+### 3. Kömək vasitələri
+- **Geri al** son hərəkəti (kart götürmə, kolodadan çəkmə, joker) ləğv edir. GDD-yə uyğun olaraq itirilmiş canı qaytarmır.
+- **Joker:** masa kartı istənilən rəqəmlə uyğunlaşan jokerə çevrilir.
+- **Açılma və pulsuz say:** İpucu 5-ci səviyyədə (3 ədəd), Joker 10-cu səviyyədə (2 ədəd), Geri al 15-ci səviyyədə
+  (3 ədəd) açılır. Pulsuz ədədlər bir dəfə verilir. Ədəd bitəndə düymə vasitəni sikkəyə alır: 60 / 90 / 40.
+- **İpucu necə tapılır:**
+  1. Əvvəlcə səviyyənin planlanmış həlli bu vəziyyətdən hələ işləyirmi, ona baxılır. Bu, dərhal olur.
+  2. İşləmirsə, həlledici (solver) axtarır.
+  3. Axtarış çox böyük olsa, hər hansı düzgün hərəkət göstərilir.
+  4. Qələbə yolu artıq qalmayıbsa, bunu yazır və ipucunu **xərcləmir**.
 
-### 6. Settings screen
-- `Meta/Settings.cs` (saved): music, sounds, vibration, card highlight (on by default), language.
-- `UI/SettingsScreen.cs`: On/Off switches, language buttons English / Azərbaycan, version number.
-  Changing the language reloads the texts and redraws the screen at once.
-- Language: empty setting = device language (Azerbaijani device -> az, everything else -> en).
-- Highlight off = no yellow glow on takeable cards (GDD 2.7 "hard mode").
-- Music / sound / vibration switches are saved but do nothing yet: there is no audio or haptics until M5.
-- Privacy policy, terms and "Restore purchases" are left for M6 (they need the IAP and the website).
-- New test: en.json and az.json must have the same keys and no empty texts.
+  Səbəb: böyük səviyyələrdə (məsələn, 246) həlledici başlanğıcdan 2 milyondan çox vəziyyətə baxmalı olurdu. Kartlar
+  azaldıqca isə tez işləyir.
+- İpucu karta (və ya "Çək" düyməsinə) işarə edən əl ilə göstərilir.
 
-### 7. Animations
-- Taken card flies in a small arc onto the table card, then the table card "pops".
-- Drawing from the stock and using the joker also pop the table card.
-- Blocked tap: card shakes, the blocking card flashes red (as before) and the lost heart pulses.
-- Win/lose panel scales in; on a win the stars appear one by one.
-- All animations are code-only (`UI/Anim.cs`), no Animator assets.
-- Dev tool: menu `CardArrows > Export screen previews` renders Home, Levels, Settings and three play screens in
-  en and az to `Logs/ScreenPreview/*.png` (in-memory save, real progress untouched). I used it to check the layout.
-  It cannot show animations: those are **not visually checked**.
+### 4. Öyrətmə
+- **1-ci səviyyə:** 6 kart, rəqəmlər bir düz ardıcıllıqdır, koloda lazım deyil. Əl həmişə növbəti düzgün karta işarə edir.
+  GDD 9 (6 kart) GDD 4.2 cədvəlindən (8–10 kart) üstün tutuldu, çünki daha konkret qaydadır.
+- **2-ci səviyyə:** 8 kart, rəqəm qaydası öyrədilir, yalnız mətn.
+- **3-cü səviyyə:** 10 kart, qısa seriyalar olduğu üçün koloda mütləq lazımdır. Hərəkət qalmayanda əl "Çək" düyməsini göstərir.
+- Mətnlər GDD 9-dakı cümlələrdir.
+- Diqqət: bu dəyişiklikdən sonra 1–3-cü səviyyələr əvvəlkindən fərqli görünür.
+
+### 5. Ana ekran və səviyyə seçimi
+- **Yeni oyunçu** oyunu açanda menyu görmür, dərhal 1-ci səviyyə başlayır (GDD 9). **Qayıdan oyunçu** ana ekranı görür.
+- **Ana ekran:** ad, sikkələr, şəhər, "Oyna – Səviyyə N" (ən son açıq səviyyə), Səviyyələr, Ayarlar.
+- **Səviyyə seçimi:** cari şəhərin 20 səviyyəsi 4×5 şəbəkədə.
+  - Kilidli səviyyə boz rəngdə, üstündə kilid.
+  - Çətin səviyyə qırmızı dairədə.
+  - Növbəti səviyyənin ətrafında sarı halqa var.
+  - Hər dairənin altında ulduzlar, küncdə şəhərin ümumi ulduz sayı.
+- 15 şəhərin hamısı üçün işləyir: Bakıdan sonra İstanbul göstərilir.
+- Oyun ekranına "Menyu" düyməsi, qələbə/uduzma pəncərəsinə də "Menyu" əlavə olundu.
+
+### 6. Ayarlar
+- **Açarlar:** musiqi, səslər, vibrasiya, kartların işıqlanması, dil (English / Azərbaycan) və versiya nömrəsi.
+- **Dil:** dəyişəndə ekran dərhal yeni dildə yenidən çəkilir. Dil seçilməyibsə, cihazın dili götürülür
+  (Azərbaycan dili olan cihazda AZ, qalanlarında EN).
+- **İşıqlandırma** söndürüləndə götürülə bilən kartlar sarı yanmır. Bu, GDD 2.7-dəki "çətin rejim"dir.
+- Musiqi, səs və vibrasiya açarları yadda saxlanır, amma hələ heç nə etmir: səs və vibrasiya M5-dədir.
+- Gizlilik siyasəti, şərtlər və "Alışları bərpa et" M6-ya saxlanıldı.
+
+### 7. Animasiyalar
+- Götürülən kart qövs üzrə masa kartının üstünə uçur, masa kartı qısa böyüyüb kiçilir.
+- Kolodadan çəkəndə və joker istifadə olunanda masa kartı yenə böyüyüb kiçilir.
+- Yolu bağlı karta toxunanda kart titrəyir, yolu kəsən kart qırmızı yanır, itirilən ürək döyünür.
+- Qələbə və uduzma pəncərəsi böyüyərək açılır, ulduzlar bir-bir çıxır.
+
+### Əlavə alətlər (Unity menyusu → CardArrows)
+- **Export icon preview:** ikonları PNG kimi `Logs/IconPreview/` qovluğuna yazır.
+- **Export screen previews:** ekranların şəklini EN və AZ dillərində `Logs/ScreenPreview/` qovluğuna yazır.
+  Sizin irəliləyişinizə toxunmur. Ekranların görünüşünü bununla yoxladım.
+
+---
+
+## Nə qaldı
+- **M2-dən:**
+  - `levels.json`: səviyyələr əvvəlcədən yaradılmayıb, hələ oyun zamanı yaradılır.
+  - GDD 5.4-dəki sürüşən səyahət xəritəsi hələ yoxdur, indi sadə səviyyə şəbəkəsi var.
+  - Hər şəhər üçün masa rəngi yoxdur (GDD 5.2).
+  - Səyahət albomu yoxdur.
+- **Uduzanda "davam et"** (GDD 6.3) yazılmayıb, M3 işidir.
+- **Animasiyaları gözlə yoxlamamışam:** batch rejimdə animasiya görünmür.
+- Bu dəyişiklikləri GDD.md-yə yazmamışam, çünki hələ təsdiqiniz yoxdur. Təsdiq etsəniz, GDD-ni yeniləyərəm.
+  Bunlar: sikkə qaydası, 1-ci səviyyədə 6 kart, yeni oyunçunun dərhal oyuna düşməsi.
+- `ProjectSettings/ProjectSettings.asset` və `CardArrows.slnx` fayllarını Unity Editor özü dəyişib (boş iOS ikon
+  yerləri). Onlara toxunmadım və commit etmədim.
+
+## Sizin yoxlamalı olduqlarınız
+1. **Yeni oyunçu kimi başlayın:** Unity-də Edit → Clear All PlayerPrefs, sonra Play.
+   1-ci səviyyə dərhal açılmalı, əl karta işarə etməlidir.
+2. **1–3-cü səviyyələr:** mətnlər oxunurmu? 3-cü səviyyədə hərəkət qalmayanda əl "Çək" düyməsini göstərirmi?
+3. **Kömək vasitələri:** 5, 10 və 15-ci səviyyələrə çatanda düymələr çıxırmı və pulsuz say verilirmi?
+   İpucu, Geri al və Joker işləyirmi? Ədəd bitəndə sikkə çıxılırmı?
+4. **Qələbədən sonra:** "Menyu" → Səviyyələr ekranında ulduzlar və açılmış səviyyələr düzgün görünürmü?
+   Oyunu bağlayıb yenidən açanda yadda qalırmı?
+5. **Ayarlar:** dili dəyişin, bütün ekranlar o dildə olmalıdır. İşıqlandırmanı söndürün, sarı çərçivələr itməlidir.
+6. **Animasiyalar:** kartın uçması, ulduzların bir-bir çıxması gözəl görünürmü? Çox sürətli və ya yavaşdırmı?
+7. **Sikkə qaydasını təsdiqləyin:** tam mükafat yalnız ilk qələbədə verilir.
+8. **Telefonda:** indi iOS build-i işə salmağa dəyər (GitHub → Actions → "iOS test build").
+   Ox və kart rəngləri artıq şəkil olduğu üçün telefonda boş kvadrat çıxmamalıdır.
