@@ -34,6 +34,9 @@ namespace CardArrows.UI
         {
             v.Flying = true;
             var rt = v.Rect;
+            CanvasGroup group;
+            if (!rt.TryGetComponent(out group)) group = rt.gameObject.AddComponent<CanvasGroup>();   // (?? does not work on Unity objects)
+            group.blocksRaycasts = false;   // a flying card must never catch taps meant for other cards
             rt.SetParent(flightLayer, true);
             rt.SetAsLastSibling();
             Vector3 from = rt.position;

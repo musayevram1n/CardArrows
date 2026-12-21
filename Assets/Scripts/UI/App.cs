@@ -20,7 +20,12 @@ namespace CardArrows.UI
 
         public Canvas Canvas { get; private set; }
 
-        void Awake() { Init(new PlayerPrefsSaveService(), true); }
+        /// <summary>Tests set this to false and call Init themselves with an in-memory save.</summary>
+        public static bool AutoStart = true;
+
+        public IScreen Current { get { return _current; } }
+
+        void Awake() { if (AutoStart) Init(new PlayerPrefsSaveService(), true); }
 
         /// <summary>Sets up services and the canvas. The screen preview tool calls it with an in-memory save.</summary>
         public void Init(ISaveService save, bool showStartScreen)

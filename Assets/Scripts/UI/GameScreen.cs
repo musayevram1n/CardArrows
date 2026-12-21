@@ -56,6 +56,14 @@ namespace CardArrows.UI
             UpdateTutorialPointer();
         }
 
+        /// <summary>Cards that are on the board and not flying (for the raycast check).</summary>
+        public IEnumerable<CardView> TappableCards()
+        {
+            if (_views == null) yield break;
+            foreach (var v in _views)
+                if (v != null && !v.Flying && v.Rect != null && v.Rect.gameObject.activeInHierarchy) yield return v;
+        }
+
         // ---------- building ----------
 
         void BuildTopBar()
