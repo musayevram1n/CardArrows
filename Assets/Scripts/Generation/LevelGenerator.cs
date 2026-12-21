@@ -12,6 +12,9 @@ namespace CardArrows.Generation
     public static class LevelGenerator
     {
         const int MaxAttempts = 2000;
+        /// <summary>Levels with at least this many cards must show at least MinDistinctRanks different ranks.</summary>
+        public const int SpreadCardThreshold = 12;
+        public const int MinDistinctRanks = 8;
         static readonly Direction[] AllDirections = { Direction.Up, Direction.Right, Direction.Down, Direction.Left };
 
         public static Level Generate(int levelNumber)
@@ -48,7 +51,7 @@ namespace CardArrows.Generation
             {
                 if (run == 0)
                 {
-                    cur = PickRank(rng, count, 1);
+                    cur = PickNewRunStart(rng, count, cur);
                     if (cur == 0) return null;
                     count[cur]++;
                     stockRanks.Add(cur);
@@ -64,6 +67,15 @@ namespace CardArrows.Generation
                 order[i] = cur;
                 run--;
             }
+            // Wide spread of ranks (owner's feedback: 4..8 only looked repetitive).
+            if (n >= SpreadCardThreshold)
+            {
+                var distinct = new bool[14];
+                int d = 0;
+                foreach (int r in order) if (!distinct[r]) { distinct[r] = true; d++; }
+                if (d < MinDistinctRanks) return null;
+            }
+
             for (int i = 0; i < p.Reserve; i++)
             {
                 int r = PickRank(rng, count, 1);
@@ -111,6 +123,30 @@ namespace CardArrows.Generation
             {
                 Number = levelNumber, Seed = seed, Board = board, Top = top, Stock = stock, Solution = solution
             };
+        }
+
+        /// <summary>
+        /// Start of a new run: a rank at least 3 steps away from the current one (around the K-A circle),
+        /// preferring the least used ranks, so runs spread over the whole A..K range.
+        /// </summary>
+        static int PickNewRunStart(Prng rng, int[] count, int cur)
+        {
+            int best = int.MaxValue;
+            for (int r = 1; r <= 13; r++)
+                if (count[r] < 4 && CircularDistance(r, cur) >= 3 && count[r] < best) best = count[r];
+            if (best == int.MaxValue) return PickRank(rng, count, 1);
+            int n = 0;
+            for (int r = 1; r <= 13; r++) if (count[r] == best && CircularDistance(r, cur) >= 3) n++;
+            int pick = rng.Next(0, n - 1);
+            for (int r = 1; r <= 13; r++)
+                if (count[r] == best && CircularDistance(r, cur) >= 3 && pick-- == 0) return r;
+            return 0;
+        }
+
+        static int CircularDistance(int a, int b)
+        {
+            int d = a > b ? a - b : b - a;
+            return d < 13 - d ? d : 13 - d;
         }
 
         /// <summary>Random rank that still has fewer than 4 copies (0 if none).</summary>
