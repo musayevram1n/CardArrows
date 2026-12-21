@@ -104,18 +104,48 @@ namespace CardArrows.UI
             }
         }
 
-        /// <summary>Keeps the hand's fingertip on the target's centre and bobs it gently.</summary>
-        public static IEnumerator Point(RectTransform hand, RectTransform target)
+        /// <summary>
+        /// Points the hand at the bottom-right corner of the target, so the arrow and rank stay visible.
+        /// The hand hangs below and to the right of its fingertip; near the right edge it is mirrored to the left,
+        /// near the bottom edge it is turned upside down (pointing down at the top-right corner instead).
+        /// It never leaves the bounds rect. Bobs gently.
+        /// </summary>
+        public static IEnumerator Point(RectTransform hand, RectTransform target, RectTransform bounds)
         {
             float t = 0;
+            var bc = new Vector3[4];
             while (hand != null && target != null)
             {
+                Place(hand, target, bounds, bc, Mathf.Abs(Mathf.Sin(t * 4f)));
                 t += Time.unscaledDeltaTime;
-                Vector3 c = target.TransformPoint(target.rect.center);
-                float bob = Mathf.Abs(Mathf.Sin(t * 4f)) * 18f * hand.lossyScale.y;
-                hand.position = c + new Vector3(bob * 0.4f, -bob, 0);
                 yield return null;
             }
         }
+
+        /// <summary>One placement step (also used directly by tests).</summary>
+        public static void Place(RectTransform hand, RectTransform target, RectTransform bounds, Vector3[] bc, float bob01)
+        {
+            bounds.GetWorldCorners(bc);   // bottom-left, top-left, top-right, bottom-right
+            float minX = bc[0].x, minY = bc[0].y, maxX = bc[2].x;
+            Vector3 scale = hand.lossyScale;
+            float w = hand.rect.width * Mathf.Abs(scale.x), h = hand.rect.height * Mathf.Abs(scale.y);
+            Vector2 pivot = hand.pivot;
+
+            Vector3 tip = target.TransformPoint(Lerp(target.rect, 0.9f, 0.07f));
+            bool up = tip.y - h * pivot.y < minY;                       // no room below: point down from above
+            if (up) tip = target.TransformPoint(Lerp(target.rect, 0.9f, 0.93f));
+            bool left = tip.x + w * (1f - pivot.x) > maxX;              // no room on the right: mirror
+            float bob = bob01 * 14f * Mathf.Abs(scale.y);
+
+            hand.localScale = new Vector3(left ? -1f : 1f, up ? -1f : 1f, 1f);
+            Vector3 p = tip + new Vector3((left ? -1f : 1f) * bob * 0.4f, (up ? 1f : -1f) * bob, 0f);
+            // keep the whole hand on screen
+            float leftExtent = left ? w * (1f - pivot.x) : w * pivot.x;
+            float rightExtent = left ? w * pivot.x : w * (1f - pivot.x);
+            p.x = Mathf.Clamp(p.x, minX + leftExtent, maxX - rightExtent);
+            hand.position = p;
+        }
+
+        static Vector3 Lerp(Rect r, float fx, float fy) { return new Vector3(r.xMin + r.width * fx, r.yMin + r.height * fy, 0); }
     }
 }

@@ -347,11 +347,19 @@ namespace CardArrows.UI
             HidePointer();
             _pointer.gameObject.SetActive(true);
             _pointer.SetAsLastSibling();
-            _pointerAnim = _app.StartCoroutine(Anim.Point(_pointer, target));
+            PointerTarget = target;
+            Anim.Place(_pointer, target, _root, new Vector3[4], 0f);   // correct position already in this frame
+            _pointerAnim = _app.StartCoroutine(Anim.Point(_pointer, target, _root));
         }
+
+        /// <summary>The hand and what it points at (for tests).</summary>
+        public RectTransform Pointer { get { return _pointer; } }
+        public RectTransform PointerTarget { get; private set; }
+        public RectTransform Root { get { return _root; } }
 
         void HidePointer()
         {
+            PointerTarget = null;
             if (_pointerAnim != null) _app.StopCoroutine(_pointerAnim);
             _pointerAnim = null;
             if (_pointer != null) _pointer.gameObject.SetActive(false);
