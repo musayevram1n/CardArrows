@@ -55,6 +55,46 @@
     {
       "key": "win.city",
       "value": "Şəhər tamamlandı!"
+    },
+    {
+      "key": "ui.joker",
+      "value": "Joker"
+    },
+    {
+      "key": "booster.hint",
+      "value": "İpucu"
+    },
+    {
+      "key": "booster.joker",
+      "value": "Joker"
+    },
+    {
+      "key": "booster.undo",
+      "value": "Geri al"
+    },
+    {
+      "key": "booster.price",
+      "value": "{0} sikkə"
+    },
+    {
+      "key": "booster.unlocked",
+      "value": "Yeni: {0}! {1} ədəd pulsuz."
+    },
+    {
+      "key": "msg.no_coins",
+      "value": "Sikkə çatmır ({0} lazımdır)."
+    },
+    {
+      "key": "msg.no_winning_move",
+      "value": "Buradan qələbə yolu yoxdur. Geri al və ya yenidən başla."
+    },
+    {
+      "key": "msg.nothing_to_undo",
+      "value": "Geri alınacaq hərəkət yoxdur."
+    },
+    {
+      "key": "msg.joker",
+      "value": "Joker istənilən karta uyğun gəlir."
     }
   ]
 }

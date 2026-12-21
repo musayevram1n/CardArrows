@@ -1,0 +1,308 @@
+using System.Collections;
+using System.Collections.Generic;
+using CardArrows.Core;
+using CardArrows.Generation;
+using CardArrows.Meta;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace CardArrows.UI
+{
+    /// <summary>The play screen: board, foundation, stock, boosters, win/lose panel.</summary>
+    public sealed class GameScreen : IScreen
+    {
+        readonly App _app;
+        readonly int _levelNumber;
+        Level _level;
+        GameState _state;
+        bool _finished;
+
+        RectTransform _root, _boardArea;
+        CardView[] _views;
+        Text _levelText, _messageText, _topText, _coinsText;
+        Image _topSuit;
+        Image[] _hearts;
+        Button _stockButton;
+        readonly Dictionary<BoosterType, Button> _boosterButtons = new Dictionary<BoosterType, Button>();
+        RectTransform _pointer;
+        Coroutine _pointerAnim;
+
+        public GameScreen(App app, int levelNumber)
+        {
+            _app = app;
+            _levelNumber = levelNumber;
+        }
+
+        public void Build(RectTransform root)
+        {
+            _root = root;
+            _level = LevelGenerator.Generate(_levelNumber);
+            _state = _level.CreateState();
+
+            BuildTopBar();
+            _boardArea = UiFactory.Rect(_root, "Board", new Vector2(0.03f, 0.33f), new Vector2(0.97f, 0.865f));
+            _messageText = UiFactory.Label(_root, "Message", new Vector2(0.04f, 0.28f), new Vector2(0.96f, 0.325f),
+                "", 36, Color.white, TextAnchor.MiddleCenter);
+            BuildBoosters();
+            BuildFoundationAndStock();
+            BuildPointer();
+            BuildCardViews();
+
+            var unlocked = _app.Boosters.GrantUnlocks(_levelNumber);
+            if (unlocked.Count > 0) SetMessage(Localization.T("booster.unlocked", BoosterName(unlocked[0]), Boosters.FreeAmount(unlocked[0])));
+            else SetMessage(Localization.T("msg.hint"));
+            Refresh();
+        }
+
+        // ---------- building ----------
+
+        void BuildTopBar()
+        {
+            _hearts = new Image[GameState.StartLives];
+            for (int i = 0; i < _hearts.Length; i++)
+                _hearts[i] = UiFactory.IconImage(_root, "Heart" + i, new Vector2(0.03f + i * 0.08f, 0.935f),
+                    new Vector2(0.10f + i * 0.08f, 0.98f), Icon.Heart, Theme.HeartOn);
+            _levelText = UiFactory.Label(_root, "Level", new Vector2(0.30f, 0.92f), new Vector2(0.72f, 0.99f),
+                "", 50, Color.white, TextAnchor.MiddleCenter);
+            var restart = UiFactory.TextButton(_root, "Restart", new Vector2(0.74f, 0.93f), new Vector2(0.97f, 0.98f),
+                Localization.T("ui.restart"), 36, Theme.ButtonDark, Color.white);
+            restart.onClick.AddListener(() => _app.ShowGame(_levelNumber));
+            UiFactory.IconImage(_root, "CoinIcon", new Vector2(0.03f, 0.875f), new Vector2(0.09f, 0.915f), Icon.Coin, Theme.StarOn);
+            _coinsText = UiFactory.Label(_root, "Coins", new Vector2(0.10f, 0.87f), new Vector2(0.4f, 0.92f),
+                "", 40, Color.white, TextAnchor.MiddleLeft);
+        }
+
+        void BuildBoosters()
+        {
+            float x = 0.04f;
+            foreach (var t in Boosters.All)
+            {
+                if (!Boosters.IsUnlockedAt(t, _levelNumber)) continue;
+                var type = t;
+                var b = UiFactory.TextButton(_root, "Booster " + t, new Vector2(x, 0.215f), new Vector2(x + 0.29f, 0.275f),
+                    "", 32, Theme.ButtonDark, Color.white);
+                b.onClick.AddListener(() => OnBooster(type));
+                _boosterButtons[t] = b;
+                x += 0.31f;
+            }
+        }
+
+        void BuildFoundationAndStock()
+        {
+            var top = UiFactory.RoundBox(_root, "Top", new Vector2(0.14f, 0.02f), new Vector2(0.40f, 0.20f), Theme.CardWhite);
+            _topText = UiFactory.Label(top.transform, "Rank", new Vector2(0, 0.5f), new Vector2(1, 0.95f), "", 90, Theme.Ink, TextAnchor.MiddleCenter);
+            _topSuit = UiFactory.IconImage(top.transform, "Suit", new Vector2(0.25f, 0.08f), new Vector2(0.75f, 0.5f), Icon.Spade, Theme.Ink);
+
+            _stockButton = UiFactory.TextButton(_root, "Stock", new Vector2(0.55f, 0.02f), new Vector2(0.86f, 0.20f),
+                "", 44, Theme.ButtonBlue, Color.white);
+            _stockButton.onClick.AddListener(OnStockClicked);
+        }
+
+        void BuildPointer()
+        {
+            var img = UiFactory.IconImage(_root, "Pointer", new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f), Icon.Hand, Color.white);
+            img.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(4, -4);
+            _pointer = img.rectTransform;
+            _pointer.sizeDelta = new Vector2(150, 150);
+            _pointer.pivot = new Vector2(0.35f, 0.94f);   // fingertip
+            _pointer.gameObject.SetActive(false);
+        }
+
+        void BuildCardViews()
+        {
+            for (int i = _boardArea.childCount - 1; i >= 0; i--) Object.Destroy(_boardArea.GetChild(i).gameObject);
+            var b = _state.Board;
+            _views = new CardView[b.Cols * b.Rows];
+            for (int y = 0; y < b.Rows; y++)
+                for (int x = 0; x < b.Cols; x++)
+                {
+                    if (!b.Has(x, y)) continue;
+                    int cx = x, cy = y;
+                    _views[y * b.Cols + x] = CardView.Create(_boardArea, b.Cols, b.Rows, x, y, b.Get(x, y), () => OnCardClicked(cx, cy));
+                }
+        }
+
+        // ---------- input ----------
+
+        void OnCardClicked(int x, int y)
+        {
+            if (_state.Status != GameStatus.Playing) return;
+            var view = _views[y * _state.Board.Cols + x];
+            if (view == null || view.Flying) return;
+            var card = _state.Board.Get(x, y);
+            var oldTop = _state.Top;
+            HidePointer();
+
+            switch (_state.TryTake(x, y))
+            {
+                case MoveResult.Taken:
+                    SetMessage("");
+                    _app.StartCoroutine(Anim.FlyOut(view));
+                    break;
+                case MoveResult.Blocked:
+                    SetMessage(Localization.T("msg.blocked"));
+                    _app.StartCoroutine(Anim.Shake(view.Rect));
+                    var blocker = _views[_state.LastBlockerY * _state.Board.Cols + _state.LastBlockerX];
+                    if (blocker != null) _app.StartCoroutine(Anim.FlashRed(blocker));
+                    break;
+                case MoveResult.WrongRank:
+                    SetMessage(Localization.T("msg.wrong_rank", Theme.Ranks[card.Rank], Theme.Ranks[oldTop.Rank]));
+                    _app.StartCoroutine(Anim.Shake(view.Rect));
+                    break;
+            }
+            Refresh();
+            CheckEnd();
+        }
+
+        void OnStockClicked()
+        {
+            if (_state.Status != GameStatus.Playing) return;
+            HidePointer();
+            if (_state.DrawFromStock()) SetMessage("");
+            Refresh();
+            CheckEnd();
+        }
+
+        void OnBooster(BoosterType t)
+        {
+            if (_state.Status != GameStatus.Playing) return;
+            var boosters = _app.Boosters;
+            if (!boosters.CanAfford(t)) { SetMessage(Localization.T("msg.no_coins", Boosters.Price(t))); return; }
+
+            switch (t)
+            {
+                case BoosterType.Hint:
+                    SolutionStep step;
+                    if (HintFinder.Find(_level, _state, out step) == HintResult.NoWinningMove)
+                    {
+                        SetMessage(Localization.T("msg.no_winning_move"));
+                        return;
+                    }
+                    boosters.TryConsume(t);
+                    if (step.IsDraw) ShowPointer((RectTransform)_stockButton.transform);
+                    else ShowPointer(_views[step.Y * _state.Board.Cols + step.X].Rect);
+                    SetMessage("");
+                    break;
+
+                case BoosterType.Undo:
+                    if (!_state.CanUndo) { SetMessage(Localization.T("msg.nothing_to_undo")); return; }
+                    boosters.TryConsume(t);
+                    int ux, uy;
+                    _state.Undo(out ux, out uy);
+                    HidePointer();
+                    BuildCardViews();
+                    SetMessage("");
+                    break;
+
+                case BoosterType.Joker:
+                    if (_state.Top.IsJoker) return;
+                    boosters.TryConsume(t);
+                    _state.UseJoker();
+                    HidePointer();
+                    SetMessage(Localization.T("msg.joker"));
+                    break;
+            }
+            Refresh();
+        }
+
+        // ---------- end of level ----------
+
+        void CheckEnd()
+        {
+            if (_state.Status == GameStatus.Playing || _finished) return;
+            _finished = true;
+            HidePointer();
+            if (_state.Status == GameStatus.Won)
+            {
+                var reward = _app.Progress.RecordWin(_levelNumber, _state.Stars);
+                string text = reward.Coins > 0 ? Localization.T("win.coins", reward.Coins) : "";
+                if (reward.CityCompleted) text += "\n" + Localization.T("win.city");
+                RefreshCoins();
+                _app.StartCoroutine(ShowEndPanelLater(true, text));
+            }
+            else _app.StartCoroutine(ShowEndPanelLater(false, ""));
+        }
+
+        IEnumerator ShowEndPanelLater(bool won, string reward)
+        {
+            yield return new WaitForSecondsRealtime(0.35f);
+            EndPanel.Show(_root, won, _state.Stars, won ? Localization.T("win.title")
+                    : Localization.T(_state.LoseReason == LoseReason.NoLives ? "lose.lives" : "lose.moves"), reward,
+                won ? Localization.T("ui.next") : Localization.T("ui.retry"),
+                () => _app.ShowGame(won ? _levelNumber + 1 : _levelNumber));
+        }
+
+        // ---------- drawing ----------
+
+        void Refresh()
+        {
+            var b = _state.Board;
+            bool highlight = true;
+            foreach (var v in _views)
+            {
+                if (v == null || v.Flying) continue;
+                bool exists = b.Has(v.X, v.Y);
+                v.Rect.gameObject.SetActive(exists);
+                if (!exists) continue;
+                v.Glow.enabled = highlight && _state.Status == GameStatus.Playing && _state.CanTake(v.X, v.Y);
+            }
+
+            for (int i = 0; i < _hearts.Length; i++) _hearts[i].color = i < _state.Lives ? Theme.HeartOn : Theme.HeartOff;
+
+            bool hard = Economy.IsHardLevel(_levelNumber);
+            _levelText.text = Localization.T("ui.level", _levelNumber) + (hard ? "  - " + Localization.T("ui.hard") : "");
+            _levelText.color = hard ? new Color(1f, 0.55f, 0.5f) : Color.white;
+
+            if (_state.Top.IsJoker)
+            {
+                _topText.text = Localization.T("ui.joker");
+                _topText.fontSize = 40;
+                _topText.color = Theme.Ink;
+                _topSuit.sprite = Icons.Get(Icon.Star);
+                _topSuit.color = Theme.StarOn;
+            }
+            else
+            {
+                _topText.text = Theme.Ranks[_state.Top.Rank];
+                _topText.fontSize = 90;
+                _topText.color = _state.Top.IsRedSuit ? Theme.RedInk : Theme.Ink;
+                _topSuit.sprite = Icons.Get(Icons.Suit(_state.Top.Suit));
+                _topSuit.color = _topText.color;
+            }
+            UiFactory.SetLabel(_stockButton, Localization.T("ui.draw", _state.StockCount));
+            _stockButton.interactable = _state.StockCount > 0 && _state.Status == GameStatus.Playing;
+
+            foreach (var kv in _boosterButtons)
+            {
+                int count = _app.Boosters.Count(kv.Key);
+                string second = count > 0 ? count.ToString() : Localization.T("booster.price", Boosters.Price(kv.Key));
+                UiFactory.SetLabel(kv.Value, BoosterName(kv.Key) + "  " + second);
+                kv.Value.interactable = _state.Status == GameStatus.Playing;
+            }
+            RefreshCoins();
+        }
+
+        void RefreshCoins() { _coinsText.text = _app.Progress.Coins.ToString(); }
+
+        void SetMessage(string text) { _messageText.text = text; }
+
+        static string BoosterName(BoosterType t) { return Localization.T("booster." + t.ToString().ToLowerInvariant()); }
+
+        // ---------- pointer (hint and tutorial) ----------
+
+        void ShowPointer(RectTransform target)
+        {
+            HidePointer();
+            _pointer.gameObject.SetActive(true);
+            _pointer.SetAsLastSibling();
+            _pointerAnim = _app.StartCoroutine(Anim.Point(_pointer, target));
+        }
+
+        void HidePointer()
+        {
+            if (_pointerAnim != null) _app.StopCoroutine(_pointerAnim);
+            _pointerAnim = null;
+            if (_pointer != null) _pointer.gameObject.SetActive(false);
+        }
+    }
+}

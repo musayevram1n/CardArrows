@@ -27,7 +27,17 @@ namespace CardArrows.Core
     {
         public readonly int Rank;
         public readonly int Suit;
-        public FaceCard(int rank, int suit) { Rank = rank; Suit = suit; }
-        public bool IsRedSuit { get { return Suit == 1 || Suit == 2; } }
+        /// <summary>A joker on the foundation matches any rank (GDD 6.2).</summary>
+        public readonly bool IsJoker;
+
+        public FaceCard(int rank, int suit) { Rank = rank; Suit = suit; IsJoker = false; }
+        FaceCard(bool joker) { Rank = 0; Suit = 0; IsJoker = joker; }
+
+        public static FaceCard Joker() { return new FaceCard(true); }
+
+        public bool IsRedSuit { get { return !IsJoker && (Suit == 1 || Suit == 2); } }
+
+        /// <summary>True if a board card of this rank may be placed on this foundation card.</summary>
+        public bool Accepts(int rank) { return IsJoker || Card.RanksAreNeighbours(rank, Rank); }
     }
 }

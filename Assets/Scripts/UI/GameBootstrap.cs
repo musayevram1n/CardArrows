@@ -8,8 +8,8 @@ namespace CardArrows.UI
         [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
         static void Start()
         {
-            if (Object.FindFirstObjectByType<GameController>() != null) return;
-            new GameObject("Game", typeof(GameController));
+            if (Object.FindFirstObjectByType<App>() != null) return;
+            new GameObject("Game", typeof(App));
         }
     }
 }

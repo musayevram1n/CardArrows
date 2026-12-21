@@ -27,22 +27,58 @@ namespace CardArrows.Core
         public GameStatus Status { get; private set; }
         public LoseReason LoseReason { get; private set; }
 
-        readonly Queue<FaceCard> _stock;
-        public int StockCount { get { return _stock.Count; } }
+        readonly List<FaceCard> _stock;
+        int _stockIndex;
+        public int StockCount { get { return _stock.Count - _stockIndex; } }
+        /// <summary>How many stock cards were already drawn.</summary>
+        public int StockIndex { get { return _stockIndex; } }
 
         /// <summary>Set by the last Blocked move: the card that blocks the path.</summary>
         public int LastBlockerX { get; private set; }
         public int LastBlockerY { get; private set; }
 
+        // Undo history: state before each successful take, draw or joker.
+        struct Snapshot
+        {
+            public Board Board;
+            public FaceCard Top;
+            public int StockIndex;
+            public int TakeX, TakeY;   // -1 when the move was not a take
+        }
+        readonly Stack<Snapshot> _history = new Stack<Snapshot>();
+        public bool CanUndo { get { return _history.Count > 0 && Status == GameStatus.Playing; } }
+
         public GameState(Board board, FaceCard top, IEnumerable<FaceCard> stock, int lives = StartLives)
         {
             Board = board.Clone();
             Top = top;
-            _stock = new Queue<FaceCard>(stock);
+            _stock = new List<FaceCard>(stock);
             Lives = lives;
             Status = GameStatus.Playing;
             UpdateStatus();
         }
+
+        GameState(GameState o)
+        {
+            Board = o.Board.Clone();
+            Top = o.Top;
+            _stock = o._stock;          // never modified, safe to share
+            _stockIndex = o._stockIndex;
+            Lives = o.Lives;
+            Status = o.Status;
+            LoseReason = o.LoseReason;
+        }
+
+        /// <summary>Ranks of the whole stock in draw order (already drawn ones included; see StockIndex).</summary>
+        public int[] StockRanks()
+        {
+            var r = new int[_stock.Count];
+            for (int i = 0; i < r.Length; i++) r[i] = _stock[i].Rank;
+            return r;
+        }
+
+        /// <summary>Copy without undo history.</summary>
+        public GameState Clone() { return new GameState(this); }
 
         public bool IsClear(int x, int y)
         {
@@ -54,7 +90,7 @@ namespace CardArrows.Core
         {
             if (!Board.Has(x, y)) return false;
             var c = Board.Get(x, y);
-            return Board.IsPathClear(x, y, c.Arrow) && Card.RanksAreNeighbours(c.Rank, Top.Rank);
+            return Top.Accepts(c.Rank) && Board.IsPathClear(x, y, c.Arrow);
         }
 
         public bool AnyMove()
@@ -79,8 +115,9 @@ namespace CardArrows.Core
                 UpdateStatus();
                 return MoveResult.Blocked;
             }
-            if (!Card.RanksAreNeighbours(c.Rank, Top.Rank)) return MoveResult.WrongRank;
+            if (!Top.Accepts(c.Rank)) return MoveResult.WrongRank;
 
+            Push(x, y);
             Board.Remove(x, y);
             Top = new FaceCard(c.Rank, c.Suit);
             UpdateStatus();
@@ -90,18 +127,51 @@ namespace CardArrows.Core
         /// <summary>Flips the next stock card onto the foundation. False if stock is empty or game is over.</summary>
         public bool DrawFromStock()
         {
-            if (Status != GameStatus.Playing || _stock.Count == 0) return false;
-            Top = _stock.Dequeue();
+            if (Status != GameStatus.Playing || StockCount == 0) return false;
+            Push(-1, -1);
+            Top = _stock[_stockIndex++];
             UpdateStatus();
             return true;
+        }
+
+        /// <summary>Joker booster: the foundation card becomes a joker that accepts any rank.</summary>
+        public bool UseJoker()
+        {
+            if (Status != GameStatus.Playing || Top.IsJoker) return false;
+            Push(-1, -1);
+            Top = FaceCard.Joker();
+            UpdateStatus();
+            return true;
+        }
+
+        /// <summary>
+        /// Undo booster: reverts the last take, draw or joker. Lost lives are not given back (GDD 6.2).
+        /// Returns the cell of the card put back, or (-1,-1) if the undone move was not a take.
+        /// </summary>
+        public bool Undo(out int x, out int y)
+        {
+            x = -1; y = -1;
+            if (!CanUndo) return false;
+            var s = _history.Pop();
+            Board = s.Board;
+            Top = s.Top;
+            _stockIndex = s.StockIndex;
+            x = s.TakeX; y = s.TakeY;
+            UpdateStatus();
+            return true;
+        }
+
+        void Push(int takeX, int takeY)
+        {
+            _history.Push(new Snapshot { Board = Board.Clone(), Top = Top, StockIndex = _stockIndex, TakeX = takeX, TakeY = takeY });
         }
 
         void UpdateStatus()
         {
             if (Board.Count == 0) { Status = GameStatus.Won; LoseReason = LoseReason.None; }
             else if (Lives <= 0) { Status = GameStatus.Lost; LoseReason = LoseReason.NoLives; }
-            else if (_stock.Count == 0 && !AnyMove()) { Status = GameStatus.Lost; LoseReason = LoseReason.NoMoves; }
-            else Status = GameStatus.Playing;
+            else if (StockCount == 0 && !AnyMove()) { Status = GameStatus.Lost; LoseReason = LoseReason.NoMoves; }
+            else { Status = GameStatus.Playing; LoseReason = LoseReason.None; }
         }
 
         /// <summary>3 stars with no lost life, 2 with one, 1 otherwise. 0 if not won.</summary>

@@ -55,6 +55,46 @@
     {
       "key": "win.city",
       "value": "City complete!"
+    },
+    {
+      "key": "ui.joker",
+      "value": "Joker"
+    },
+    {
+      "key": "booster.hint",
+      "value": "Hint"
+    },
+    {
+      "key": "booster.joker",
+      "value": "Joker"
+    },
+    {
+      "key": "booster.undo",
+      "value": "Undo"
+    },
+    {
+      "key": "booster.price",
+      "value": "{0} coins"
+    },
+    {
+      "key": "booster.unlocked",
+      "value": "New: {0}! You get {1} for free."
+    },
+    {
+      "key": "msg.no_coins",
+      "value": "Not enough coins ({0} needed)."
+    },
+    {
+      "key": "msg.no_winning_move",
+      "value": "No winning move from here. Try Undo or restart."
+    },
+    {
+      "key": "msg.nothing_to_undo",
+      "value": "Nothing to undo."
+    },
+    {
+      "key": "msg.joker",
+      "value": "The joker fits any card."
     }
   ]
 }

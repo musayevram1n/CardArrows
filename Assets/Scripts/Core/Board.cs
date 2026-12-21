@@ -29,6 +29,17 @@ namespace CardArrows.Core
         public void Set(int x, int y, Card c) { _cards[y * Cols + x] = c; _filled[y * Cols + x] = true; }
         public void Remove(int x, int y) { _filled[y * Cols + x] = false; }
 
+        /// <summary>Bit i is set when cell i (y * Cols + x) holds a card. Boards are at most 64 cells.</summary>
+        public ulong Mask
+        {
+            get
+            {
+                ulong m = 0;
+                for (int i = 0; i < _filled.Length; i++) if (_filled[i]) m |= 1UL << i;
+                return m;
+            }
+        }
+
         public int Count
         {
             get { int n = 0; for (int i = 0; i < _filled.Length; i++) if (_filled[i]) n++; return n; }
