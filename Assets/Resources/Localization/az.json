@@ -191,6 +191,46 @@
     {
       "key": "city.newyork",
       "value": "Nyu-York"
+    },
+    {
+      "key": "settings.music",
+      "value": "Musiqi"
+    },
+    {
+      "key": "settings.sound",
+      "value": "Səslər"
+    },
+    {
+      "key": "settings.vibration",
+      "value": "Vibrasiya"
+    },
+    {
+      "key": "settings.highlight",
+      "value": "Kartları işıqlandır"
+    },
+    {
+      "key": "settings.language",
+      "value": "Dil"
+    },
+    {
+      "key": "settings.version",
+      "value": "Versiya {0}"
+    },
+    {
+      "key": "ui.on",
+      "value": "Açıq"
+    },
+    {
+      "key": "ui.off",
+      "value": "Bağlı"
+    },
+    {
+      "key": "lang.en",
+      "value": "English"
+    },
+    {
+      "key": "lang.az",
+      "value": "Azərbaycan"
     }
   ]
 }

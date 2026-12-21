@@ -191,6 +191,46 @@
     {
       "key": "city.newyork",
       "value": "New York"
+    },
+    {
+      "key": "settings.music",
+      "value": "Music"
+    },
+    {
+      "key": "settings.sound",
+      "value": "Sounds"
+    },
+    {
+      "key": "settings.vibration",
+      "value": "Vibration"
+    },
+    {
+      "key": "settings.highlight",
+      "value": "Highlight cards"
+    },
+    {
+      "key": "settings.language",
+      "value": "Language"
+    },
+    {
+      "key": "settings.version",
+      "value": "Version {0}"
+    },
+    {
+      "key": "ui.on",
+      "value": "On"
+    },
+    {
+      "key": "ui.off",
+      "value": "Off"
+    },
+    {
+      "key": "lang.en",
+      "value": "English"
+    },
+    {
+      "key": "lang.az",
+      "value": "Azərbaycan"
     }
   ]
 }

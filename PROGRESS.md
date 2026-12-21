@@ -55,3 +55,13 @@ Each task: compile check, EditMode tests in batch mode, separate commit, push to
   city star total in the corner. Built for all 15 cities (`Meta/Cities.cs`), so after Baku it shows Istanbul, etc.
 - Play screen: Menu button (top left), hearts and coins moved to a second row; win/lose panel got a Menu button.
 - This is a plain level grid, not yet the scrolling travel map of GDD 5.4 (that is still open).
+
+### 6. Settings screen
+- `Meta/Settings.cs` (saved): music, sounds, vibration, card highlight (on by default), language.
+- `UI/SettingsScreen.cs`: On/Off switches, language buttons English / Azərbaycan, version number.
+  Changing the language reloads the texts and redraws the screen at once.
+- Language: empty setting = device language (Azerbaijani device -> az, everything else -> en).
+- Highlight off = no yellow glow on takeable cards (GDD 2.7 "hard mode").
+- Music / sound / vibration switches are saved but do nothing yet: there is no audio or haptics until M5.
+- Privacy policy, terms and "Restore purchases" are left for M6 (they need the IAP and the website).
+- New test: en.json and az.json must have the same keys and no empty texts.

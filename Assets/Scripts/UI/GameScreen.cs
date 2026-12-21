@@ -244,7 +244,7 @@ namespace CardArrows.UI
         void Refresh()
         {
             var b = _state.Board;
-            bool highlight = true;
+            bool highlight = _app.Settings.Highlight;
             foreach (var v in _views)
             {
                 if (v == null || v.Flying) continue;

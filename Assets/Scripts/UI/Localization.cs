@@ -11,12 +11,17 @@ namespace CardArrows.UI
         [Serializable] class Table { public Entry[] entries; }
 
         static Dictionary<string, string> _current;
+
+        /// <summary>Code of the loaded language, e.g. "en" or "az".</summary>
+        public static string Current { get; private set; }
         static Dictionary<string, string> _english;
 
         public static void Load(string lang)
         {
             _english = Read("en");
-            _current = lang == "en" ? _english : Read(lang) ?? _english;
+            _current = lang == "en" ? _english : Read(lang);
+            if (_current == null) { _current = _english; lang = "en"; }
+            Current = lang;
         }
 
         public static string LanguageFromSystem()

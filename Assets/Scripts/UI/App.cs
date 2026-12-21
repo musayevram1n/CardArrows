@@ -12,6 +12,7 @@ namespace CardArrows.UI
     {
         public Progress Progress { get; private set; }
         public Boosters Boosters { get; private set; }
+        public Settings Settings { get; private set; }
 
         RectTransform _safeRoot;
         RectTransform _screenRoot;
@@ -22,7 +23,8 @@ namespace CardArrows.UI
             var save = new PlayerPrefsSaveService();
             Progress = new Progress(save);
             Boosters = new Boosters(Progress);
-            Localization.Load(Localization.LanguageFromSystem());
+            Settings = new Settings(save);
+            Localization.Load(string.IsNullOrEmpty(Settings.Language) ? Localization.LanguageFromSystem() : Settings.Language);
             BuildEventSystem();
             BuildCanvas();
             // GDD 9: a new player goes straight into level 1; a returning player sees the home screen.
@@ -32,7 +34,7 @@ namespace CardArrows.UI
 
         public void ShowGame(int level) { Show(new GameScreen(this, level)); }
         public void ShowHome() { Show(new HomeScreen(this)); }
-        public void ShowSettings() { Show(new HomeScreen(this)); }   // replaced by the settings screen
+        public void ShowSettings() { Show(new SettingsScreen(this)); }
 
         public void Show(IScreen screen)
         {
