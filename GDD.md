@@ -117,7 +117,7 @@ Bu bal ilə səviyyələr çətinlik əyrisinə uyğun düzülür (bax: 4).
 
 | Səviyyələr | Lövhə | Kart | Qeyd |
 |---|---|---|---|
-| 1–3 | 4×5 | 8–10 | Öyrətmə |
+| 1–3 | 4×5 | 8–10 | Öyrətmə. İstisna: 1-ci səviyyə 6 kart (bax: 9); 2-ci 8, 3-cü 10 kart |
 | 4–20 | 5×6 | 12–18 | |
 | 21–60 | 5×6 | 18–22 | |
 | 61–120 | 5×7 | 20–24 | Üzü aşağı kartlar (41-dən) |
@@ -168,7 +168,7 @@ Bakı, İstanbul, Roma, Paris, London, Amsterdam, Barselona, Qahirə, Dubay, Mum
 | Mənbə | Miqdar |
 |---|---|
 | Başlanğıc | 200 |
-| Qələbə | 10 + 5 × ulduz (çətin səviyyədə 2×) |
+| Qələbə | 10 + 5 × ulduz (çətin səviyyədə 2×). Tam mükafat yalnız səviyyə **ilk dəfə** udulanda verilir; təkrar oyunda yalnız yeni qazanılan ulduzlara görə fərq verilir (məsələn, 1 ulduzdan 3 ulduza: +10). |
 | Gündəlik tapmaca | 50 (seriya bonusu ilə) |
 | Mükafatlı reklam: qələbədə "ikiqat al" | qazancın 2 qatı |
 | Şəhər tamamlandı | 100 |
@@ -230,10 +230,10 @@ Qiymətlər buraxılışdan əvvəl rəqiblərə baxılaraq təyin ediləcək (o
 ---
 
 ## 9. İlk açılış və öyrətmə
-- Oyun açılır və **dərhal 1-ci səviyyə başlayır**. Uzun giriş və ya menyu yoxdur.
-- **1-ci səviyyə** (6 kart, rəqəm problemi yoxdur): əl işarəsi götürülə bilən karta işarə edir. Mətn: "Kartın oxu açıq yola baxanda onu götürə bilərsən."
-- **2-ci səviyyə:** rəqəm qaydası öyrədilir. Mətn: "Masa kartından bir vahid böyük və ya kiçik kart götür."
-- **3-cü səviyyə:** koloda öyrədilir. Mətn: "Hərəkət yoxdursa, kolodadan kart çək."
+- **Yeni oyunçu** oyunu açanda menyu görmür, **dərhal 1-ci səviyyə başlayır**. Uzun giriş yoxdur. Qayıdan oyunçu (1-ci səviyyəni artıq udub) ana ekranı görür.
+- **1-ci səviyyə** (6 kart, rəqəmlər bir düz ardıcıllıqdır, koloda lazım deyil): əl işarəsi götürülə bilən karta işarə edir. Mətn: "Kartın oxu açıq yola baxanda onu götürə bilərsən."
+- **2-ci səviyyə** (8 kart): rəqəm qaydası öyrədilir. Mətn: "Masa kartından bir vahid böyük və ya kiçik kart götür."
+- **3-cü səviyyə** (10 kart, koloda mütləq lazımdır): koloda öyrədilir. Mətn: "Hərəkət yoxdursa, kolodadan kart çək."
 - Hər kömək vasitəsi açılanda qısa göstəriş və pulsuz ədədlər verilir.
 - Mətnlər qısadır, bir cümlə. Mümkün olan yerdə göstərmə mətndən üstündür.
 
