@@ -231,6 +231,10 @@
     {
       "key": "lang.az",
       "value": "Azərbaycan"
+    },
+    {
+      "key": "msg.blocked_tutorial",
+      "value": "The arrow's path is blocked by the red card. Take that one first."
     }
   ]
 }

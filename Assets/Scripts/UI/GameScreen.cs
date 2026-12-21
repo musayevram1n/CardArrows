@@ -154,7 +154,7 @@ namespace CardArrows.UI
                     _app.StartCoroutine(Anim.FlyTo(view, _root, _topCard, () => _app.StartCoroutine(Anim.Pop(_topCard))));
                     break;
                 case MoveResult.Blocked:
-                    SetMessage(Localization.T("msg.blocked"));
+                    SetMessage(Localization.T(_state.ForgiveBlocked ? "msg.blocked_tutorial" : "msg.blocked"));
                     _app.StartCoroutine(Anim.Shake(view.Rect));
                     if (_state.Lives < _hearts.Length) _app.StartCoroutine(Anim.Pop(_hearts[_state.Lives].transform, 0.4f, 0.35f));
                     var blocker = _views[_state.LastBlockerY * _state.Board.Cols + _state.LastBlockerX];

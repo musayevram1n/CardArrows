@@ -28,7 +28,13 @@ namespace CardArrows.Generation
         public bool IsHard { get { return Number % 5 == 0; } }
 
         /// <summary>Play state with the fair-stock rule on (GDD 2.2).</summary>
-        public GameState CreateState() { return new GameState(Board, Top, Stock, GameState.StartLives, new FairStock(IsHard, Seed)); }
+        public GameState CreateState()
+        {
+            return new GameState(Board, Top, Stock, GameState.StartLives, new FairStock(IsHard, Seed)) { ForgiveBlocked = IsTutorial };
+        }
+
+        /// <summary>Levels 1-3 teach the rules (GDD 9): mistakes cost no life there.</summary>
+        public bool IsTutorial { get { return Number >= 1 && Number <= 3; } }
 
         /// <summary>Play state with the stock exactly as generated (for tests and tools).</summary>
         public GameState CreateRawState() { return new GameState(Board, Top, Stock); }

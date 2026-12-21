@@ -52,6 +52,9 @@ namespace CardArrows.Core
         readonly Stack<Snapshot> _history = new Stack<Snapshot>();
         public bool CanUndo { get { return _history.Count > 0 && Status == GameStatus.Playing; } }
 
+        /// <summary>Tutorial levels: a blocked tap is shown as a mistake but costs no life (so no star is lost).</summary>
+        public bool ForgiveBlocked { get; set; }
+
         /// <summary>Optional fair-stock rule; null = the stock is drawn exactly as generated.</summary>
         public FairStock Fair { get; private set; }
 
@@ -74,6 +77,7 @@ namespace CardArrows.Core
         GameState(GameState o)
         {
             Fair = o.Fair;
+            ForgiveBlocked = o.ForgiveBlocked;
             Board = o.Board.Clone();
             Top = o.Top;
             _stock = o._stock;          // never modified, safe to share
@@ -150,7 +154,7 @@ namespace CardArrows.Core
             int bx, by;
             if (Board.FindBlocker(x, y, c.Arrow, out bx, out by))
             {
-                Lives--;
+                if (!ForgiveBlocked) Lives--;
                 LastBlockerX = bx; LastBlockerY = by;
                 UpdateStatus();
                 return MoveResult.Blocked;

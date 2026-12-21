@@ -231,6 +231,10 @@
     {
       "key": "lang.az",
       "value": "Azərbaycan"
+    },
+    {
+      "key": "msg.blocked_tutorial",
+      "value": "Oxun yolunu qırmızı kart kəsir. Əvvəlcə onu götür."
     }
   ]
 }
