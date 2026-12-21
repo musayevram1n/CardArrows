@@ -18,6 +18,11 @@ namespace CardArrows.UI
         bool _finished;
 
         RectTransform _root, _boardArea;
+        BoardLayout _layout;
+
+        // Fixed-height panels (canvas units); the board takes all the space between them (GDD 10).
+        public const float TopPanelHeight = 210f;
+        public const float BottomPanelHeight = 485f;
         CardView[] _views;
         Text _levelText, _messageText, _topText, _coinsText;
         Image _topSuit;
@@ -44,9 +49,18 @@ namespace CardArrows.UI
             _state = _level.CreateState();
 
             BuildTopBar();
-            _boardArea = UiFactory.Rect(_root, "Board", new Vector2(0.03f, 0.33f), new Vector2(0.97f, 0.865f));
-            _messageText = UiFactory.Label(_root, "Message", new Vector2(0.04f, 0.28f), new Vector2(0.96f, 0.325f),
+            _boardArea = UiFactory.Rect(_root, "Board", Vector2.zero, Vector2.one);
+            _boardArea.offsetMin = new Vector2(20, BottomPanelHeight);
+            _boardArea.offsetMax = new Vector2(-20, -TopPanelHeight);
+            _layout = _boardArea.gameObject.AddComponent<BoardLayout>();
+            _messageText = UiFactory.Label(_root, "Message", new Vector2(0, 0), new Vector2(1, 0),
                 "", 36, Color.white, TextAnchor.MiddleCenter);
+            _messageText.rectTransform.pivot = new Vector2(0.5f, 0);
+            _messageText.rectTransform.offsetMin = new Vector2(30, 405);
+            _messageText.rectTransform.offsetMax = new Vector2(-30, 475);
+            _messageText.resizeTextForBestFit = true;
+            _messageText.resizeTextMinSize = 20;
+            _messageText.resizeTextMaxSize = 36;
             BuildBoosters();
             BuildFoundationAndStock();
             BuildPointer();
@@ -71,47 +85,56 @@ namespace CardArrows.UI
 
         void BuildTopBar()
         {
-            var menu = UiFactory.TextButton(_root, "Menu", new Vector2(0.03f, 0.93f), new Vector2(0.24f, 0.98f),
+            var menu = UiFactory.TextButton(_root, "Menu", Vector2.zero, Vector2.zero,
                 Localization.T("ui.menu"), 36, Theme.ButtonDark, Color.white);
+            UiFactory.Place((RectTransform)menu.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(20, -16), new Vector2(220, 96));
             menu.onClick.AddListener(() => _app.ShowHome());
             _hearts = new Image[GameState.StartLives];
             for (int i = 0; i < _hearts.Length; i++)
-                _hearts[i] = UiFactory.IconImage(_root, "Heart" + i, new Vector2(0.03f + i * 0.08f, 0.875f),
-                    new Vector2(0.10f + i * 0.08f, 0.915f), Icon.Heart, Theme.HeartOn);
-            _levelText = UiFactory.Label(_root, "Level", new Vector2(0.25f, 0.92f), new Vector2(0.75f, 0.99f),
-                "", 48, Color.white, TextAnchor.MiddleCenter);
-            var restart = UiFactory.TextButton(_root, "Restart", new Vector2(0.74f, 0.93f), new Vector2(0.97f, 0.98f),
+            {
+                _hearts[i] = UiFactory.IconImage(_root, "Heart" + i, Vector2.zero, Vector2.zero, Icon.Heart, Theme.HeartOn);
+                UiFactory.Place(_hearts[i].rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(26 + i * 76, -126), new Vector2(64, 64));
+            }
+            _levelText = UiFactory.Label(_root, "Level", Vector2.zero, Vector2.zero, "", 48, Color.white, TextAnchor.MiddleCenter);
+            UiFactory.Place(_levelText.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -16), new Vector2(480, 96));
+            _levelText.resizeTextForBestFit = true;
+            _levelText.resizeTextMinSize = 24;
+            _levelText.resizeTextMaxSize = 48;
+            var restart = UiFactory.TextButton(_root, "Restart", Vector2.zero, Vector2.zero,
                 Localization.T("ui.restart"), 36, Theme.ButtonDark, Color.white);
+            UiFactory.Place((RectTransform)restart.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -16), new Vector2(220, 96));
             restart.onClick.AddListener(() => _app.ShowGame(_levelNumber));
-            UiFactory.IconImage(_root, "CoinIcon", new Vector2(0.70f, 0.875f), new Vector2(0.76f, 0.915f), Icon.Coin, Theme.StarOn);
-            _coinsText = UiFactory.Label(_root, "Coins", new Vector2(0.77f, 0.87f), new Vector2(0.97f, 0.92f),
-                "", 40, Color.white, TextAnchor.MiddleLeft);
+            var coin = UiFactory.IconImage(_root, "CoinIcon", Vector2.zero, Vector2.zero, Icon.Coin, Theme.StarOn);
+            UiFactory.Place(coin.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-196, -128), new Vector2(60, 60));
+            _coinsText = UiFactory.Label(_root, "Coins", Vector2.zero, Vector2.zero, "", 40, Color.white, TextAnchor.MiddleLeft);
+            UiFactory.Place(_coinsText.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -123), new Vector2(170, 70));
         }
 
         void BuildBoosters()
         {
-            float x = 0.04f;
+            float x = -310f;
             foreach (var t in Boosters.All)
             {
                 if (!Boosters.IsUnlockedAt(t, _levelNumber)) continue;
                 var type = t;
-                var b = UiFactory.TextButton(_root, "Booster " + t, new Vector2(x, 0.215f), new Vector2(x + 0.29f, 0.275f),
-                    "", 32, Theme.ButtonDark, Color.white);
+                var b = UiFactory.TextButton(_root, "Booster " + t, Vector2.zero, Vector2.zero, "", 32, Theme.ButtonDark, Color.white);
+                UiFactory.Place((RectTransform)b.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(x, 295), new Vector2(290, 96));
                 b.onClick.AddListener(() => OnBooster(type));
                 _boosterButtons[t] = b;
-                x += 0.31f;
+                x += 310f;
             }
         }
 
         void BuildFoundationAndStock()
         {
-            var top = UiFactory.RoundBox(_root, "Top", new Vector2(0.14f, 0.02f), new Vector2(0.40f, 0.20f), Theme.CardWhite);
+            var top = UiFactory.RoundBox(_root, "Top", Vector2.zero, Vector2.zero, Theme.CardWhite);
             _topCard = top.rectTransform;
+            UiFactory.Place(_topCard, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-170, 20), new Vector2(170, 255));
             _topText = UiFactory.Label(top.transform, "Rank", new Vector2(0, 0.5f), new Vector2(1, 0.95f), "", 90, Theme.Ink, TextAnchor.MiddleCenter);
             _topSuit = UiFactory.IconImage(top.transform, "Suit", new Vector2(0.25f, 0.08f), new Vector2(0.75f, 0.5f), Icon.Spade, Theme.Ink);
 
-            _stockButton = UiFactory.TextButton(_root, "Stock", new Vector2(0.55f, 0.02f), new Vector2(0.86f, 0.20f),
-                "", 44, Theme.ButtonBlue, Color.white);
+            _stockButton = UiFactory.TextButton(_root, "Stock", Vector2.zero, Vector2.zero, "", 44, Theme.ButtonBlue, Color.white);
+            UiFactory.Place((RectTransform)_stockButton.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(170, 52), new Vector2(300, 190));
             _stockButton.onClick.AddListener(OnStockClicked);
         }
 
@@ -127,15 +150,21 @@ namespace CardArrows.UI
 
         void BuildCardViews()
         {
-            for (int i = _boardArea.childCount - 1; i >= 0; i--) Object.Destroy(_boardArea.GetChild(i).gameObject);
+            for (int i = _boardArea.childCount - 1; i >= 0; i--)
+            {
+                var child = _boardArea.GetChild(i).gameObject;
+                child.SetActive(false);   // gone from raycasts and layout now; destroyed at the end of the frame
+                Object.Destroy(child);
+            }
             var b = _state.Board;
+            _layout.Setup(b.Cols, b.Rows);
             _views = new CardView[b.Cols * b.Rows];
             for (int y = 0; y < b.Rows; y++)
                 for (int x = 0; x < b.Cols; x++)
                 {
                     if (!b.Has(x, y)) continue;
                     int cx = x, cy = y;
-                    _views[y * b.Cols + x] = CardView.Create(_boardArea, b.Cols, b.Rows, x, y, b.Get(x, y), () => OnCardClicked(cx, cy));
+                    _views[y * b.Cols + x] = CardView.Create(_layout.Slot(x, y), x, y, b.Get(x, y), () => OnCardClicked(cx, cy));
                 }
         }
 

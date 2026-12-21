@@ -13,12 +13,10 @@ namespace CardArrows.UI
         public Outline Glow;
         public bool Flying;
 
-        public static CardView Create(RectTransform board, int cols, int rows, int x, int y, Card card, System.Action onClick)
+        /// <summary>Creates the card inside its slot (BoardLayout gives the slot its 2:3 size).</summary>
+        public static CardView Create(RectTransform slot, int x, int y, Card card, System.Action onClick)
         {
-            float cw = 1f / cols, ch = 1f / rows;
-            var rt = UiFactory.Rect(board, "Card " + x + "," + y,
-                new Vector2(x * cw, 1f - (y + 1) * ch), new Vector2((x + 1) * cw, 1f - y * ch));
-            rt.offsetMin = new Vector2(6, 6); rt.offsetMax = new Vector2(-6, -6);
+            var rt = UiFactory.Rect(slot, "Card " + x + "," + y, Vector2.zero, Vector2.one);
 
             var bg = rt.gameObject.AddComponent<Image>();
             bg.sprite = Icons.Get(Icon.RoundRect);
@@ -31,10 +29,14 @@ namespace CardArrows.UI
             btn.onClick.AddListener(() => onClick());
 
             var ink = card.IsRedSuit ? Theme.RedInk : Theme.Ink;
-            UiFactory.Label(rt, "Rank", new Vector2(0.07f, 0.66f), new Vector2(0.6f, 0.97f),
+            var rank = UiFactory.Label(rt, "Rank", new Vector2(0.08f, 0.70f), new Vector2(0.6f, 0.92f),
                 Theme.Ranks[card.Rank], 44, ink, TextAnchor.UpperLeft);
-            UiFactory.IconImage(rt, "Suit", new Vector2(0.62f, 0.7f), new Vector2(0.93f, 0.95f), Icons.Suit(card.Suit), ink);
-            var arrow = UiFactory.IconImage(rt, "Arrow", new Vector2(0.18f, 0.05f), new Vector2(0.82f, 0.69f), Icon.Arrow, Theme.Ink);
+            rank.resizeTextForBestFit = true;   // grows with the card
+            rank.resizeTextMinSize = 10;
+            rank.resizeTextMaxSize = 110;
+            rank.alignment = TextAnchor.MiddleLeft;
+            UiFactory.IconImage(rt, "Suit", new Vector2(0.63f, 0.74f), new Vector2(0.93f, 0.95f), Icons.Suit(card.Suit), ink);
+            var arrow = UiFactory.IconImage(rt, "Arrow", new Vector2(0.17f, 0.07f), new Vector2(0.83f, 0.62f), Icon.Arrow, Theme.Ink);
             arrow.rectTransform.localEulerAngles = new Vector3(0, 0, ArrowAngle(card.Arrow));
 
             return new CardView { X = x, Y = y, Rect = rt, Background = bg, Glow = glow };

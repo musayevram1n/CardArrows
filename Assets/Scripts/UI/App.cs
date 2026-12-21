@@ -86,11 +86,37 @@ namespace CardArrows.UI
 
             UiFactory.Box(canvasGo.transform, "Felt", Vector2.zero, Vector2.one, Theme.Felt);
 
-            // Safe-area root (notch, home indicator).
+            // Safe-area root (notch, Dynamic Island, home indicator). Every screen and popup lives inside it.
             _safeRoot = UiFactory.Rect(canvasGo.transform, "SafeArea", Vector2.zero, Vector2.one);
+            ApplySafeArea();
+        }
+
+        /// <summary>
+        /// Normalised safe area (0..1 of the screen) to use instead of Screen.safeArea.
+        /// The screen preview tool sets it to simulate iPhone models; null = use the real device value.
+        /// </summary>
+        public static Rect? SafeAreaOverride;
+
+        Rect _appliedSafe;
+
+        void Update()
+        {
+            if (_safeRoot != null && CurrentSafeArea() != _appliedSafe) ApplySafeArea();   // rotation, Simulator, resize
+        }
+
+        static Rect CurrentSafeArea()
+        {
+            if (SafeAreaOverride.HasValue) return SafeAreaOverride.Value;
             var sa = Screen.safeArea;
-            _safeRoot.anchorMin = new Vector2(sa.xMin / Screen.width, sa.yMin / Screen.height);
-            _safeRoot.anchorMax = new Vector2(sa.xMax / Screen.width, sa.yMax / Screen.height);
+            if (Screen.width <= 0 || Screen.height <= 0) return new Rect(0, 0, 1, 1);
+            return new Rect(sa.xMin / Screen.width, sa.yMin / Screen.height, sa.width / Screen.width, sa.height / Screen.height);
+        }
+
+        public void ApplySafeArea()
+        {
+            _appliedSafe = CurrentSafeArea();
+            _safeRoot.anchorMin = _appliedSafe.min;
+            _safeRoot.anchorMax = _appliedSafe.max;
         }
     }
 }

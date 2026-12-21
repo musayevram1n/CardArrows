@@ -26,6 +26,25 @@ namespace CardArrows.UI
             return rt;
         }
 
+        /// <summary>Fixed-size rect: anchored at anchor (0..1 of the parent), placed at pos (units) from it.</summary>
+        public static RectTransform Fixed(Transform parent, string name, Vector2 anchor, Vector2 pivot, Vector2 pos, Vector2 size)
+        {
+            var rt = Rect(parent, name, anchor, anchor);
+            rt.pivot = pivot;
+            rt.anchoredPosition = pos;
+            rt.sizeDelta = size;
+            return rt;
+        }
+
+        /// <summary>Moves an existing element to a fixed size and position (see Fixed).</summary>
+        public static void Place(RectTransform rt, Vector2 anchor, Vector2 pivot, Vector2 pos, Vector2 size)
+        {
+            rt.anchorMin = rt.anchorMax = anchor;
+            rt.pivot = pivot;
+            rt.anchoredPosition = pos;
+            rt.sizeDelta = size;
+        }
+
         public static Image Box(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, Color color)
         {
             var rt = Rect(parent, name, anchorMin, anchorMax);

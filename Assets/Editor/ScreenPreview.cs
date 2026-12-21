@@ -1,4 +1,5 @@
-// Dev tool: renders the main screens to PNG files in Logs/ScreenPreview (1080x1920) without entering Play mode.
+// Dev tool: renders the main screens to PNG files in Logs/ScreenPreview without entering Play mode,
+// at iPhone SE (750x1334, no notch) and iPhone 12 Pro (1170x2532, notch + home indicator) sizes.
 // Uses an in-memory save, so the real progress in PlayerPrefs is not touched.
 #if UNITY_EDITOR
 using System;
@@ -12,24 +13,53 @@ namespace CardArrows.EditorTools
 {
     public static class ScreenPreview
     {
-        const int W = 1080, H = 1920;
+        struct Device
+        {
+            public string Name; public int W, H; public Rect Safe;   // Safe: normalised safe area
+            public Device(string name, int w, int h, int topPx, int bottomPx)
+            {
+                Name = name; W = w; H = h;
+                Safe = new Rect(0, (float)bottomPx / h, 1, (float)(h - topPx - bottomPx) / h);
+            }
+        }
+
+        // iPhone 12 Pro: 47 pt status bar / notch, 34 pt home indicator, 3x scale.
+        static readonly Device[] Devices = { new Device("se", 750, 1334, 0, 0), new Device("12pro", 1170, 2532, 141, 102) };
+        static int W, H;
 
         [MenuItem("CardArrows/Export screen previews")]
         public static void Export()
         {
             string dir = Path.Combine(Directory.GetCurrentDirectory(), "Logs", "ScreenPreview");
             Directory.CreateDirectory(dir);
-            foreach (var lang in new[] { "en", "az" })
+            foreach (var file in Directory.GetFiles(dir, "*.png")) File.Delete(file);
+            try
             {
-                Render(dir, "home_" + lang, lang, 12, app => app.ShowHome());
-                Render(dir, "levels_" + lang, lang, 12, app => app.Show(new LevelSelectScreen(app, 0)));
-                Render(dir, "settings_" + lang, lang, 12, app => app.ShowSettings());
-                Render(dir, "game7_" + lang, lang, 7, app => app.ShowGame(7));
-                Render(dir, "game20_" + lang, lang, 20, app => app.ShowGame(20));
-                Render(dir, "game300_" + lang, lang, 300, app => app.ShowGame(300));
+                foreach (var d in Devices)
+                {
+                    W = d.W; H = d.H;
+                    App.SafeAreaOverride = d.Safe;
+                    foreach (var lang in new[] { "en", "az" })
+                    {
+                        string p = d.Name + "_";
+                        string s = "_" + lang;
+                        Render(dir, p + "home" + s, lang, 12, app => app.ShowHome());
+                        Render(dir, p + "levels" + s, lang, 12, app => app.Show(new LevelSelectScreen(app, 0)));
+                        Render(dir, p + "settings" + s, lang, 12, app => app.ShowSettings());
+                        Render(dir, p + "game1" + s, lang, 1, app => app.ShowGame(1));
+                        Render(dir, p + "game20" + s, lang, 20, app => app.ShowGame(20));
+                        Render(dir, p + "game300" + s, lang, 300, app => app.ShowGame(300));
+                        if (ExtraScreens != null)
+                            foreach (var kv in ExtraScreens) Render(dir, p + kv.Key + s, lang, 30, kv.Value);
+                    }
+                }
             }
+            finally { App.SafeAreaOverride = null; }
             Debug.Log("[CardArrows] Screen previews written to " + dir);
         }
+
+        /// <summary>More screens to render (name, unlocked level, action), e.g. popups; filled by PopupPreviews.</summary>
+        public static System.Collections.Generic.Dictionary<string, Action<App>> ExtraScreens;
 
         static void Render(string dir, string name, string lang, int unlockedUpTo, Action<App> show)
         {
