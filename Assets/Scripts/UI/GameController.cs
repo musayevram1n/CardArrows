@@ -1,6 +1,8 @@
 using System.Collections;
 using CardArrows.Core;
 using CardArrows.Generation;
+using CardArrows.Meta;
+using CardArrows.Services;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
@@ -40,6 +42,8 @@ namespace CardArrows.UI
         }
 
         int _levelNumber = 1;
+        Progress _progress;
+        Text _coinsText, _overlayReward;
         Level _level;
         GameState _state;
         bool _highlightMoves = true;
@@ -57,6 +61,8 @@ namespace CardArrows.UI
         void Awake()
         {
             Localization.Load(Localization.LanguageFromSystem());
+            _progress = new Progress(new PlayerPrefsSaveService());
+            _levelNumber = _progress.HighestUnlocked;
             BuildEventSystem();
             BuildScreen();
             StartLevel(_levelNumber);
@@ -101,6 +107,9 @@ namespace CardArrows.UI
             var restart = UiFactory.TextButton(_root, "Restart", new Vector2(0.70f, 0.93f), new Vector2(0.97f, 0.98f),
                 Localization.T("ui.restart"), 40, new Color(0, 0, 0, 0.35f), Color.white);
             restart.onClick.AddListener(() => StartLevel(_levelNumber));
+            UiFactory.IconImage(_root, "CoinIcon", new Vector2(0.03f, 0.875f), new Vector2(0.09f, 0.915f), Icon.Coin, StarOn);
+            _coinsText = UiFactory.Label(_root, "Coins", new Vector2(0.10f, 0.87f), new Vector2(0.4f, 0.92f),
+                "", 40, Color.white, TextAnchor.MiddleLeft);
 
             // Board
             _boardArea = UiFactory.Rect(_root, "Board", new Vector2(0.03f, 0.30f), new Vector2(0.97f, 0.91f));
@@ -128,6 +137,8 @@ namespace CardArrows.UI
             _overlay = dim.gameObject;
             var box = UiFactory.RoundBox(_overlay.transform, "Box", new Vector2(0.1f, 0.35f), new Vector2(0.9f, 0.65f),
                 new Color(0.97f, 0.95f, 0.88f));
+            _overlayReward = UiFactory.Label(box.transform, "Reward", new Vector2(0.05f, 0.30f), new Vector2(0.95f, 0.40f),
+                "", 40, Ink, TextAnchor.MiddleCenter);
             _overlayTitle = UiFactory.Label(box.transform, "Title", new Vector2(0.05f, 0.62f), new Vector2(0.95f, 0.95f),
                 "", 80, Ink, TextAnchor.MiddleCenter);
             _overlayStarImages = new Image[3];
@@ -222,6 +233,7 @@ namespace CardArrows.UI
 
         void OnStockClicked()
         {
+            if (_state.Status != GameStatus.Playing) return;
             if (_state.DrawFromStock()) SetMessage("");
             Refresh();
             CheckEnd();
@@ -239,6 +251,10 @@ namespace CardArrows.UI
             if (_state.Status == GameStatus.Won)
             {
                 _overlayTitle.text = Localization.T("win.title");
+                var reward = _progress.RecordWin(_levelNumber, _state.Stars);
+                _overlayReward.text = reward.Coins > 0 ? Localization.T("win.coins", reward.Coins) : "";
+                if (reward.CityCompleted) _overlayReward.text += "\n" + Localization.T("win.city");
+                RefreshCoins();
                 for (int i = 0; i < 3; i++)
                 {
                     _overlayStarImages[i].gameObject.SetActive(true);
@@ -250,6 +266,7 @@ namespace CardArrows.UI
             {
                 _overlayTitle.text = Localization.T(_state.LoseReason == LoseReason.NoLives ? "lose.lives" : "lose.moves");
                 foreach (var st in _overlayStarImages) st.gameObject.SetActive(false);
+                _overlayReward.text = "";
                 UiFactory.SetLabel(_overlayButton, Localization.T("ui.retry"));
             }
         }
@@ -271,6 +288,7 @@ namespace CardArrows.UI
             for (int i = 0; i < _hearts.Length; i++) _hearts[i].color = i < _state.Lives ? HeartOn : HeartOff;
 
             var p = LevelParams.ForLevel(_levelNumber);
+            RefreshCoins();
             _levelText.text = Localization.T("ui.level", _levelNumber) + (p.IsHard ? "  - " + Localization.T("ui.hard") : "");
             _levelText.color = p.IsHard ? new Color(1f, 0.55f, 0.5f) : Color.white;
 
@@ -281,6 +299,12 @@ namespace CardArrows.UI
             UiFactory.SetLabel(_stockButton, Localization.T("ui.draw", _state.StockCount));
             _stockButton.interactable = _state.StockCount > 0 && _state.Status == GameStatus.Playing;
         }
+
+        void RefreshCoins() { _coinsText.text = _progress.Coins.ToString(); }
+
+        void OnApplicationPause(bool paused) { if (paused) _progress.Save.Flush(); }
+
+        void OnApplicationQuit() { _progress.Save.Flush(); }
 
         void SetMessage(string text) { _messageText.text = text; }
 

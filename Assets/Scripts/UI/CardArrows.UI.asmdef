@@ -1,7 +1,7 @@
 {
     "name": "CardArrows.UI",
     "rootNamespace": "CardArrows.UI",
-    "references": ["CardArrows.Core", "CardArrows.Generation", "Unity.ugui", "Unity.InputSystem"],
+    "references": ["CardArrows.Core", "CardArrows.Generation", "CardArrows.Meta", "CardArrows.Services", "Unity.ugui", "Unity.InputSystem"],
     "includePlatforms": [],
     "excludePlatforms": [],
     "allowUnsafeCode": false,

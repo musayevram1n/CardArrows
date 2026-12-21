@@ -1,0 +1,14 @@
+{
+    "name": "CardArrows.Services",
+    "rootNamespace": "CardArrows.Services",
+    "references": ["CardArrows.Meta"],
+    "includePlatforms": [],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}
