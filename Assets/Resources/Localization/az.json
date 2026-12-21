@@ -107,6 +107,90 @@
     {
       "key": "tutorial.3",
       "value": "Hərəkət yoxdursa, kolodadan kart çək."
+    },
+    {
+      "key": "app.title",
+      "value": "Card Arrows"
+    },
+    {
+      "key": "home.play",
+      "value": "Oyna  -  Səviyyə {0}"
+    },
+    {
+      "key": "home.levels",
+      "value": "Səviyyələr"
+    },
+    {
+      "key": "home.settings",
+      "value": "Ayarlar"
+    },
+    {
+      "key": "ui.back",
+      "value": "Geri"
+    },
+    {
+      "key": "ui.menu",
+      "value": "Menyu"
+    },
+    {
+      "key": "city.baku",
+      "value": "Bakı"
+    },
+    {
+      "key": "city.istanbul",
+      "value": "İstanbul"
+    },
+    {
+      "key": "city.rome",
+      "value": "Roma"
+    },
+    {
+      "key": "city.paris",
+      "value": "Paris"
+    },
+    {
+      "key": "city.london",
+      "value": "London"
+    },
+    {
+      "key": "city.amsterdam",
+      "value": "Amsterdam"
+    },
+    {
+      "key": "city.barcelona",
+      "value": "Barselona"
+    },
+    {
+      "key": "city.cairo",
+      "value": "Qahirə"
+    },
+    {
+      "key": "city.dubai",
+      "value": "Dubay"
+    },
+    {
+      "key": "city.mumbai",
+      "value": "Mumbay"
+    },
+    {
+      "key": "city.bangkok",
+      "value": "Banqkok"
+    },
+    {
+      "key": "city.tokyo",
+      "value": "Tokio"
+    },
+    {
+      "key": "city.sydney",
+      "value": "Sidney"
+    },
+    {
+      "key": "city.rio",
+      "value": "Rio-de-Janeyro"
+    },
+    {
+      "key": "city.newyork",
+      "value": "Nyu-York"
     }
   ]
 }

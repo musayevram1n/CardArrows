@@ -107,6 +107,90 @@
     {
       "key": "tutorial.3",
       "value": "No moves? Draw a card from the stock."
+    },
+    {
+      "key": "app.title",
+      "value": "Card Arrows"
+    },
+    {
+      "key": "home.play",
+      "value": "Play  -  Level {0}"
+    },
+    {
+      "key": "home.levels",
+      "value": "Levels"
+    },
+    {
+      "key": "home.settings",
+      "value": "Settings"
+    },
+    {
+      "key": "ui.back",
+      "value": "Back"
+    },
+    {
+      "key": "ui.menu",
+      "value": "Menu"
+    },
+    {
+      "key": "city.baku",
+      "value": "Baku"
+    },
+    {
+      "key": "city.istanbul",
+      "value": "Istanbul"
+    },
+    {
+      "key": "city.rome",
+      "value": "Rome"
+    },
+    {
+      "key": "city.paris",
+      "value": "Paris"
+    },
+    {
+      "key": "city.london",
+      "value": "London"
+    },
+    {
+      "key": "city.amsterdam",
+      "value": "Amsterdam"
+    },
+    {
+      "key": "city.barcelona",
+      "value": "Barcelona"
+    },
+    {
+      "key": "city.cairo",
+      "value": "Cairo"
+    },
+    {
+      "key": "city.dubai",
+      "value": "Dubai"
+    },
+    {
+      "key": "city.mumbai",
+      "value": "Mumbai"
+    },
+    {
+      "key": "city.bangkok",
+      "value": "Bangkok"
+    },
+    {
+      "key": "city.tokyo",
+      "value": "Tokyo"
+    },
+    {
+      "key": "city.sydney",
+      "value": "Sydney"
+    },
+    {
+      "key": "city.rio",
+      "value": "Rio de Janeiro"
+    },
+    {
+      "key": "city.newyork",
+      "value": "New York"
     }
   ]
 }

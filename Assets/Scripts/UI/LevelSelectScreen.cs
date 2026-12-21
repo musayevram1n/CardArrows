@@ -1,0 +1,78 @@
+using CardArrows.Meta;
+using UnityEngine;
+using UnityEngine.UI;
+
+namespace CardArrows.UI
+{
+    /// <summary>The 20 levels of one city: locked, open, stars, hard-level marker.</summary>
+    public sealed class LevelSelectScreen : IScreen
+    {
+        const int Columns = 4;
+        readonly App _app;
+        readonly int _city;
+
+        public LevelSelectScreen(App app, int city) { _app = app; _city = city; }
+
+        public void Build(RectTransform root)
+        {
+            var back = UiFactory.TextButton(root, "Back", new Vector2(0.03f, 0.93f), new Vector2(0.25f, 0.98f),
+                Localization.T("ui.back"), 38, Theme.ButtonDark, Color.white);
+            back.onClick.AddListener(() => _app.ShowHome());
+            UiFactory.Label(root, "City", new Vector2(0.25f, 0.92f), new Vector2(0.75f, 0.99f),
+                Localization.T("city." + Cities.Keys[_city]), 60, Color.white, TextAnchor.MiddleCenter);
+            UiFactory.Label(root, "Stars", new Vector2(0.75f, 0.92f), new Vector2(0.97f, 0.99f),
+                CityStars() + " / " + Economy.LevelsPerCity * 3, 36, Theme.StarOn, TextAnchor.MiddleRight);
+
+            var grid = UiFactory.Rect(root, "Grid", new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.88f));
+            int rows = Economy.LevelsPerCity / Columns;
+            int first = Cities.FirstLevel(_city);
+            for (int i = 0; i < Economy.LevelsPerCity; i++)
+            {
+                int level = first + i;
+                int cx = i % Columns, cy = i / Columns;
+                var cell = UiFactory.Rect(grid, "Level " + level,
+                    new Vector2((float)cx / Columns, 1f - (float)(cy + 1) / rows), new Vector2((float)(cx + 1) / Columns, 1f - (float)cy / rows));
+                BuildNode(cell, level);
+            }
+        }
+
+        void BuildNode(RectTransform cell, int level)
+        {
+            var progress = _app.Progress;
+            bool unlocked = progress.IsUnlocked(level);
+            bool hard = Economy.IsHardLevel(level);
+            bool current = level == progress.HighestUnlocked;
+
+            var circle = UiFactory.IconImage(cell, "Circle", new Vector2(0.12f, 0.28f), new Vector2(0.88f, 0.98f), Icon.Circle,
+                !unlocked ? Theme.Locked : hard ? Theme.HardRed : Theme.CardWhite);
+            circle.raycastTarget = true;
+            if (current) circle.gameObject.AddComponent<Outline>().effectColor = Theme.Glow;
+
+            if (unlocked)
+            {
+                var btn = circle.gameObject.AddComponent<Button>();
+                btn.targetGraphic = circle;
+                btn.onClick.AddListener(() => _app.ShowGame(level));
+                UiFactory.Label(circle.transform, "Number", Vector2.zero, Vector2.one, level.ToString(), 60,
+                    hard ? Color.white : Theme.Ink, TextAnchor.MiddleCenter);
+            }
+            else
+            {
+                UiFactory.IconImage(circle.transform, "Lock", new Vector2(0.3f, 0.3f), new Vector2(0.7f, 0.7f), Icon.Lock,
+                    new Color(1, 1, 1, 0.8f));
+            }
+
+            int stars = progress.GetStars(level);
+            for (int s = 0; s < 3; s++)
+                UiFactory.IconImage(cell, "Star" + s, new Vector2(0.17f + s * 0.23f, 0.04f), new Vector2(0.37f + s * 0.23f, 0.26f),
+                    Icon.Star, s < stars ? Theme.StarOn : new Color(1, 1, 1, unlocked ? 0.25f : 0f));
+        }
+
+        int CityStars()
+        {
+            int sum = 0;
+            for (int l = Cities.FirstLevel(_city); l <= Cities.LastLevel(_city); l++) sum += _app.Progress.GetStars(l);
+            return sum;
+        }
+    }
+}

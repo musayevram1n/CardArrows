@@ -44,3 +44,14 @@ Each task: compile check, EditMode tests in batch mode, separate commit, push to
 - Level 3: 10 cards in short runs, so the stock must be used; when no card can be taken the hand points at the stock.
 - Texts are the GDD 9 sentences (`tutorial.1..3` in both JSON files), shown in the message line for the whole level.
 - Note: levels 1-3 now look different from before (new generator settings).
+
+### 5. Home screen and Baku level select
+- Start: a **new player goes straight into level 1** (GDD 9: "no menu at first start"); a returning player sees
+  the home screen.
+- Home (`UI/HomeScreen.cs`): title, coins, current city, "Play - Level N" (continues at the highest open level),
+  Levels, Settings.
+- Level select (`UI/LevelSelectScreen.cs`): the 20 levels of the current city in a 4 x 5 grid. Locked = grey with
+  a lock, open = number, hard (every 5th) = red circle, next level = yellow ring, best stars under each circle,
+  city star total in the corner. Built for all 15 cities (`Meta/Cities.cs`), so after Baku it shows Istanbul, etc.
+- Play screen: Menu button (top left), hearts and coins moved to a second row; win/lose panel got a Menu button.
+- This is a plain level grid, not yet the scrolling travel map of GDD 5.4 (that is still open).

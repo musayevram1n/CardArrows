@@ -8,7 +8,7 @@ namespace CardArrows.UI
     public static class EndPanel
     {
         public static GameObject Show(RectTransform root, bool won, int stars, string title, string reward,
-                                      string buttonText, Action onButton)
+                                      string buttonText, Action onButton, string menuText, Action onMenu)
         {
             var panel = UiFactory.Rect(root, "EndPanel", Vector2.zero, Vector2.one);
             var dim = UiFactory.Box(panel, "Dim", Vector2.zero, Vector2.one, new Color(0, 0, 0, 0.6f));
@@ -23,9 +23,12 @@ namespace CardArrows.UI
                         new Vector2(0.38f + i * 0.21f, 0.70f), Icon.Star, i < stars ? Theme.StarOn : Theme.StarOff);
             UiFactory.Label(box.transform, "Reward", new Vector2(0.05f, 0.31f), new Vector2(0.95f, 0.45f),
                 reward, 40, Theme.Ink, TextAnchor.MiddleCenter);
-            var b = UiFactory.TextButton(box.transform, "Button", new Vector2(0.2f, 0.07f), new Vector2(0.8f, 0.29f),
-                buttonText, 54, Theme.ButtonGreen, Color.white);
+            var b = UiFactory.TextButton(box.transform, "Button", new Vector2(0.45f, 0.07f), new Vector2(0.93f, 0.29f),
+                buttonText, 50, Theme.ButtonGreen, Color.white);
             b.onClick.AddListener(() => onButton());
+            var m = UiFactory.TextButton(box.transform, "Menu", new Vector2(0.07f, 0.07f), new Vector2(0.41f, 0.29f),
+                menuText, 44, Theme.ButtonBlue, Color.white);
+            m.onClick.AddListener(() => onMenu());
             return panel.gameObject;
         }
     }

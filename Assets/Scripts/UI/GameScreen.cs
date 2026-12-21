@@ -59,17 +59,20 @@ namespace CardArrows.UI
 
         void BuildTopBar()
         {
+            var menu = UiFactory.TextButton(_root, "Menu", new Vector2(0.03f, 0.93f), new Vector2(0.24f, 0.98f),
+                Localization.T("ui.menu"), 36, Theme.ButtonDark, Color.white);
+            menu.onClick.AddListener(() => _app.ShowHome());
             _hearts = new Image[GameState.StartLives];
             for (int i = 0; i < _hearts.Length; i++)
-                _hearts[i] = UiFactory.IconImage(_root, "Heart" + i, new Vector2(0.03f + i * 0.08f, 0.935f),
-                    new Vector2(0.10f + i * 0.08f, 0.98f), Icon.Heart, Theme.HeartOn);
-            _levelText = UiFactory.Label(_root, "Level", new Vector2(0.30f, 0.92f), new Vector2(0.72f, 0.99f),
-                "", 50, Color.white, TextAnchor.MiddleCenter);
+                _hearts[i] = UiFactory.IconImage(_root, "Heart" + i, new Vector2(0.03f + i * 0.08f, 0.875f),
+                    new Vector2(0.10f + i * 0.08f, 0.915f), Icon.Heart, Theme.HeartOn);
+            _levelText = UiFactory.Label(_root, "Level", new Vector2(0.25f, 0.92f), new Vector2(0.75f, 0.99f),
+                "", 48, Color.white, TextAnchor.MiddleCenter);
             var restart = UiFactory.TextButton(_root, "Restart", new Vector2(0.74f, 0.93f), new Vector2(0.97f, 0.98f),
                 Localization.T("ui.restart"), 36, Theme.ButtonDark, Color.white);
             restart.onClick.AddListener(() => _app.ShowGame(_levelNumber));
-            UiFactory.IconImage(_root, "CoinIcon", new Vector2(0.03f, 0.875f), new Vector2(0.09f, 0.915f), Icon.Coin, Theme.StarOn);
-            _coinsText = UiFactory.Label(_root, "Coins", new Vector2(0.10f, 0.87f), new Vector2(0.4f, 0.92f),
+            UiFactory.IconImage(_root, "CoinIcon", new Vector2(0.70f, 0.875f), new Vector2(0.76f, 0.915f), Icon.Coin, Theme.StarOn);
+            _coinsText = UiFactory.Label(_root, "Coins", new Vector2(0.77f, 0.87f), new Vector2(0.97f, 0.92f),
                 "", 40, Color.white, TextAnchor.MiddleLeft);
         }
 
@@ -232,7 +235,8 @@ namespace CardArrows.UI
             EndPanel.Show(_root, won, _state.Stars, won ? Localization.T("win.title")
                     : Localization.T(_state.LoseReason == LoseReason.NoLives ? "lose.lives" : "lose.moves"), reward,
                 won ? Localization.T("ui.next") : Localization.T("ui.retry"),
-                () => _app.ShowGame(won ? _levelNumber + 1 : _levelNumber));
+                () => _app.ShowGame(won ? Mathf.Min(_levelNumber + 1, Cities.TotalLevels) : _levelNumber),
+                Localization.T("ui.menu"), () => _app.ShowHome());
         }
 
         // ---------- drawing ----------

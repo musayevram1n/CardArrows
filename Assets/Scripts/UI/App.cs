@@ -25,10 +25,14 @@ namespace CardArrows.UI
             Localization.Load(Localization.LanguageFromSystem());
             BuildEventSystem();
             BuildCanvas();
-            ShowGame(Progress.HighestUnlocked);
+            // GDD 9: a new player goes straight into level 1; a returning player sees the home screen.
+            if (Progress.HighestUnlocked <= 1 && Progress.GetStars(1) == 0) ShowGame(1);
+            else ShowHome();
         }
 
         public void ShowGame(int level) { Show(new GameScreen(this, level)); }
+        public void ShowHome() { Show(new HomeScreen(this)); }
+        public void ShowSettings() { Show(new HomeScreen(this)); }   // replaced by the settings screen
 
         public void Show(IScreen screen)
         {
