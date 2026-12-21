@@ -12,11 +12,27 @@ namespace CardArrows.Generation
         public int RunMax;
         public int Reserve;    // extra useless cards at the end of the stock
         public bool IsHard;    // every 5th level
+        public double FlipChance = 0.25;   // chance that a run changes direction (up/down) at each card
+
+        /// <summary>
+        /// Tutorial levels (GDD 9). 1: six cards in one straight run, no stock needed (only the arrow rule).
+        /// 2: one run that changes direction (rank rule). 3: short runs, so the stock must be used.
+        /// </summary>
+        static LevelParams Tutorial(int level)
+        {
+            switch (level)
+            {
+                case 1: return new LevelParams { Cols = 4, Rows = 5, Cards = 6, RunMin = 20, RunMax = 20, Reserve = 1, FlipChance = 0 };
+                case 2: return new LevelParams { Cols = 4, Rows = 5, Cards = 8, RunMin = 20, RunMax = 20, Reserve = 2, FlipChance = 0.25 };
+                default: return new LevelParams { Cols = 4, Rows = 5, Cards = 10, RunMin = 4, RunMax = 5, Reserve = 2, FlipChance = 0.25 };
+            }
+        }
 
         /// <summary>Difficulty by level number, following the GDD 4.2 table and the saw-tooth curve.</summary>
         public static LevelParams ForLevel(int level)
         {
             if (level < 1) level = 1;
+            if (level <= 3) return Tutorial(level);
             bool hard = level % 5 == 0;
 
             int cols, rows, lo, hi, tierStart, tierEnd;

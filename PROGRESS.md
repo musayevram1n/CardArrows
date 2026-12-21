@@ -36,3 +36,11 @@ Each task: compile check, EditMode tests in batch mode, separate commit, push to
   start; with fewer cards left it is fast.
 - The hint is shown by a pointing hand over the card (or over the stock button).
 - UI was split into `App` (canvas, save, navigation) and screens (`GameScreen`, `EndPanel`, `CardView`, `Anim`).
+
+### 4. Tutorial, levels 1-3
+- Level 1: 6 cards in one straight rank run (no stock needed); the hand always points at the next good card.
+  GDD 9 (6 cards) wins over the GDD 4.2 table (8-10 cards), because it is the more specific rule.
+- Level 2: 8 cards, one run that can change direction (teaches the rank rule); text only.
+- Level 3: 10 cards in short runs, so the stock must be used; when no card can be taken the hand points at the stock.
+- Texts are the GDD 9 sentences (`tutorial.1..3` in both JSON files), shown in the message line for the whole level.
+- Note: levels 1-3 now look different from before (new generator settings).

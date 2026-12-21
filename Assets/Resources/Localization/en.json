@@ -95,6 +95,18 @@
     {
       "key": "msg.joker",
       "value": "The joker fits any card."
+    },
+    {
+      "key": "tutorial.1",
+      "value": "You can take a card when its arrow points to a free path."
+    },
+    {
+      "key": "tutorial.2",
+      "value": "Take a card one higher or one lower than the table card."
+    },
+    {
+      "key": "tutorial.3",
+      "value": "No moves? Draw a card from the stock."
     }
   ]
 }

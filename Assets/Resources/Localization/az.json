@@ -95,6 +95,18 @@
     {
       "key": "msg.joker",
       "value": "Joker istənilən karta uyğun gəlir."
+    },
+    {
+      "key": "tutorial.1",
+      "value": "Kartın oxu açıq yola baxanda onu götürə bilərsən."
+    },
+    {
+      "key": "tutorial.2",
+      "value": "Masa kartından bir vahid böyük və ya kiçik kart götür."
+    },
+    {
+      "key": "tutorial.3",
+      "value": "Hərəkət yoxdursa, kolodadan kart çək."
     }
   ]
 }

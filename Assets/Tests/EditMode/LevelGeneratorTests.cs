@@ -78,11 +78,28 @@ namespace CardArrows.Tests
         }
 
         [Test]
+        public void TutorialLevelsTeachOneThingEach()
+        {
+            // Level 1 and 2: one run, the stock is never needed. Level 3: the stock is needed.
+            Assert.AreEqual(0, Draws(LevelGenerator.Generate(1)));
+            Assert.AreEqual(0, Draws(LevelGenerator.Generate(2)));
+            Assert.Greater(Draws(LevelGenerator.Generate(3)), 0);
+        }
+
+        static int Draws(Level l)
+        {
+            int n = 0;
+            foreach (var s in l.Solution) if (s.IsDraw) n++;
+            return n;
+        }
+
+        [Test]
         public void ParamsFollowTheGddTable()
         {
             var p1 = LevelParams.ForLevel(2);
             Assert.AreEqual(4, p1.Cols); Assert.AreEqual(5, p1.Rows);
             Assert.That(p1.Cards, Is.InRange(8, 10));
+            Assert.AreEqual(6, LevelParams.ForLevel(1).Cards);   // GDD 9: first level has 6 cards
 
             var p2 = LevelParams.ForLevel(10);
             Assert.AreEqual(5, p2.Cols); Assert.AreEqual(6, p2.Rows);

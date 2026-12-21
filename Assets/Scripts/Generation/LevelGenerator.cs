@@ -52,7 +52,7 @@ namespace CardArrows.Generation
                     run = rng.Next(p.RunMin, p.RunMax);
                     dir = rng.NextDouble() < 0.5 ? 1 : -1;
                 }
-                if (rng.NextDouble() < 0.25) dir = -dir;
+                if (rng.NextDouble() < p.FlipChance) dir = -dir;
                 cur = Card.WrapRank(cur + dir);
                 order[i] = cur;
                 run--;

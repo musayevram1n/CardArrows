@@ -50,8 +50,9 @@ namespace CardArrows.UI
 
             var unlocked = _app.Boosters.GrantUnlocks(_levelNumber);
             if (unlocked.Count > 0) SetMessage(Localization.T("booster.unlocked", BoosterName(unlocked[0]), Boosters.FreeAmount(unlocked[0])));
-            else SetMessage(Localization.T("msg.hint"));
+            else SetMessage(DefaultMessage());
             Refresh();
+            UpdateTutorialPointer();
         }
 
         // ---------- building ----------
@@ -136,7 +137,7 @@ namespace CardArrows.UI
             switch (_state.TryTake(x, y))
             {
                 case MoveResult.Taken:
-                    SetMessage("");
+                    SetMessage(DefaultMessage());
                     _app.StartCoroutine(Anim.FlyOut(view));
                     break;
                 case MoveResult.Blocked:
@@ -152,15 +153,17 @@ namespace CardArrows.UI
             }
             Refresh();
             CheckEnd();
+            UpdateTutorialPointer();
         }
 
         void OnStockClicked()
         {
             if (_state.Status != GameStatus.Playing) return;
             HidePointer();
-            if (_state.DrawFromStock()) SetMessage("");
+            if (_state.DrawFromStock()) SetMessage(DefaultMessage());
             Refresh();
             CheckEnd();
+            UpdateTutorialPointer();
         }
 
         void OnBooster(BoosterType t)
@@ -287,6 +290,34 @@ namespace CardArrows.UI
         void SetMessage(string text) { _messageText.text = text; }
 
         static string BoosterName(BoosterType t) { return Localization.T("booster." + t.ToString().ToLowerInvariant()); }
+
+        // ---------- tutorial (GDD 9) ----------
+
+        /// <summary>The one-sentence lesson of tutorial levels 1-3; empty on other levels.</summary>
+        string DefaultMessage()
+        {
+            return _levelNumber <= 3 ? Localization.T("tutorial." + _levelNumber) : "";
+        }
+
+        /// <summary>
+        /// Level 1: the hand always points at the next good card. Level 3: when no card can be taken,
+        /// the hand points at the stock. Level 2 teaches with text only.
+        /// </summary>
+        void UpdateTutorialPointer()
+        {
+            if (_state.Status != GameStatus.Playing) return;
+            if (_levelNumber == 1)
+            {
+                SolutionStep s;
+                if (HintFinder.Find(_level, _state, out s) == HintResult.Found)
+                {
+                    if (s.IsDraw) ShowPointer((RectTransform)_stockButton.transform);
+                    else ShowPointer(_views[s.Y * _state.Board.Cols + s.X].Rect);
+                }
+            }
+            else if (_levelNumber == 3 && !_state.AnyMove() && _state.StockCount > 0)
+                ShowPointer((RectTransform)_stockButton.transform);
+        }
 
         // ---------- pointer (hint and tutorial) ----------
 
