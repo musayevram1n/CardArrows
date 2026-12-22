@@ -48,6 +48,21 @@ namespace CardArrows.Core
         /// <summary>Extra cards given by an offer ("+3 cards"); they do not count for stars.</summary>
         public int BonusCards { get; private set; }
 
+        public uint LuckSeed { get { return _luckSeed; } }
+
+        /// <summary>Puts extra cards under the stock (an accepted offer). A game lost for lack of moves goes on.</summary>
+        public void AddStock(IList<FaceCard> cards)
+        {
+            _stock = new List<FaceCard>(_stock);   // copies of this state share the old list
+            _stock.AddRange(cards);
+            _luck = new HiddenLuck(_index, _startTop, _stock, _luckSeed, _profile);
+            BonusCards += cards.Count;
+            UpdateStatus();
+        }
+
+        /// <summary>One more life (an accepted offer). A game lost for lack of lives goes on.</summary>
+        public void AddLife() { Lives++; UpdateStatus(); }
+
         /// <summary>Position as the solver and the balance bot see it.</summary>
         public BoardIndex Index { get { return _index; } }
         public HiddenLuck Luck { get { return _luck; } }

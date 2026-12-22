@@ -18,6 +18,21 @@ namespace CardArrows.Tests
         }
 
         [Test]
+        public void HeadStartIsOfferedAfterThreeRealLossesInARow()
+        {
+            var a = new Attempts(new MemorySaveService());
+            a.RecordLoss(7); a.RecordLoss(7);
+            a.RecordLoss(7); a.TakeBackLoss(7);   // continued: no real loss
+            Assert.IsFalse(a.OffersHeadStart(7));
+            a.RecordLoss(7);
+            Assert.IsTrue(a.OffersHeadStart(7));
+            Assert.IsFalse(a.OffersHeadStart(8), "other levels are counted alone");
+            a.ClearLosses(7);
+            for (int i = 0; i < 3; i++) { Assert.IsFalse(a.OffersHeadStart(7)); a.RecordLoss(7); }
+            Assert.IsTrue(a.OffersHeadStart(7), "asked again after 3 more losses");
+        }
+
+        [Test]
         public void DealsAreRememberedPerLevelAndSaved()
         {
             var save = new MemorySaveService();

@@ -55,6 +55,17 @@ namespace CardArrows.Core
 
         public int Left(DeckState s) { return _stock.Length - Bits.Count(s.Drawn); }
 
+        /// <summary>Ids of all cards of the level and of the ones hidden help added.</summary>
+        public ulong KnownIds(DeckState s) { return _dealt | s.Extra; }
+
+        /// <summary>Ids of the cards still in the stock.</summary>
+        public ulong UndrawnIds(DeckState s)
+        {
+            ulong ids = 0;
+            for (int i = 0; i < _stock.Length; i++) if ((s.Drawn & (1UL << i)) == 0) ids |= 1UL << _stock[i];
+            return ids;
+        }
+
         /// <summary>Id of the next real stock card (what a draw gives without help).</summary>
         public int Natural(DeckState s) { return _stock[Bits.Lowest(~s.Drawn)]; }
 
@@ -94,8 +105,7 @@ namespace CardArrows.Core
             int id = Pick(free, fit, mask, h);
             if (id >= 0) { s.Extra |= 1UL << id; return id; }
 
-            ulong undrawn = 0;
-            for (int i = 0; i < _stock.Length; i++) if ((s.Drawn & (1UL << i)) == 0) undrawn |= 1UL << _stock[i];
+            ulong undrawn = UndrawnIds(s);
             id = Pick(undrawn, fit, mask, h);
             if (id >= 0)
             {

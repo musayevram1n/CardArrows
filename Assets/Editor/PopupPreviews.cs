@@ -20,8 +20,18 @@ namespace CardArrows.EditorTools
                 { "win", app => Popup(app, root => EndPanel.Show(app, root, true, 2, Localization.T("win.title"),
                     Localization.T("win.coins", 40) + "\n" + Localization.T("win.city"), Localization.T("ui.next"), () => { },
                     Localization.T("ui.menu"), () => { })) },
+                { "offer", app => Popup(app, root => OfferPanel.Show(app, root, Localization.T("offer.almost"),
+                    Localization.T("offer.continue", Localization.T("offer.gift_cards", 3)),
+                    Offer("Ad", Localization.T("offer.ad", Localization.T("offer.gift_cards", 3)), Theme.ButtonGreen),
+                    Offer("Coins", Localization.T("offer.coins", 120, Localization.T("offer.gift_cards", 3)), Theme.ButtonBlue),
+                    Offer("No", Localization.T("ui.no"), Theme.ButtonBlue))) },
                 { "confirm", app => Popup(app, root => ConfirmDialog.Show(app, root, Localization.T("confirm.leave"), () => { })) },
             };
+        }
+
+        static OfferPanel.Choice Offer(string name, string text, Color color)
+        {
+            return new OfferPanel.Choice { Name = name, Text = text, Color = color, Enabled = true, OnClick = () => { } };
         }
 
         static void Popup(App app, Action<RectTransform> show)

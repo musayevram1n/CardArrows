@@ -14,6 +14,9 @@ namespace CardArrows.UI
         public Boosters Boosters { get; private set; }
         public Settings Settings { get; private set; }
         public Attempts Attempts { get; private set; }
+        public Purchases Purchases { get; private set; }
+        /// <summary>Tests and, from M3 on, the ad SDK can replace it.</summary>
+        public IRewardedAds Ads { get; set; } = new InstantRewardedAds();
 
         RectTransform _safeRoot;
         RectTransform _screenRoot;
@@ -35,6 +38,7 @@ namespace CardArrows.UI
             Boosters = new Boosters(Progress);
             Settings = new Settings(save);
             Attempts = new Attempts(save);
+            Purchases = new Purchases(save);
             Localization.Load(string.IsNullOrEmpty(Settings.Language) ? Localization.LanguageFromSystem() : Settings.Language);
             BuildEventSystem();
             BuildCanvas();

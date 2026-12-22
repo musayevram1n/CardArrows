@@ -17,6 +17,7 @@ namespace CardArrows.UI
         GameState _state;
         bool _finished;
         bool _attemptStarted;   // the first move was made
+        int _continues;         // offers "+3 cards" accepted in this attempt
 
         RectTransform _root, _boardArea;
         RectTransform _flightLayer;   // flying cards: above the board and the table card, below texts and buttons
@@ -66,6 +67,7 @@ namespace CardArrows.UI
             _root = root;
             _level = LevelLibrary.Get(_levelNumber, _app.Attempts.NextDeal(_levelNumber, Level.DealCount));
             _attemptStarted = false;
+            _continues = 0;
             _state = _level.CreateState();
 
             BuildTopBar();
@@ -93,6 +95,7 @@ namespace CardArrows.UI
             else SetMessage(DefaultMessage());
             Refresh();
             UpdateTutorialPointer();
+            if (_app.Attempts.OffersHeadStart(_levelNumber) && OfferHeadStart()) return;
             if (_level.Tag != LevelTag.Normal) TagBadge.ShowBanner(_app, _root, _level.Tag, Economy.CoinFactor(_level.Tag));
         }
 
@@ -366,6 +369,7 @@ namespace CardArrows.UI
             HidePointer();
             if (_state.Status == GameStatus.Won)
             {
+                _app.Attempts.ClearLosses(_levelNumber);
                 var reward = _app.Progress.RecordWin(_levelNumber, _level.Stars(_state));
                 string text = StarsText();
                 if (reward.Coins > 0) text += "\n" + Localization.T("win.coins", reward.Coins);
@@ -373,8 +377,89 @@ namespace CardArrows.UI
                 RefreshCoins();
                 _app.StartCoroutine(ShowEndPanelLater(true, text.TrimStart('\n')));
             }
-            else _app.StartCoroutine(ShowEndPanelLater(false, Localization.T("lose.cards_left", _state.Board.Count)));
+            else
+            {
+                _app.Attempts.RecordLoss(_levelNumber);
+                _app.StartCoroutine(OfferContinueLater());
+            }
         }
+
+        // ---------- offers (GDD 6.3): always voluntary, "No" is as big as the other buttons ----------
+
+        IEnumerator OfferContinueLater()
+        {
+            yield return new WaitForSecondsRealtime(0.35f);
+            if (!OfferContinue()) ShowLosePanel();
+        }
+
+        void ShowLosePanel() { ShowEndPanel(false, Localization.T("lose.cards_left", _state.Board.Count)); }
+
+        /// <summary>"+3 cards" (or +1 life when the lives ran out). False if nothing can be offered: used up,
+        /// not payable, or the level could not be won with it. Nothing useless is ever offered.</summary>
+        bool OfferContinue()
+        {
+            if (!ContinueRules.IsAllowed(_continues)) return false;
+            bool ad = ContinueRules.ByAd(_continues) && _app.Ads.IsReady;
+            int price = ContinueRules.Price(_continues);
+            bool canPay = _app.Progress.Coins >= price;
+            if (!ad && !canPay) return false;
+
+            bool life = _state.LoseReason == LoseReason.NoLives;
+            var cards = life ? null : BonusCards.Find(_state, BonusCards.Continue);
+            if (life ? !BonusCards.LifeHelps(_state) : cards == null) return false;
+
+            string gift = life ? Localization.T("offer.gift_life") : Localization.T("offer.gift_cards", BonusCards.Continue);
+            var choices = new List<OfferPanel.Choice>();
+            if (ad) choices.Add(new OfferPanel.Choice { Name = "Ad", Text = Localization.T("offer.ad", gift), Color = Theme.ButtonGreen, Enabled = true,
+                OnClick = () => _app.Ads.Show("continue", watched => { if (watched) Continue(cards); else ShowLosePanel(); }) });
+            choices.Add(new OfferPanel.Choice { Name = "Coins", Text = Localization.T("offer.coins", price, gift), Color = Theme.ButtonBlue, Enabled = canPay,
+                OnClick = () => { if (_app.Progress.TrySpend(price)) Continue(cards); else ShowLosePanel(); } });
+            choices.Add(new OfferPanel.Choice { Name = "No", Text = Localization.T("ui.no"), Color = Theme.ButtonBlue, Enabled = true, OnClick = ShowLosePanel });
+
+            string title = _state.Board.Count <= ContinueRules.AlmostCards ? Localization.T("offer.almost") : LoseTitle();
+            OfferPanel.Show(_app, _root, title, Localization.T("offer.continue", gift), choices.ToArray());
+            return true;
+        }
+
+        /// <param name="cards">Bonus cards, or null for one more life.</param>
+        void Continue(List<FaceCard> cards)
+        {
+            _continues++;
+            _finished = false;
+            _activeHint = null;
+            _app.Attempts.TakeBackLoss(_levelNumber);
+            _app.Progress.Save.Flush();
+            if (cards != null) _state.AddStock(cards); else _state.AddLife();
+            SetMessage(DefaultMessage());
+            Refresh();
+            _app.StartCoroutine(Anim.Pop(cards != null ? _stockButton.transform : _hearts[_state.Lives - 1].transform, 0.3f, 0.35f));
+        }
+
+        /// <summary>After 3 losses in a row on this level: start with +2 cards for an ad; free with "Remove ads".</summary>
+        bool OfferHeadStart()
+        {
+            bool free = _app.Purchases.RemoveAds;
+            if (!free && !_app.Ads.IsReady || _level.Stock.Count == 0) return false;
+            var cards = BonusCards.Find(_state, BonusCards.HeadStart);
+            if (cards == null) return false;
+
+            System.Action<bool> answer = accepted =>
+            {
+                _app.Attempts.ClearLosses(_levelNumber);   // a "No" is respected for the next 3 losses
+                if (!accepted) return;
+                _state.AddStock(cards);
+                Refresh();
+                _app.StartCoroutine(Anim.Pop(_stockButton.transform, 0.3f, 0.35f));
+            };
+            string gift = Localization.T("offer.start_gift", BonusCards.HeadStart);
+            OfferPanel.Show(_app, _root, Localization.T("offer.start_title"), Localization.T("offer.start_info"),
+                new OfferPanel.Choice { Name = "Ad", Text = free ? gift : Localization.T("offer.ad", gift), Color = Theme.ButtonGreen, Enabled = true,
+                    OnClick = () => { if (free) answer(true); else _app.Ads.Show("head_start", answer); } },
+                new OfferPanel.Choice { Name = "No", Text = Localization.T("ui.no"), Color = Theme.ButtonBlue, Enabled = true, OnClick = () => answer(false) });
+            return true;
+        }
+
+        string LoseTitle() { return Localization.T(_state.LoseReason == LoseReason.NoLives ? "lose.lives" : "lose.moves"); }
 
         /// <summary>Tells how the stars were earned: cards left in the stock, and what 3 stars need.</summary>
         string StarsText()
@@ -388,8 +473,12 @@ namespace CardArrows.UI
         IEnumerator ShowEndPanelLater(bool won, string reward)
         {
             yield return new WaitForSecondsRealtime(0.35f);
-            EndPanel.Show(_app, _root, won, _level.Stars(_state), won ? Localization.T("win.title")
-                    : Localization.T(_state.LoseReason == LoseReason.NoLives ? "lose.lives" : "lose.moves"), reward,
+            ShowEndPanel(won, reward);
+        }
+
+        void ShowEndPanel(bool won, string reward)
+        {
+            EndPanel.Show(_app, _root, won, _level.Stars(_state), won ? Localization.T("win.title") : LoseTitle(), reward,
                 won ? Localization.T("ui.next") : Localization.T("ui.retry"),
                 () => _app.ShowGame(won ? Mathf.Min(_levelNumber + 1, Cities.TotalLevels) : _levelNumber),
                 Localization.T("ui.menu"), () => _app.ShowHome());

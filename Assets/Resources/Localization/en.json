@@ -303,6 +303,42 @@
     {
       "key": "streak.joker",
       "value": "Streak! 1 free Joker"
+    },
+    {
+      "key": "offer.almost",
+      "value": "So close!"
+    },
+    {
+      "key": "offer.gift_cards",
+      "value": "+{0} cards"
+    },
+    {
+      "key": "offer.gift_life",
+      "value": "+1 life"
+    },
+    {
+      "key": "offer.continue",
+      "value": "Continue with {0}?"
+    },
+    {
+      "key": "offer.ad",
+      "value": "Watch an ad: {0}"
+    },
+    {
+      "key": "offer.coins",
+      "value": "{0} coins: {1}"
+    },
+    {
+      "key": "offer.start_title",
+      "value": "Need a hand?"
+    },
+    {
+      "key": "offer.start_info",
+      "value": "This attempt can be easier."
+    },
+    {
+      "key": "offer.start_gift",
+      "value": "start with +{0} cards"
     }
   ]
 }

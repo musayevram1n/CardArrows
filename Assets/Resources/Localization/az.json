@@ -303,6 +303,42 @@
     {
       "key": "streak.joker",
       "value": "Seriya! 1 pulsuz Joker"
+    },
+    {
+      "key": "offer.almost",
+      "value": "Az qaldı!"
+    },
+    {
+      "key": "offer.gift_cards",
+      "value": "+{0} kart"
+    },
+    {
+      "key": "offer.gift_life",
+      "value": "+1 can"
+    },
+    {
+      "key": "offer.continue",
+      "value": "{0} ilə davam edəsən?"
+    },
+    {
+      "key": "offer.ad",
+      "value": "Reklama bax: {0}"
+    },
+    {
+      "key": "offer.coins",
+      "value": "{0} sikkə: {1}"
+    },
+    {
+      "key": "offer.start_title",
+      "value": "Kömək lazımdır?"
+    },
+    {
+      "key": "offer.start_info",
+      "value": "Bu cəhd daha asan ola bilər."
+    },
+    {
+      "key": "offer.start_gift",
+      "value": "+{0} kartla başla"
     }
   ]
 }
