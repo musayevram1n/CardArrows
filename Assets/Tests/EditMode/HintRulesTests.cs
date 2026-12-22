@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using CardArrows.Core;
+using CardArrows.Generation;
 using CardArrows.Meta;
 using NUnit.Framework;
 
@@ -17,12 +18,43 @@ namespace CardArrows.Tests
         }
 
         [Test]
-        public void NoWinningMoveTextNamesUndoOnlyOnceUnlocked()
+        public void NoWinningMoveTextNamesOnlyBoostersThatHelp()
         {
-            Assert.AreEqual("msg.no_winning_move_restart", HintRules.NoWinningMoveKey(5));
-            Assert.AreEqual("msg.no_winning_move_restart", HintRules.NoWinningMoveKey(14));
-            Assert.AreEqual("msg.no_winning_move", HintRules.NoWinningMoveKey(15));
-            Assert.AreEqual("msg.no_winning_move", HintRules.NoWinningMoveKey(200));
+            Assert.AreEqual("msg.no_winning_move_restart", HintRules.NoWinningMoveKey(false, false));
+            Assert.AreEqual("msg.no_winning_move_joker", HintRules.NoWinningMoveKey(true, false));
+            Assert.AreEqual("msg.no_winning_move_undo", HintRules.NoWinningMoveKey(false, true));
+            Assert.AreEqual("msg.no_winning_move_both", HintRules.NoWinningMoveKey(true, true));
+        }
+
+        [Test]
+        public void RescueNamesOnlyUnlockedAndUsefulBoosters()
+        {
+            // One card 9, table 5, stock 2 (no fair stock): lost, but a joker takes the 9.
+            var b = new Board(3, 3);
+            b.Set(0, 0, new Card(9, 0, Direction.Up));
+            var g = new GameState(b, new FaceCard(5, 0), new List<FaceCard> { new FaceCard(2, 0) });
+            var r = RescueFinder.Find(g, true, true);
+            Assert.IsTrue(r.Joker);
+            Assert.IsFalse(r.Undo, "nothing to undo");
+            Assert.IsFalse(RescueFinder.Find(g, false, false).Joker, "a locked joker must not be offered");
+
+            // Two 9s apart from each other: one joker is not enough.
+            b.Set(2, 0, new Card(9, 1, Direction.Up));
+            g = new GameState(b, new FaceCard(5, 0), new List<FaceCard> { new FaceCard(2, 0) });
+            Assert.IsFalse(RescueFinder.Find(g, true, true).Joker);
+        }
+
+        [Test]
+        public void RescueFindsUndoAfterAWastedDraw()
+        {
+            var b = new Board(3, 3);
+            b.Set(0, 0, new Card(6, 0, Direction.Up));
+            var g = new GameState(b, new FaceCard(5, 0), new List<FaceCard> { new FaceCard(2, 0), new FaceCard(3, 0) });
+            g.DrawFromStock();
+            Assert.AreEqual(SolveResult.Unsolvable, Solver.IsSolvable(g));
+            Assert.IsTrue(RescueFinder.Find(g, false, true).Undo);
+            Assert.IsTrue(g.CanUndo, "looking must not use the undo");
+            Assert.AreEqual(2, g.Top.Rank);
         }
 
         [Test]

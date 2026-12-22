@@ -85,10 +85,6 @@
       "value": "Sikkə çatmır ({0} lazımdır)."
     },
     {
-      "key": "msg.no_winning_move",
-      "value": "Buradan qələbə yolu yoxdur. Geri al və ya yenidən başla."
-    },
-    {
       "key": "msg.nothing_to_undo",
       "value": "Geri alınacaq hərəkət yoxdur."
     },
@@ -259,6 +255,18 @@
     {
       "key": "lose.cards_left",
       "value": "Lövhədə {0} kart qaldı"
+    },
+    {
+      "key": "msg.no_winning_move_joker",
+      "value": "Buradan qələbə yolu yoxdur. Joker səviyyəni xilas edə bilər."
+    },
+    {
+      "key": "msg.no_winning_move_undo",
+      "value": "Buradan qələbə yolu yoxdur. \"Geri al\" səviyyəni xilas edə bilər."
+    },
+    {
+      "key": "msg.no_winning_move_both",
+      "value": "Buradan qələbə yolu yoxdur. Joker və ya \"Geri al\" kömək edər."
     }
   ]
 }

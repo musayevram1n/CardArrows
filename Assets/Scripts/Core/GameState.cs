@@ -221,12 +221,23 @@ namespace CardArrows.Core
             x = -1; y = -1;
             if (!CanUndo) return false;
             var s = _history.Pop();
-            Board = s.Board;
+            Board = s.Board.Clone();
             Top = s.Top;
             _stockIndex = s.StockIndex;
             x = s.TakeX; y = s.TakeY;
             UpdateStatus();
             return true;
+        }
+
+        /// <summary>Copy of the position one Undo would return to, or null if there is nothing to undo.</summary>
+        public GameState PeekUndo()
+        {
+            if (!CanUndo) return null;
+            var g = Clone();
+            g._history.Push(_history.Peek());   // snapshots are never modified, safe to share
+            int x, y;
+            g.Undo(out x, out y);
+            return g;
         }
 
         void Push(int takeX, int takeY)

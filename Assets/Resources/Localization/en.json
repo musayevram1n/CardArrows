@@ -85,10 +85,6 @@
       "value": "Not enough coins ({0} needed)."
     },
     {
-      "key": "msg.no_winning_move",
-      "value": "No winning move from here. Try Undo or Restart."
-    },
-    {
       "key": "msg.nothing_to_undo",
       "value": "Nothing to undo."
     },
@@ -259,6 +255,18 @@
     {
       "key": "lose.cards_left",
       "value": "{0} cards left on the board"
+    },
+    {
+      "key": "msg.no_winning_move_joker",
+      "value": "No winning move from here. A Joker can save the level."
+    },
+    {
+      "key": "msg.no_winning_move_undo",
+      "value": "No winning move from here. Undo can save the level."
+    },
+    {
+      "key": "msg.no_winning_move_both",
+      "value": "No winning move from here. Try a Joker or Undo."
     }
   ]
 }

@@ -234,7 +234,8 @@ namespace CardArrows.UI
                     SolutionStep step;
                     if (HintFinder.Find(_level, _state, out step) == HintResult.NoWinningMove)
                     {
-                        SetMessage(Localization.T(HintRules.NoWinningMoveKey(_levelNumber)));
+                        var rescue = RescueFinder.Find(_state, CanUse(BoosterType.Joker), CanUse(BoosterType.Undo));
+                        SetMessage(Localization.T(HintRules.NoWinningMoveKey(rescue.Joker, rescue.Undo)));
                         return;
                     }
                     if (!free) boosters.TryConsume(t);
@@ -265,6 +266,9 @@ namespace CardArrows.UI
             }
             Refresh();
         }
+
+        /// <summary>Unlocked on this level, and the player has one or can pay for one.</summary>
+        bool CanUse(BoosterType t) { return Boosters.IsUnlockedAt(t, _levelNumber) && _app.Boosters.CanAfford(t); }
 
         void ShowHint(SolutionStep step)
         {

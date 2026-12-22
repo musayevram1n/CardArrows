@@ -9,10 +9,12 @@ namespace CardArrows.Meta
         /// </summary>
         public static bool IsFree(bool highlight, int legalMoves) { return highlight && legalMoves == 1; }
 
-        /// <summary>"No winning move" text: names Undo only when the player already has it.</summary>
-        public static string NoWinningMoveKey(int level)
+        /// <summary>"No winning move" text: offers only boosters that really bring back a way to win.</summary>
+        public static string NoWinningMoveKey(bool jokerHelps, bool undoHelps)
         {
-            return Boosters.IsUnlockedAt(BoosterType.Undo, level) ? "msg.no_winning_move" : "msg.no_winning_move_restart";
+            if (jokerHelps && undoHelps) return "msg.no_winning_move_both";
+            if (jokerHelps) return "msg.no_winning_move_joker";
+            return undoHelps ? "msg.no_winning_move_undo" : "msg.no_winning_move_restart";
         }
     }
 }
