@@ -15,7 +15,7 @@ Editor only: nothing here goes into the game build.
 
 1. **CardArrows > Bake levels.json** makes and balances all 300 levels (8 deals each). Takes 10-30 minutes.
    Needed after any change to the generator, the hidden luck (`HiddenLuck`, `LuckProfile`), the bots or the targets.
-2. **CardArrows > Balance report** checks the file and writes `docs/difficulty.md` (about a minute). The console lists levels outside the target.
+2. **CardArrows > Balance report** checks the file and writes `docs/difficulty.md` (about 5 minutes). The console lists levels outside the target.
 
 Batch mode: `Unity.exe -batchmode -quit -projectPath <copy of the project> -executeMethod CardArrows.EditorTools.LevelBaker.Bake`
 (or `BalanceReport.Export`). Use a copy if the editor has the project open.
