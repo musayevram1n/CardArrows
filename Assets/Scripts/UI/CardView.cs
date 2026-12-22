@@ -29,7 +29,7 @@ namespace CardArrows.UI
             btn.onClick.AddListener(() => onClick());
 
             var ink = card.IsRedSuit ? Theme.RedInk : Theme.Ink;
-            var rank = UiFactory.Label(rt, "Rank", new Vector2(0.08f, 0.64f), new Vector2(0.62f, 0.97f),
+            var rank = UiFactory.Label(rt, "Rank", new Vector2(0.07f, 0.62f), new Vector2(0.62f, 0.98f),
                 Theme.Ranks[card.Rank], 44, ink, TextAnchor.UpperLeft);
             rank.alignment = TextAnchor.MiddleLeft;
             rank.horizontalOverflow = HorizontalWrapMode.Overflow;   // "10" must never wrap

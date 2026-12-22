@@ -8,7 +8,7 @@ namespace CardArrows.UI
     public sealed class CardFace : MonoBehaviour
     {
         /// <summary>Font size as a share of the card width.</summary>
-        public const float FontShare = 0.38f;
+        public const float FontShare = 0.42f;
 
         Text _rank;
 
