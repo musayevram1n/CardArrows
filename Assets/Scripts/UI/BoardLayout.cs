@@ -13,14 +13,17 @@ namespace CardArrows.UI
         public const float Aspect = 2f / 3f;   // width / height
 
         int _cols, _rows;
+        float _spaceBelow;
         RectTransform _rt;
         RectTransform[] _slots;
 
         public Vector2 CardSize { get; private set; }
 
-        public void Setup(int cols, int rows)
+        /// <param name="spaceBelow">Height under the board area that only the message line uses. The board is centred
+        /// between the panels including this space, but never moves out of its own area onto the message.</param>
+        public void Setup(int cols, int rows, float spaceBelow = 0f)
         {
-            _cols = cols; _rows = rows;
+            _cols = cols; _rows = rows; _spaceBelow = spaceBelow;
             _rt = (RectTransform)transform;
             _slots = new RectTransform[cols * rows];
         }
@@ -63,10 +66,11 @@ namespace CardArrows.UI
             CardSize = FitCard(size.x, size.y, _cols, _rows);
             float totalW = _cols * CardSize.x + (_cols - 1) * Gap;
             float totalH = _rows * CardSize.y + (_rows - 1) * Gap;
+            float down = Mathf.Clamp((size.y - totalH) / 2, 0f, _spaceBelow / 2);
             var s = _slots[y * _cols + x];
             s.sizeDelta = CardSize;
             s.anchoredPosition = new Vector2(-totalW / 2 + CardSize.x / 2 + x * (CardSize.x + Gap),
-                                             totalH / 2 - CardSize.y / 2 - y * (CardSize.y + Gap));
+                                             totalH / 2 - down - CardSize.y / 2 - y * (CardSize.y + Gap));
         }
     }
 }

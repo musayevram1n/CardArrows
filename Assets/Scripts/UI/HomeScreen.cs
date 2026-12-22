@@ -14,9 +14,7 @@ namespace CardArrows.UI
             int next = Mathf.Min(_app.Progress.HighestUnlocked, Cities.TotalLevels);
             int city = Cities.IndexOf(next);
 
-            UiFactory.IconImage(root, "CoinIcon", new Vector2(0.62f, 0.935f), new Vector2(0.68f, 0.975f), Icon.Coin, Theme.StarOn);
-            UiFactory.Label(root, "Coins", new Vector2(0.69f, 0.93f), new Vector2(0.97f, 0.98f),
-                _app.Progress.Coins.ToString(), 44, Color.white, TextAnchor.MiddleLeft);
+            new CoinCounter(root, new Vector2(-UiFactory.Edge - 8, -40)).Set(_app.Progress.Coins);
 
             // Title with a card + arrow emblem
             var card = UiFactory.RoundBox(root, "Emblem", new Vector2(0.38f, 0.66f), new Vector2(0.62f, 0.82f), Theme.CardWhite);

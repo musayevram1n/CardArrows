@@ -29,12 +29,13 @@ namespace CardArrows.UI
             // Language
             UiFactory.Label(root, "LangLabel", new Vector2(0.06f, y), new Vector2(0.5f, y + 0.07f),
                 Localization.T("settings.language"), 46, Color.white, TextAnchor.MiddleLeft);
-            float x = 0.52f;
-            foreach (var code in Settings.Languages)
+            // Each button is as wide as its text; the row ends at the same right edge as the switches.
+            float right = -0.06f * UiFactory.ReferenceWidth;
+            for (int i = Settings.Languages.Length - 1; i >= 0; i--)
             {
-                string lang = code;
+                string lang = Settings.Languages[i];
                 bool selected = Localization.Current == lang;
-                var b = UiFactory.TextButton(root, "Lang " + lang, new Vector2(x, y + 0.008f), new Vector2(x + 0.2f, y + 0.062f),
+                var b = UiFactory.TextButton(root, "Lang " + lang, new Vector2(1, y + 0.008f), new Vector2(1, y + 0.062f),
                     Localization.T("lang." + lang), 34, selected ? Theme.ButtonGreen : Theme.ButtonDark, Color.white);
                 b.onClick.AddListener(() =>
                 {
@@ -42,7 +43,11 @@ namespace CardArrows.UI
                     Localization.Load(lang);
                     _app.Rebuild();
                 });
-                x += 0.22f;
+                var rt = (RectTransform)b.transform;
+                float width = Mathf.Max(MinTouchArea.MinUnits, b.GetComponentInChildren<Text>().preferredWidth + 56f);
+                rt.offsetMin = new Vector2(right - width, 0);
+                rt.offsetMax = new Vector2(right, 0);
+                right -= width + 24f;
             }
 
             UiFactory.Label(root, "Version", new Vector2(0.05f, 0.03f), new Vector2(0.95f, 0.07f),

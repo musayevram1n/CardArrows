@@ -6,6 +6,10 @@ namespace CardArrows.UI
     /// <summary>Small helpers that create uGUI objects from code.</summary>
     public static class UiFactory
     {
+        /// <summary>Smallest distance from the screen edges: 8 pt (on the iPhone SE) in canvas units.</summary>
+        public const float Edge = 24f;
+        public const float ReferenceWidth = 1080f, ReferenceHeight = 1920f;
+
         static Font _font;
         public static Font DefaultFont
         {

@@ -38,6 +38,33 @@ namespace CardArrows.Tests
         }
 
         [UnityTest]
+        public IEnumerator BoardIsCentredBetweenThePanels()
+        {
+            App.AutoStart = false;
+            foreach (var a in Object.FindObjectsByType<App>(FindObjectsSortMode.None)) Object.Destroy(a.gameObject);
+            yield return null;
+            App.SafeAreaOverride = new Rect(0, 0.04f, 1, 0.9f);
+            _app = new GameObject("TestApp").AddComponent<App>();
+            _app.Init(new MemorySaveService(), false);
+            _app.ShowGame(12);
+            yield return null;
+            var layout = Object.FindFirstObjectByType<BoardLayout>();
+            var area = (RectTransform)layout.transform;
+            // A flat area leaves no free height, a very high one leaves a lot: then the board moves to the middle.
+            area.anchorMin = area.anchorMax = new Vector2(0.5f, 0.5f);
+            area.sizeDelta = new Vector2(1000, 3000);
+            float top = float.MinValue, bottom = float.MaxValue;
+            for (int y = 0; y < 6; y += 5)
+            {
+                var slot = layout.Slot(0, y);
+                top = Mathf.Max(top, slot.anchoredPosition.y + slot.sizeDelta.y / 2);
+                bottom = Mathf.Min(bottom, slot.anchoredPosition.y - slot.sizeDelta.y / 2);
+            }
+            float above = 1500 - top, below = bottom + 1500 + GameScreen.MessageHeight;
+            Assert.AreEqual(above, below, 1f);
+        }
+
+        [UnityTest]
         public IEnumerator BoardCardsStayInsideTheSafeAreaAndBetweenThePanels()
         {
             App.AutoStart = false;

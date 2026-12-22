@@ -27,8 +27,11 @@ namespace CardArrows.UI
         // Fixed-height panels (canvas units); the board takes all the space between them (GDD 10).
         public const float TopPanelHeight = 210f;
         public const float BottomPanelHeight = 485f;
+        /// <summary>The message line at the top of the bottom panel.</summary>
+        public const float MessageHeight = 90f;
         CardView[] _views;
-        Text _levelText, _messageText, _topText, _coinsText;
+        Text _levelText, _messageText, _topText;
+        CoinCounter _coins;
         Image _topSuit;
         RectTransform _topCard;
         Image[] _hearts;
@@ -56,8 +59,8 @@ namespace CardArrows.UI
 
             BuildTopBar();
             _boardArea = UiFactory.Rect(_root, "Board", Vector2.zero, Vector2.one);
-            _boardArea.offsetMin = new Vector2(20, BottomPanelHeight);
-            _boardArea.offsetMax = new Vector2(-20, -TopPanelHeight);
+            _boardArea.offsetMin = new Vector2(UiFactory.Edge + 4, BottomPanelHeight);
+            _boardArea.offsetMax = new Vector2(-UiFactory.Edge - 4, -TopPanelHeight);
             _layout = _boardArea.gameObject.AddComponent<BoardLayout>();
             BuildFoundationAndStock();
             _flightLayer = UiFactory.Rect(_root, "Flight", Vector2.zero, Vector2.one);
@@ -95,27 +98,24 @@ namespace CardArrows.UI
         {
             var menu = UiFactory.TextButton(_root, "Menu", Vector2.zero, Vector2.zero,
                 Localization.T("ui.menu"), 36, Theme.ButtonDark, Color.white);
-            UiFactory.Place((RectTransform)menu.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(20, -16), new Vector2(220, 96));
+            UiFactory.Place((RectTransform)menu.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(UiFactory.Edge, -UiFactory.Edge), new Vector2(220, 96));
             menu.onClick.AddListener(() => LeaveWithConfirm("confirm.leave", () => _app.ShowHome()));
             _hearts = new Image[GameState.StartLives];
             for (int i = 0; i < _hearts.Length; i++)
             {
                 _hearts[i] = UiFactory.IconImage(_root, "Heart" + i, Vector2.zero, Vector2.zero, Icon.Heart, Theme.HeartOn);
-                UiFactory.Place(_hearts[i].rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(26 + i * 76, -126), new Vector2(64, 64));
+                UiFactory.Place(_hearts[i].rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(28 + i * 76, -130), new Vector2(64, 64));
             }
             _levelText = UiFactory.Label(_root, "Level", Vector2.zero, Vector2.zero, "", 48, Color.white, TextAnchor.MiddleCenter);
-            UiFactory.Place(_levelText.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -16), new Vector2(480, 96));
+            UiFactory.Place(_levelText.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -UiFactory.Edge), new Vector2(480, 96));
             _levelText.resizeTextForBestFit = true;
             _levelText.resizeTextMinSize = 24;
             _levelText.resizeTextMaxSize = 48;
             var restart = UiFactory.TextButton(_root, "Restart", Vector2.zero, Vector2.zero,
                 Localization.T("ui.restart"), 36, Theme.ButtonDark, Color.white);
-            UiFactory.Place((RectTransform)restart.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -16), new Vector2(220, 96));
+            UiFactory.Place((RectTransform)restart.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-UiFactory.Edge, -UiFactory.Edge), new Vector2(220, 96));
             restart.onClick.AddListener(() => LeaveWithConfirm("confirm.restart", () => _app.ShowGame(_levelNumber)));
-            var coin = UiFactory.IconImage(_root, "CoinIcon", Vector2.zero, Vector2.zero, Icon.Coin, Theme.StarOn);
-            UiFactory.Place(coin.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-196, -128), new Vector2(60, 60));
-            _coinsText = UiFactory.Label(_root, "Coins", Vector2.zero, Vector2.zero, "", 40, Color.white, TextAnchor.MiddleLeft);
-            UiFactory.Place(_coinsText.rectTransform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-20, -123), new Vector2(170, 70));
+            _coins = new CoinCounter(_root, new Vector2(-UiFactory.Edge - 4, -132));
         }
 
         void BuildBoosters()
@@ -137,7 +137,7 @@ namespace CardArrows.UI
         {
             var top = UiFactory.RoundBox(_root, "Top", Vector2.zero, Vector2.zero, Theme.CardWhite);
             _topCard = top.rectTransform;
-            UiFactory.Place(_topCard, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-170, 20), new Vector2(170, 255));
+            UiFactory.Place(_topCard, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-170, UiFactory.Edge), new Vector2(170, 255));
             _topText = UiFactory.Label(top.transform, "Rank", new Vector2(0, 0.5f), new Vector2(1, 0.95f), "", 90, Theme.Ink, TextAnchor.MiddleCenter);
             _topSuit = UiFactory.IconImage(top.transform, "Suit", new Vector2(0.25f, 0.08f), new Vector2(0.75f, 0.5f), Icon.Spade, Theme.Ink);
 
@@ -165,7 +165,7 @@ namespace CardArrows.UI
                 Object.Destroy(child);
             }
             var b = _state.Board;
-            _layout.Setup(b.Cols, b.Rows);
+            _layout.Setup(b.Cols, b.Rows, MessageHeight);
             _views = new CardView[b.Cols * b.Rows];
             for (int y = 0; y < b.Rows; y++)
                 for (int x = 0; x < b.Cols; x++)
@@ -398,7 +398,7 @@ namespace CardArrows.UI
         public FaceCard ShownTop { get { return _shownTop; } }
         public GameState State { get { return _state; } }
 
-        void RefreshCoins() { _coinsText.text = _app.Progress.Coins.ToString(); }
+        void RefreshCoins() { _coins.Set(_app.Progress.Coins); }
 
         void SetMessage(string text)
         {

@@ -1,5 +1,5 @@
 // Dev tool: renders the main screens to PNG files in Logs/ScreenPreview without entering Play mode,
-// at iPhone SE (750x1334, no notch) and iPhone 12 Pro (1170x2532, notch + home indicator) sizes.
+// at iPhone SE (750x1334, no notch), iPhone 12 Pro (1170x2532) and iPhone 15 Pro (1179x2556) sizes, with their safe areas.
 // Uses an in-memory save, so the real progress in PlayerPrefs is not touched.
 #if UNITY_EDITOR
 using System;
@@ -24,7 +24,8 @@ namespace CardArrows.EditorTools
         }
 
         // iPhone 12 Pro: 47 pt status bar / notch, 34 pt home indicator, 3x scale.
-        static readonly Device[] Devices = { new Device("se", 750, 1334, 0, 0), new Device("12pro", 1170, 2532, 141, 102) };
+        static readonly Device[] Devices = { new Device("se", 750, 1334, 0, 0), new Device("12pro", 1170, 2532, 141, 102),
+            new Device("15pro", 1179, 2556, 177, 102) };   // 15 Pro: Dynamic Island, 59 pt at the top
         static int W, H;
 
         [MenuItem("CardArrows/Export screen previews")]
