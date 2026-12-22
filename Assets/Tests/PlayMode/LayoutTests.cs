@@ -38,6 +38,35 @@ namespace CardArrows.Tests
         }
 
         [UnityTest]
+        public IEnumerator AllRanksHaveTheSameSizeAndFitTheCard()
+        {
+            App.AutoStart = false;
+            foreach (var a in Object.FindObjectsByType<App>(FindObjectsSortMode.None)) Object.Destroy(a.gameObject);
+            yield return null;
+            _app = new GameObject("TestApp").AddComponent<App>();
+            _app.Init(new MemorySaveService(), false);
+            foreach (int level in new[] { 1, 20, 300 })
+            {
+                _app.ShowGame(level);
+                yield return null;
+                int size = 0;
+                foreach (var v in ((GameScreen)_app.Current).TappableCards())
+                {
+                    var t = v.Rect.Find("Rank").GetComponent<UnityEngine.UI.Text>();
+                    if (size == 0) size = t.fontSize;
+                    Assert.AreEqual(size, t.fontSize, "Level " + level);
+                    Assert.AreEqual(VerticalWrapMode.Truncate, t.verticalOverflow);
+                    var box = t.rectTransform.rect.size;
+                    Assert.LessOrEqual(t.preferredHeight, box.y, "Level " + level + ": the rank would be cut off");
+                    string rank = t.text;
+                    t.text = "10";
+                    Assert.LessOrEqual(t.preferredWidth, box.x, "Level " + level + ": 10 does not fit");
+                    t.text = rank;
+                }
+            }
+        }
+
+        [UnityTest]
         public IEnumerator BoardIsCentredBetweenThePanels()
         {
             App.AutoStart = false;

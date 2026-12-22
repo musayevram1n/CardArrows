@@ -29,12 +29,12 @@ namespace CardArrows.UI
             btn.onClick.AddListener(() => onClick());
 
             var ink = card.IsRedSuit ? Theme.RedInk : Theme.Ink;
-            var rank = UiFactory.Label(rt, "Rank", new Vector2(0.08f, 0.70f), new Vector2(0.6f, 0.92f),
+            var rank = UiFactory.Label(rt, "Rank", new Vector2(0.08f, 0.64f), new Vector2(0.62f, 0.97f),
                 Theme.Ranks[card.Rank], 44, ink, TextAnchor.UpperLeft);
-            rank.resizeTextForBestFit = true;   // grows with the card
-            rank.resizeTextMinSize = 10;
-            rank.resizeTextMaxSize = 110;
             rank.alignment = TextAnchor.MiddleLeft;
+            rank.horizontalOverflow = HorizontalWrapMode.Overflow;   // "10" must never wrap
+            rank.verticalOverflow = VerticalWrapMode.Truncate;
+            rt.gameObject.AddComponent<CardFace>().Setup(rank);
             UiFactory.IconImage(rt, "Suit", new Vector2(0.63f, 0.74f), new Vector2(0.93f, 0.95f), Icons.Suit(card.Suit), ink);
             var arrow = UiFactory.IconImage(rt, "Arrow", new Vector2(0.17f, 0.07f), new Vector2(0.83f, 0.62f), Icon.Arrow, Theme.Ink);
             arrow.rectTransform.localEulerAngles = new Vector3(0, 0, ArrowAngle(card.Arrow));
