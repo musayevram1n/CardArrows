@@ -10,6 +10,7 @@ namespace CardArrows.UI
         const int Columns = 4;
         readonly App _app;
         readonly int _city;
+        Text _message;
 
         public LevelSelectScreen(App app, int city) { _app = app; _city = city; }
 
@@ -23,6 +24,8 @@ namespace CardArrows.UI
             UiFactory.Label(root, "Stars", new Vector2(0.75f, 0.92f), new Vector2(0.97f, 0.99f),
                 CityStars() + " / " + Economy.LevelsPerCity * 3, 36, Theme.StarOn, TextAnchor.MiddleRight);
 
+            _message = UiFactory.Label(root, "Message", new Vector2(0.05f, 0.015f), new Vector2(0.95f, 0.075f), "", 44,
+                Color.white, TextAnchor.MiddleCenter);
             var grid = UiFactory.Rect(root, "Grid", new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.88f));
             int rows = Economy.LevelsPerCity / Columns;
             int first = Cities.FirstLevel(_city);
@@ -63,8 +66,15 @@ namespace CardArrows.UI
             }
             else
             {
-                UiFactory.IconImage(circle.transform, "Lock", new Vector2(0.3f, 0.3f), new Vector2(0.7f, 0.7f), Icon.Lock,
-                    new Color(1, 1, 1, 0.8f));
+                var holder = UiFactory.Rect(circle.transform, "LockHolder", new Vector2(0.3f, 0.3f), new Vector2(0.7f, 0.7f));
+                var padlock = UiFactory.IconImage(holder, "Lock", Vector2.zero, Vector2.one, Icon.Lock, new Color(1, 1, 1, 0.8f));
+                var btn = circle.gameObject.AddComponent<Button>();
+                btn.targetGraphic = circle;
+                btn.onClick.AddListener(() =>
+                {
+                    _message.text = Localization.T("levels.locked", progress.HighestUnlocked);
+                    _app.StartCoroutine(Anim.Shake(padlock.rectTransform));
+                });
             }
 
             int stars = progress.GetStars(level);

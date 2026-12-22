@@ -267,6 +267,10 @@
     {
       "key": "msg.no_winning_move_both",
       "value": "Buradan qələbə yolu yoxdur. Joker və ya \"Geri al\" kömək edər."
+    },
+    {
+      "key": "levels.locked",
+      "value": "Əvvəlcə {0}-i keç."
     }
   ]
 }

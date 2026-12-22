@@ -267,6 +267,10 @@
     {
       "key": "msg.no_winning_move_both",
       "value": "No winning move from here. Try a Joker or Undo."
+    },
+    {
+      "key": "levels.locked",
+      "value": "Finish level {0} first."
     }
   ]
 }
