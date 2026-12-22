@@ -88,7 +88,7 @@ Heç bir əmr bloklanmadı, heç bir işdə 10 dəqiqədən çox ilişib qalmad�
 
 ## Nə qaldı
 - **M2-dən:**
-  - `levels.json`: səviyyələr əvvəlcədən yaradılmayıb, hələ oyun zamanı yaradılır.
+  - ~~`levels.json`~~: hazırdır (bax: dördüncü hissə). Çətinlik balı və bala görə sıralama (GDD 3.4) hələ yoxdur.
   - GDD 5.4-dəki sürüşən səyahət xəritəsi hələ yoxdur, indi sadə səviyyə şəbəkəsi var.
   - Hər şəhər üçün masa rəngi yoxdur (GDD 5.2).
   - Səyahət albomu yoxdur.
@@ -182,3 +182,16 @@ Testlər: **EditMode 94/94, PlayMode 9/9 keçir.** `CardArrows.slnx` və `Projec
 13. Uduzun: panel kiçik, "Lövhədə N kart qaldı" yazır. Bir kart götürün, sonra Menyu və Yenidən: sual çıxmalıdır;
    yeni başlanan səviyyədə sual çıxmamalıdır.
 - **Telefon:** bu dəyişikliklər (toxunuş, safe area, düzülüş) telefonda yoxlanmağa dəyər: GitHub → Actions → "iOS test build".
+
+---
+
+## 22 dekabr, dördüncü hissə: levels.json
+
+- 300 səviyyə əvvəlcədən yaradılıb `Assets/Resources/levels.json` faylına yazıldı (təxminən 95 KB). Oyun səviyyəni oradan oxuyur.
+- **Səviyyələr dəyişməyib:** eyni generator və eyni seed-lərdir, ona görə irəliləyiş və ulduzlar təsirlənmir.
+- **Yaradan alət:** `Assets/Editor/LevelBaker.cs`, menyu **CardArrows → Bake levels.json**. Hər səviyyəni yoxlayır:
+  lövhə ölçüsü, kart sayı, təkrar kart, planlanmış həll. Biri səhv olsa, fayl dəyişmir.
+- **Diqqət:** generator və ya `LevelParams` dəyişəndə bu menyunu yenidən işə salmaq lazımdır.
+- Faylda səviyyə tapılmasa və ya korlansa, oyun onu əvvəlki kimi özü yaradır və Console-a yazır (`UI/LevelLibrary.cs`).
+- Testlər: **EditMode 99/99, PlayMode 10/10 keçir.**
+- **Qalıb:** çətinlik balı və səviyyələrin bala görə sıralanması (GDD 3.4).

@@ -45,7 +45,7 @@ namespace CardArrows.UI
         public void Build(RectTransform root)
         {
             _root = root;
-            _level = LevelGenerator.Generate(_levelNumber);
+            _level = LevelLibrary.Get(_levelNumber);
             _state = _level.CreateState();
 
             BuildTopBar();

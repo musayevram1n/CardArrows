@@ -98,6 +98,7 @@ Hər səviyyə **həmişə həll oluna bilən** şəkildə yaradılır. Generato
 - Hər səviyyə nömrəsi sabit **seed** ilə yaradılır, ona görə bütün oyunçular eyni səviyyəni görür.
 - Öz PRNG-mizdən istifadə edirik (məsələn, mulberry32 və ya xorshift). `UnityEngine.Random` və `System.Random` istifadə edilmir, çünki platformalar arasında nəticə fərqlənə bilər.
 - **Buraxılış səviyyələri əvvəlcədən yaradılır** və `levels.json` faylı kimi oyuna qoşulur. Bu, hər səviyyəni əvvəlcədən yoxlamağa və çətinliyə görə sıralamağa imkan verir.
+- Fayl: `Assets/Resources/levels.json`. Unity menyusu **CardArrows → Bake levels.json** onu yaradır və hər səviyyəni yoxlayır. Generator və ya çətinlik parametrləri dəyişəndə yenidən işə salınmalıdır, əks halda oyun köhnə səviyyələri göstərir.
 
 ### 3.4 Çətinlik balı
 Generator hər səviyyə üçün bal hesablayır:
