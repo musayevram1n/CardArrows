@@ -245,7 +245,7 @@ namespace CardArrows.UI
             if (_state.Status != GameStatus.Playing) return;
             var boosters = _app.Boosters;
             if (t == BoosterType.Hint && _activeHint.HasValue) { ShowHint(_activeHint.Value); return; }
-            bool free = t == BoosterType.Hint && HintRules.IsFree(_app.Settings.Highlight, _state.LegalMoveCount());
+            bool free = t == BoosterType.Hint && HintRules.IsFree(HintRules.Highlight(_levelNumber), _state.LegalMoveCount());
             if (!free && !boosters.CanAfford(t)) { SetMessage(Localization.T("msg.no_coins", Boosters.Price(t))); return; }
 
             switch (t)
@@ -346,7 +346,7 @@ namespace CardArrows.UI
         void Refresh()
         {
             var b = _state.Board;
-            bool highlight = _app.Settings.Highlight;
+            bool highlight = HintRules.Highlight(_levelNumber);
             foreach (var v in _views)
             {
                 if (v == null || v.Flying) continue;

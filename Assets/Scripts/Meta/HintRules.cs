@@ -3,6 +3,10 @@ namespace CardArrows.Meta
     /// <summary>Small rules around the Hint booster (GDD 6.2).</summary>
     public static class HintRules
     {
+        /// <summary>Cards that can be taken glow only on the first levels (GDD 2.7).</summary>
+        public const int LastHighlightLevel = 10;
+        public static bool Highlight(int level) { return level <= LastHighlightLevel; }
+
         /// <summary>
         /// With highlight on, the only legal move is already glowing (or it is the Draw button),
         /// so the hint just confirms it and costs nothing.

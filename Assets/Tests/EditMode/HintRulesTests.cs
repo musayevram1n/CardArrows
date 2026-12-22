@@ -9,6 +9,13 @@ namespace CardArrows.Tests
     public class HintRulesTests
     {
         [Test]
+        public void HighlightIsOnlyOnLevels1To10()
+        {
+            Assert.IsTrue(HintRules.Highlight(1) && HintRules.Highlight(10));
+            Assert.IsFalse(HintRules.Highlight(11) || HintRules.Highlight(300));
+        }
+
+        [Test]
         public void HintIsFreeOnlyWithHighlightAndExactlyOneMove()
         {
             Assert.IsTrue(HintRules.IsFree(true, 1));

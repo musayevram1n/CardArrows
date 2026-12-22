@@ -6,13 +6,15 @@ namespace CardArrows.Meta
         public static readonly string[] Languages = { "en", "az" };
 
         readonly ISaveService _save;
-        public Settings(ISaveService save) { _save = save; }
+        public Settings(ISaveService save)
+        {
+            _save = save;
+            _save.DeleteKey("settings.highlight");   // switch of older versions; the level decides now (GDD 2.7)
+        }
 
         public bool Music { get { return Get("music"); } set { Set("music", value); } }
         public bool Sound { get { return Get("sound"); } set { Set("sound", value); } }
         public bool Vibration { get { return Get("vibration"); } set { Set("vibration", value); } }
-        /// <summary>Yellow glow on cards that can be taken. Off = "hard mode" (GDD 2.7).</summary>
-        public bool Highlight { get { return Get("highlight"); } set { Set("highlight", value); } }
 
         /// <summary>Chosen language code, or empty to follow the device language.</summary>
         public string Language

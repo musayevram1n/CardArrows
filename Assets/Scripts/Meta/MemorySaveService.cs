@@ -12,6 +12,7 @@ namespace CardArrows.Meta
         public void SetInt(string key, int value) { _ints[key] = value; }
         public string GetString(string key, string defaultValue) { string v; return _strings.TryGetValue(key, out v) ? v : defaultValue; }
         public void SetString(string key, string value) { _strings[key] = value; }
+        public void DeleteKey(string key) { _ints.Remove(key); _strings.Remove(key); }
         public void Flush() { }
     }
 }

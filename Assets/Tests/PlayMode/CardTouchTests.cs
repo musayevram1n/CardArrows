@@ -44,10 +44,10 @@ namespace CardArrows.Tests
                 foreach (var p in RaycastProbe.CheckCards(screen, _app.Canvas))
                     problems.Add("Level " + level + ": " + p);
 
-                // Take one glowing (takeable) card and probe the others while it is still flying.
+                // Take one takeable card and probe the others while it is still flying.
                 foreach (var v in screen.TappableCards())
                 {
-                    if (!v.Glow.enabled) continue;
+                    if (!screen.State.CanTake(v.X, v.Y)) continue;
                     v.Rect.GetComponent<UnityEngine.UI.Button>().onClick.Invoke();
                     break;
                 }

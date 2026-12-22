@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace CardArrows.UI
 {
-    /// <summary>Settings (GDD 13): music, sounds, vibration, highlight, language. Privacy and purchases come in M6.</summary>
+    /// <summary>Settings (GDD 13): music, sounds, vibration, language. Privacy and purchases come in M6.</summary>
     public sealed class SettingsScreen : IScreen
     {
         readonly App _app;
@@ -24,7 +24,6 @@ namespace CardArrows.UI
             Toggle(root, ref y, "settings.music", () => s.Music, v => s.Music = v);
             Toggle(root, ref y, "settings.sound", () => s.Sound, v => s.Sound = v);
             Toggle(root, ref y, "settings.vibration", () => s.Vibration, v => s.Vibration = v);
-            Toggle(root, ref y, "settings.highlight", () => s.Highlight, v => s.Highlight = v);
 
             // Language
             UiFactory.Label(root, "LangLabel", new Vector2(0.06f, y), new Vector2(0.5f, y + 0.07f),
