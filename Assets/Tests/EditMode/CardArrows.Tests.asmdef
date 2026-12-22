@@ -1,7 +1,7 @@
 {
     "name": "CardArrows.Tests",
     "rootNamespace": "CardArrows.Tests",
-    "references": ["CardArrows.Core", "CardArrows.Generation", "CardArrows.Meta", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
+    "references": ["CardArrows.Core", "CardArrows.Generation", "CardArrows.Meta", "CardArrows.Balance", "UnityEngine.TestRunner", "UnityEditor.TestRunner"],
     "includePlatforms": ["Editor"],
     "excludePlatforms": [],
     "allowUnsafeCode": false,
