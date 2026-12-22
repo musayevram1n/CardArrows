@@ -19,14 +19,18 @@ namespace CardArrows.UI
             var back = UiFactory.TextButton(root, "Back", new Vector2(0.03f, 0.93f), new Vector2(0.25f, 0.98f),
                 Localization.T("ui.back"), 38, Theme.ButtonDark, Color.white);
             back.onClick.AddListener(() => _app.ShowHome());
-            UiFactory.Label(root, "City", new Vector2(0.25f, 0.92f), new Vector2(0.75f, 0.99f),
+            var name = UiFactory.Label(root, "City", new Vector2(0.20f, 0.85f), new Vector2(0.80f, 0.92f),
                 Localization.T("city." + Cities.Keys[_city]), 60, Color.white, TextAnchor.MiddleCenter);
+            name.resizeTextForBestFit = true; name.resizeTextMinSize = 30; name.resizeTextMaxSize = 60;
+            // Only cities the player has reached can be opened (GDD 5.4).
+            if (_city > 0) CityButton(root, "PrevCity", 0.04f, 90f, _city - 1);
+            if (_city < Cities.IndexOf(_app.Progress.HighestUnlocked)) CityButton(root, "NextCity", 0.82f, -90f, _city + 1);
             UiFactory.Label(root, "Stars", new Vector2(0.75f, 0.92f), new Vector2(0.97f, 0.99f),
                 CityStars() + " / " + Economy.LevelsPerCity * 3, 36, Theme.StarOn, TextAnchor.MiddleRight);
 
             _message = UiFactory.Label(root, "Message", new Vector2(0.05f, 0.015f), new Vector2(0.95f, 0.075f), "", 44,
                 Color.white, TextAnchor.MiddleCenter);
-            var grid = UiFactory.Rect(root, "Grid", new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.88f));
+            var grid = UiFactory.Rect(root, "Grid", new Vector2(0.05f, 0.08f), new Vector2(0.95f, 0.84f));
             int rows = Economy.LevelsPerCity / Columns;
             int first = Cities.FirstLevel(_city);
             for (int i = 0; i < Economy.LevelsPerCity; i++)
@@ -37,6 +41,14 @@ namespace CardArrows.UI
                     new Vector2((float)cx / Columns, 1f - (float)(cy + 1) / rows), new Vector2((float)(cx + 1) / Columns, 1f - (float)cy / rows));
                 BuildNode(cell, level);
             }
+        }
+
+        void CityButton(RectTransform root, string name, float x, float angle, int city)
+        {
+            var b = UiFactory.TextButton(root, name, new Vector2(x, 0.855f), new Vector2(x + 0.14f, 0.915f), "", 40, Theme.ButtonBlue, Color.white);
+            var icon = UiFactory.IconImage(b.transform, "Arrow", new Vector2(0.2f, 0.15f), new Vector2(0.8f, 0.85f), Icon.Arrow, Color.white);
+            icon.rectTransform.localEulerAngles = new Vector3(0, 0, angle);
+            b.onClick.AddListener(() => _app.Show(new LevelSelectScreen(_app, city)));
         }
 
         void BuildNode(RectTransform cell, int level)

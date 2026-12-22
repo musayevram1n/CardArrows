@@ -28,5 +28,25 @@ namespace CardArrows.Tests
             yield return null;
             Assert.AreNotEqual(0f, ((RectTransform)Root.Find("Grid/Level 9/Circle/LockHolder/Lock")).anchoredPosition.x, "the lock does not shake");
         }
+
+        [UnityTest]
+        public IEnumerator CityButtonsOpenOnlyUnlockedCities()
+        {
+            Unlock(45);   // Baku and Istanbul done, Rome open
+            App_.Show(new LevelSelectScreen(App_, 2));
+            yield return null;
+            Assert.IsNull(Root.Find("NextCity"), "Paris is still locked");
+            Click(Root, "PrevCity");
+            yield return null;
+            Assert.IsNotNull(Root.Find("Grid/Level 21"));
+            Assert.IsNotNull(Root.Find("NextCity"));
+            Click(Root, "PrevCity");
+            yield return null;
+            Assert.IsNotNull(Root.Find("Grid/Level 1"));
+            Assert.IsNull(Root.Find("PrevCity"));
+            Click(Root, "NextCity");
+            yield return null;
+            Assert.IsNotNull(Root.Find("Grid/Level 40"));
+        }
     }
 }
