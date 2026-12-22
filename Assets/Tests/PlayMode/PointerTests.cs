@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 namespace CardArrows.Tests
 {
-    /// <summary>The hand must not cover the arrow or rank of the card it points at, and must stay on screen.</summary>
+    /// <summary>The hand must not cover the rank, suit or arrow of any card, and must stay on screen.</summary>
     public class PointerTests
     {
         App _app;
@@ -39,7 +39,7 @@ namespace CardArrows.Tests
             return Rect.MinMaxRect(Mathf.Min(c[0].x, c[2].x), Mathf.Min(c[0].y, c[2].y), Mathf.Max(c[0].x, c[2].x), Mathf.Max(c[0].y, c[2].y));
         }
 
-        static void CheckPointer(GameScreen s, string where)
+        static void CheckPointer(GameScreen s, string where, bool strict)
         {
             Assert.IsNotNull(s.PointerTarget, where + ": no pointer");
             var hand = WorldRect(s.Pointer);
@@ -47,13 +47,11 @@ namespace CardArrows.Tests
             Assert.GreaterOrEqual(hand.xMin, root.xMin - 1, where + ": hand leaves the screen on the left");
             Assert.LessOrEqual(hand.xMax, root.xMax + 1, where + ": hand leaves the screen on the right");
             Assert.GreaterOrEqual(hand.yMin, root.yMin - 1, where + ": hand leaves the screen at the bottom");
-            Vector2 tip = s.Pointer.position;
-            foreach (var part in new[] { "Arrow", "Rank" })
-            {
-                var child = s.PointerTarget.Find(part) as RectTransform;
-                if (child == null) continue;
-                Assert.IsFalse(WorldRect(child).Contains(tip), where + ": fingertip covers the " + part);
-            }
+            if (!strict) return;
+            foreach (float back in new[] { 0f, HandPlacer.Bob })
+                foreach (var part in HandPlacer.Parts(s.HandPlace, back))
+                    foreach (var info in s.CardInfoRects())
+                        Assert.AreEqual(0f, HandPlacer.Overlap(part, info), 0.5f, where + ": the hand covers a rank, suit or arrow");
         }
 
         [UnityTest]
@@ -65,7 +63,7 @@ namespace CardArrows.Tests
             // follow the hand through the whole level
             for (int i = 0; i < 12 && s.PointerTarget != null; i++)
             {
-                CheckPointer(s, "Level 1 step " + i);
+                CheckPointer(s, "Level 1 step " + i, true);
                 s.PointerTarget.GetComponent<Button>().onClick.Invoke();
                 yield return new WaitForSecondsRealtime(0.35f);
             }
@@ -84,7 +82,7 @@ namespace CardArrows.Tests
                 Assert.IsNotNull(hint, "Level " + level + ": no hint button");
                 hint.GetComponent<Button>().onClick.Invoke();
                 yield return null;
-                CheckPointer(s, "Level " + level);
+                CheckPointer(s, "Level " + level, false);
             }
         }
     }

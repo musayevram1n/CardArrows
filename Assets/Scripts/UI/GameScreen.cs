@@ -152,7 +152,7 @@ namespace CardArrows.UI
             img.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(4, -4);
             _pointer = img.rectTransform;
             _pointer.sizeDelta = new Vector2(150, 150);
-            _pointer.pivot = new Vector2(0.35f, 0.94f);   // fingertip
+            _pointer.pivot = HandPlacer.Tip;
             _pointer.gameObject.SetActive(false);
         }
 
@@ -459,12 +459,64 @@ namespace CardArrows.UI
         void ShowPointer(RectTransform target)
         {
             HidePointer();
+            _pointedRect = new Rect();
             _pointer.gameObject.SetActive(true);
             _pointer.SetAsLastSibling();
             PointerTarget = target;
-            Anim.Place(_pointer, target, _root, new Vector3[4], 0f);   // correct position already in this frame
-            _pointerAnim = _app.StartCoroutine(Anim.Point(_pointer, target, _root));
+            PlacePointer(0f);   // correct position already in this frame
+            _pointerAnim = _app.StartCoroutine(BobPointer());
         }
+
+        IEnumerator BobPointer()
+        {
+            for (float t = 0; _pointer != null && PointerTarget != null; t += Time.unscaledDeltaTime)
+            {
+                PlacePointer(Mathf.Abs(Mathf.Sin(t * 4f)));
+                yield return null;
+            }
+        }
+
+        Rect _pointedRect, _pointedBounds;
+
+        /// <summary>Puts the hand next to its target; searches a new free place only when the layout changed.</summary>
+        void PlacePointer(float bob01)
+        {
+            Rect target = LocalRect(PointerTarget), bounds = _root.rect;
+            if (target != _pointedRect || bounds != _pointedBounds)
+            {
+                _pointedRect = target; _pointedBounds = bounds;
+                HandPlace = HandPlacer.Find(target, bounds, CardInfoRects());
+                _pointer.sizeDelta = Vector2.one * HandPlace.Size;
+                _pointer.localEulerAngles = new Vector3(0, 0, HandPlace.Angle);
+                _pointer.localScale = new Vector3(HandPlace.Mirror ? -1f : 1f, 1f, 1f);
+            }
+            _pointer.localPosition = HandPlace.Position + HandPlace.Back * (bob01 * HandPlacer.Bob);
+        }
+
+        /// <summary>What the hand must not cover: rank, suit and arrow of every card, the table card and the message (for tests too).</summary>
+        public List<Rect> CardInfoRects()
+        {
+            var list = new List<Rect>();
+            foreach (var v in TappableCards())
+                foreach (var part in new[] { "Rank", "Suit", "Arrow" }) list.Add(LocalRect((RectTransform)v.Rect.Find(part)));
+            list.Add(LocalRect(_topText.rectTransform));
+            list.Add(LocalRect(_topSuit.rectTransform));
+            list.Add(LocalRect(_messageText.rectTransform));
+            return list;
+        }
+
+        /// <summary>Bounds of an element in the local space of the screen root.</summary>
+        Rect LocalRect(RectTransform rt)
+        {
+            var c = new Vector3[4];
+            rt.GetWorldCorners(c);
+            Vector2 min = _root.InverseTransformPoint(c[0]), max = min;
+            for (int i = 1; i < 4; i++) { Vector2 q = _root.InverseTransformPoint(c[i]); min = Vector2.Min(min, q); max = Vector2.Max(max, q); }
+            return Rect.MinMaxRect(min.x, min.y, max.x, max.y);
+        }
+
+        /// <summary>Where the hand is (for tests).</summary>
+        public HandPlacer.Placement HandPlace { get; private set; }
 
         /// <summary>The hand and what it points at (for tests).</summary>
         public RectTransform Pointer { get { return _pointer; } }
