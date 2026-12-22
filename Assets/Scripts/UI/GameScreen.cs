@@ -18,6 +18,10 @@ namespace CardArrows.UI
         bool _finished;
 
         RectTransform _root, _boardArea;
+        RectTransform _flightLayer;   // flying cards: above the board and the table card, below texts and buttons
+        // The table card on screen: it changes only when the flying card lands, so it can be behind _state.Top.
+        FaceCard _shownTop;
+        int _topVersion, _shownTopVersion;
         BoardLayout _layout;
 
         // Fixed-height panels (canvas units); the board takes all the space between them (GDD 10).
@@ -55,6 +59,8 @@ namespace CardArrows.UI
             _boardArea.offsetMin = new Vector2(20, BottomPanelHeight);
             _boardArea.offsetMax = new Vector2(-20, -TopPanelHeight);
             _layout = _boardArea.gameObject.AddComponent<BoardLayout>();
+            BuildFoundationAndStock();
+            _flightLayer = UiFactory.Rect(_root, "Flight", Vector2.zero, Vector2.one);
             _messageText = UiFactory.Label(_root, "Message", new Vector2(0, 0), new Vector2(1, 0),
                 "", 36, Color.white, TextAnchor.MiddleCenter);
             _messageText.rectTransform.pivot = new Vector2(0.5f, 0);
@@ -64,7 +70,7 @@ namespace CardArrows.UI
             _messageText.resizeTextMinSize = 20;
             _messageText.resizeTextMaxSize = 36;
             BuildBoosters();
-            BuildFoundationAndStock();
+            ShowTopNow();
             BuildPointer();
             BuildCardViews();
 
@@ -186,7 +192,14 @@ namespace CardArrows.UI
                 case MoveResult.Taken:
                     _activeHint = null;
                     SetMessage(DefaultMessage());
-                    _app.StartCoroutine(Anim.FlyTo(view, _root, _topCard, () => _app.StartCoroutine(Anim.Pop(_topCard))));
+                    int version = ++_topVersion;
+                    var landed = _state.Top;
+                    _app.StartCoroutine(Anim.FlyTo(view, _flightLayer, _topCard, () =>
+                    {
+                        if (version < _shownTopVersion) return;   // a later card is already on the table
+                        SetShownTop(landed, version);
+                        _app.StartCoroutine(Anim.Pop(_topCard));
+                    }));
                     break;
                 case MoveResult.Blocked:
                     SetTemporaryMessage(Localization.T(_state.ForgiveBlocked ? "msg.blocked_tutorial" : "msg.blocked"));
@@ -212,6 +225,7 @@ namespace CardArrows.UI
             if (_state.DrawFromStock())
             {
                 _activeHint = null;
+                ShowTopNow();
                 SetMessage(DefaultMessage());
                 _app.StartCoroutine(Anim.Pop(_topCard));
             }
@@ -250,6 +264,8 @@ namespace CardArrows.UI
                     _state.Undo(out ux, out uy);
                     _activeHint = null;
                     HidePointer();
+                    for (int i = _flightLayer.childCount - 1; i >= 0; i--) Object.Destroy(_flightLayer.GetChild(i).gameObject);
+                    ShowTopNow();
                     BuildCardViews();
                     SetMessage("");
                     break;
@@ -259,6 +275,7 @@ namespace CardArrows.UI
                     boosters.TryConsume(t);
                     _state.UseJoker();
                     _activeHint = null;
+                    ShowTopNow();
                     _app.StartCoroutine(Anim.Pop(_topCard, 0.25f, 0.3f));
                     HidePointer();
                     SetMessage(Localization.T("msg.joker"));
@@ -339,22 +356,6 @@ namespace CardArrows.UI
             _levelText.text = Localization.T("ui.level", _levelNumber) + (hard ? "  - " + Localization.T("ui.hard") : "");
             _levelText.color = hard ? new Color(1f, 0.55f, 0.5f) : Color.white;
 
-            if (_state.Top.IsJoker)
-            {
-                _topText.text = Localization.T("ui.joker");
-                _topText.fontSize = 40;
-                _topText.color = Theme.Ink;
-                _topSuit.sprite = Icons.Get(Icon.Star);
-                _topSuit.color = Theme.StarOn;
-            }
-            else
-            {
-                _topText.text = Theme.Ranks[_state.Top.Rank];
-                _topText.fontSize = 90;
-                _topText.color = _state.Top.IsRedSuit ? Theme.RedInk : Theme.Ink;
-                _topSuit.sprite = Icons.Get(Icons.Suit(_state.Top.Suit));
-                _topSuit.color = _topText.color;
-            }
             UiFactory.SetLabel(_stockButton, Localization.T("ui.draw", _state.StockCount));
             _stockButton.interactable = _state.StockCount > 0 && _state.Status == GameStatus.Playing;
 
@@ -367,6 +368,35 @@ namespace CardArrows.UI
             }
             RefreshCoins();
         }
+
+        /// <summary>Table card without a flight (start, draw, joker, undo): shown at once; cards still flying no longer change it.</summary>
+        void ShowTopNow() { SetShownTop(_state.Top, ++_topVersion); }
+
+        void SetShownTop(FaceCard c, int version)
+        {
+            _shownTop = c;
+            _shownTopVersion = version;
+            if (c.IsJoker)
+            {
+                _topText.text = Localization.T("ui.joker");
+                _topText.fontSize = 40;
+                _topText.color = Theme.Ink;
+                _topSuit.sprite = Icons.Get(Icon.Star);
+                _topSuit.color = Theme.StarOn;
+            }
+            else
+            {
+                _topText.text = Theme.Ranks[c.Rank];
+                _topText.fontSize = 90;
+                _topText.color = c.IsRedSuit ? Theme.RedInk : Theme.Ink;
+                _topSuit.sprite = Icons.Get(Icons.Suit(c.Suit));
+                _topSuit.color = _topText.color;
+            }
+        }
+
+        /// <summary>Table card on screen and in the rules (for tests).</summary>
+        public FaceCard ShownTop { get { return _shownTop; } }
+        public GameState State { get { return _state; } }
 
         void RefreshCoins() { _coinsText.text = _app.Progress.Coins.ToString(); }
 
