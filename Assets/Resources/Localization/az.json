@@ -283,6 +283,26 @@
     {
       "key": "win.three_stars",
       "value": "3 ulduz üçün: ən azı {0}"
+    },
+    {
+      "key": "streak.intro",
+      "value": "Çəkmədən götürüb zolağı doldur: eyni işarə ×2, eyni rəng ×1,5."
+    },
+    {
+      "key": "streak.x2",
+      "value": "×2"
+    },
+    {
+      "key": "streak.x15",
+      "value": "×1,5"
+    },
+    {
+      "key": "streak.coins",
+      "value": "Seriya! +{0} sikkə"
+    },
+    {
+      "key": "streak.joker",
+      "value": "Seriya! 1 pulsuz Joker"
     }
   ]
 }

@@ -22,6 +22,8 @@ namespace CardArrows.Tests
             Assert.AreEqual("tutorial.1", Tutorial.MessageKey(1, true, 1));
             Assert.AreEqual("tutorial.2", Tutorial.MessageKey(2, false, 1));
             Assert.IsNull(Tutorial.MessageKey(4, false, 1));
+            Assert.AreEqual("streak.intro", Tutorial.MessageKey(11, true, 5));
+            Assert.IsNull(Tutorial.MessageKey(12, true, 5));
             Assert.IsFalse(Tutorial.PointAtStock(2, false, 1));
         }
     }

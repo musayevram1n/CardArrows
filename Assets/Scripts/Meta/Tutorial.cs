@@ -8,12 +8,13 @@ namespace CardArrows.Meta
         public static bool IsTutorial(int level) { return level >= 1 && level <= LastLevel; }
 
         /// <summary>
-        /// Localization key of the lesson line, or null on normal levels.
+        /// Localization key of the lesson line, or null on normal levels. Level 11 explains the streak bar.
         /// Level 3 says "No moves? Draw from the stock" only while no card can be taken and the stock is not empty;
         /// otherwise it shows the general rule.
         /// </summary>
         public static string MessageKey(int level, bool anyMove, int stockCount)
         {
+            if (level == Streak.FirstLevel) return "streak.intro";
             if (!IsTutorial(level)) return null;
             if (level == 3) return !anyMove && stockCount > 0 ? "tutorial.3" : "msg.hint";
             return "tutorial." + level;

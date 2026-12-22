@@ -283,6 +283,26 @@
     {
       "key": "win.three_stars",
       "value": "3 stars: {0} or more"
+    },
+    {
+      "key": "streak.intro",
+      "value": "Fill the bar without drawing: same suit ×2, same colour ×1.5."
+    },
+    {
+      "key": "streak.x2",
+      "value": "×2"
+    },
+    {
+      "key": "streak.x15",
+      "value": "×1.5"
+    },
+    {
+      "key": "streak.coins",
+      "value": "Streak! +{0} coins"
+    },
+    {
+      "key": "streak.joker",
+      "value": "Streak! 1 free Joker"
     }
   ]
 }

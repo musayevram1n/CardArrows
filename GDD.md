@@ -76,6 +76,8 @@ Oyunçu lövhədəki karta toxunur:
 - Hər götürülən kart **1 seriya xalı** verir. **Rəng zənciri** xalı artırır: kart masa kartı ilə eyni işarədədirsə (♠♥♦♣) **×2**, yalnız eyni rəngdədirsə (qırmızı/qara) **×1,5**.
 - Masa kartının işarəsi yüngülcə parlayır ki, oyunçu zənciri görsün.
 - Ekranda zolaq var. Dolanda mükafat verilir: səviyyədə birinci dəfə sikkə, ikinci dəfə pulsuz Joker (bax: 6.1). Hər mükafat hər səviyyədə yalnız bir dəfə alınır ki, eyni səviyyəni təkrarlayıb yığmaq olmasın.
+- Zolağın tutumu lövhəyə görədir: (kart sayı + 2) ÷ 2 xal. Botla ölçülüb: oyunların təxminən ¾-ü onu bir dəfə, 1/5-i iki dəfə doldurur.
+- Səviyyənin hər iki mükafatı artıq alınıbsa, zolaq göstərilmir. Joker masada olanda zəncir bonusu yoxdur. "Geri al" seriyanı da geri qaytarır.
 - 11-ci səviyyədə bir cümləlik izah göstərilir.
 
 ### 2.9 Gizli şans (oyunçu bunu görmür)

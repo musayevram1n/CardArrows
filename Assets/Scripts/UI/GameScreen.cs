@@ -39,6 +39,9 @@ namespace CardArrows.UI
         CardView[] _views;
         Text _levelText, _messageText, _topText;
         CoinCounter _coins;
+        Streak _streak;          // null when the level has no streak rewards (left)
+        StreakBar _streakBar;
+        Image _suitGlow;
         Image _topSuit;
         RectTransform _topCard;
         Image[] _hearts;
@@ -125,6 +128,9 @@ namespace CardArrows.UI
             UiFactory.Place((RectTransform)restart.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-UiFactory.Edge, -UiFactory.Edge), new Vector2(220, 96));
             restart.onClick.AddListener(() => LeaveWithConfirm("confirm.restart", () => _app.ShowGame(_levelNumber)));
             _coins = new CoinCounter(_root, new Vector2(-UiFactory.Edge - 4, -132));
+            bool rewardsLeft = Streak.IsActiveAt(_levelNumber) && StreakPaid < Streak.MaxFills;
+            _streak = rewardsLeft ? new Streak(_level.Board.Count) : null;
+            _streakBar = rewardsLeft ? new StreakBar(_root, new Vector2(0, -139)) : null;
         }
 
         void BuildBoosters()
@@ -148,6 +154,8 @@ namespace CardArrows.UI
             _topCard = top.rectTransform;
             UiFactory.Place(_topCard, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-150, UiFactory.Edge), new Vector2(TableCardWidth, TableCardHeight));
             _topText = UiFactory.Label(top.transform, "Rank", new Vector2(0, 0.5f), new Vector2(1, 0.95f), "", 66, Theme.Ink, TextAnchor.MiddleCenter);
+            _suitGlow = UiFactory.IconImage(top.transform, "SuitGlow", new Vector2(0.17f, 0.01f), new Vector2(0.83f, 0.57f), Icon.Spade, Theme.Glow);
+            _suitGlow.gameObject.AddComponent<Pulse>();
             _topSuit = UiFactory.IconImage(top.transform, "Suit", new Vector2(0.25f, 0.08f), new Vector2(0.75f, 0.5f), Icon.Spade, Theme.Ink);
 
             _stockButton = UiFactory.TextButton(_root, "Stock", Vector2.zero, Vector2.zero, "", 44, Theme.ButtonBlue, Color.white);
@@ -205,6 +213,7 @@ namespace CardArrows.UI
                 case MoveResult.Taken:
                     _activeHint = null;
                     SetMessage(DefaultMessage());
+                    CountStreak(oldTop, card);
                     int version = ++_topVersion;
                     var landed = _state.Top;
                     _app.StartCoroutine(Anim.FlyTo(view, _flightLayer, _topCard, () =>
@@ -229,6 +238,22 @@ namespace CardArrows.UI
             AfterMove();
         }
 
+        int StreakPaid { get { return Streak.Paid(_app.Progress.Save, _levelNumber); } }
+
+        /// <summary>Adds a taken card to the streak and pays the reward when the bar is full (GDD 2.8).</summary>
+        void CountStreak(FaceCard table, Card taken)
+        {
+            if (_streak == null) return;
+            var reward = _streak.Take(table, taken);
+            _streakBar.ShowBonus(Streak.PointsFor(table, taken));
+            if (reward == StreakReward.None || !Streak.TryPay(_app.Progress, _app.Boosters, _levelNumber, _streak.Fills)) return;
+            SetMessage(reward == StreakReward.Coins ? Localization.T("streak.coins", Streak.CoinReward) : Localization.T("streak.joker"));
+            _app.StartCoroutine(Anim.Pop(_streakBar.RewardIcon, 0.6f, 0.4f));
+        }
+
+        /// <summary>For tests; null when the level has no streak bar.</summary>
+        public Streak Streak { get { return _streak; } }
+
         /// <summary>After every move. The first one uses up this deal: the next attempt gets the next one.</summary>
         void AfterMove()
         {
@@ -249,6 +274,7 @@ namespace CardArrows.UI
             if (_state.DrawFromStock())
             {
                 _activeHint = null;
+                if (_streak != null) { _streak.Draw(); _streakBar.ShowBonus(0); }
                 ShowTopNow();
                 SetMessage(DefaultMessage());
                 _app.StartCoroutine(Anim.Pop(_topCard));
@@ -284,6 +310,7 @@ namespace CardArrows.UI
                     boosters.TryConsume(t);
                     int ux, uy;
                     _state.Undo(out ux, out uy);
+                    if (_streak != null) { _streak.Undo(); _streakBar.ShowBonus(0); }
                     _activeHint = null;
                     HidePointer();
                     for (int i = _flightLayer.childCount - 1; i >= 0; i--) Object.Destroy(_flightLayer.GetChild(i).gameObject);
@@ -296,6 +323,7 @@ namespace CardArrows.UI
                     if (_state.Top.IsJoker) return;
                     boosters.TryConsume(t);
                     _state.UseJoker();
+                    if (_streak != null) _streak.Joker();
                     _activeHint = null;
                     ShowTopNow();
                     _app.StartCoroutine(Anim.Pop(_topCard, 0.25f, 0.3f));
@@ -396,6 +424,7 @@ namespace CardArrows.UI
                 UiFactory.SetLabel(kv.Value, BoosterName(kv.Key) + "  " + second);
                 kv.Value.interactable = _state.Status == GameStatus.Playing;
             }
+            if (_streak != null) _streakBar.Show(_streak, StreakPaid);
             RefreshCoins();
         }
 
@@ -406,6 +435,8 @@ namespace CardArrows.UI
         {
             _shownTop = c;
             _shownTopVersion = version;
+            _suitGlow.gameObject.SetActive(_streak != null && !c.IsJoker);
+            if (!c.IsJoker) _suitGlow.sprite = Icons.Get(Icons.Suit(c.Suit));
             if (c.IsJoker)
             {
                 _topText.text = Localization.T("ui.joker");
