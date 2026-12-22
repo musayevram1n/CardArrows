@@ -72,6 +72,7 @@ namespace CardArrows.UI
             var img = RoundBox(parent, name, anchorMin, anchorMax, bg);
             var btn = img.gameObject.AddComponent<Button>();
             btn.targetGraphic = img;
+            img.gameObject.AddComponent<MinTouchArea>();
             Label(img.transform, "Label", Vector2.zero, Vector2.one, text, size, fg, TextAnchor.MiddleCenter);
             return btn;
         }
