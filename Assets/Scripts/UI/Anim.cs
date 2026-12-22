@@ -27,7 +27,7 @@ namespace CardArrows.UI
         }
 
         /// <summary>
-        /// Card flies from the board onto the foundation card, shrinking a little, then disappears.
+        /// Card flies from the board onto the table card, which has the same size, then disappears.
         /// The view stays marked as Flying so Refresh leaves it alone.
         /// </summary>
         public static IEnumerator FlyTo(CardView v, RectTransform flightLayer, RectTransform target, System.Action onArrive)
@@ -50,7 +50,6 @@ namespace CardArrows.UI
                 Vector3 p = Vector3.Lerp(from, to, e);
                 p.y += Mathf.Sin(k * Mathf.PI) * 60f * rt.lossyScale.y;   // small arc
                 rt.position = p;
-                rt.localScale = Vector3.one * Mathf.Lerp(1f, 0.75f, e);
                 yield return null;
             }
             if (rt != null) rt.gameObject.SetActive(false);

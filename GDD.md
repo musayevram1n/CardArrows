@@ -203,7 +203,8 @@ Hələ yazılmayıb. Nümunələr: "5 ♥ topla", "6 kartlıq seriya qur", qız�
 ### 5.2 Görünüş (razılaşma: klassik masa + şəhər teması)
 - Oyun ekranı həmişə klassik kart masasıdır.
 - Hər şəhərdə **masanın rəngi və arxa fon** dəyişir (məsələn, Bakı: tünd göy, Paris: bordo, Tokio: albalı çəhrayı).
-- Kartlar həmişə eyni klassik dizayndadır, çünki oxunaqlılıq vacibdir.
+- Kartlar həmişə eyni klassik dizayndadır, çünki oxunaqlılıq vacibdir. Kart üzü, ox və kartın arxası şəkildir; rəqəm və işarələr kodla çəkilir.
+- Hər şəhər üçün iki şəkil: `bg_<şəhər>_v1.jpg` (yuxarı fon) və `table_<şəhər>_v1.jpg` (masa), `Assets/Art/Resources` qovluğunda. Şəhərin öz şəkli yoxdursa, Bakınınkı göstərilir. Bütün masaların qızılı çərçivəsi eyni yerdə olmalıdır (nümunə: `table_baku_v1`).
 
 ### 5.3 Şəhər siyahısı (v1.0)
 Bakı, İstanbul, Roma, Paris, London, Amsterdam, Barselona, Qahirə, Dubay, Mumbay, Banqkok, Tokio, Sidney, Rio-de-Janeyro, Nyu-York.
@@ -373,8 +374,11 @@ Qiymətlər buraxılışdan əvvəl rəqiblərə baxılaraq təyin ediləcək (o
 ## 14. Ekranlar
 1. **Yükləmə** (qısa, loqo)
 2. **Xəritə** (əsas ekran): səviyyə yolu, sikkə, gündəlik tapmaca düyməsi, ayarlar, mağaza
-3. **Oyun:** yuxarıda canlar, səviyyə nömrəsi, fasilə. Ortada lövhə. Aşağıda masa kartı, koloda, kömək vasitələri.
-   - Lövhə yuxarı və aşağı panellər arasındakı bütün yeri tutur. Kartlar sütun/sıra sayına görə mümkün qədər böyükdür, nisbəti həmişə **5:7**, aralarında kiçik boşluq. iPhone SE-də 6×7 lövhədə kart eni ən azı 44 pt-dir.
+3. **Oyun:** yuxarıda canlar, səviyyə nömrəsi, fasilə. Onların altında bir sətirlik mesaj. Aşağıda masa: lövhə və alt sıra (masa kartı, koloda, kömək vasitələri).
+   - Yuxarıda şəhərin mənzərəsi, aşağıda masa, aralarında 140 vahidlik yumşaq keçid.
+   - Lövhədəki kartlar, masa kartı və koloda **eyni ölçüdədir**, nisbəti həmişə **5:7**.
+   - Alt sıra lövhənin sütun xətlərindədir: masa kartı soldan 2-ci, koloda sağdan 2-ci sütunda. Kömək düymələri boş yerlərdədir: birinci sütun, orta, sonuncu sütun. Lövhə ilə alt sıra arasındakı boşluq kartlar arası boşluğun 1,5 qatıdır.
+   - Kartlar və düymələr masanın qızılı çərçivəsinə dəymir. Lövhə + alt sıra çərçivənin içində mərkəzdədir, kartlar ora sığan ən böyük ölçüdədir. iPhone SE-də 6×7 lövhədə kart eni ən azı 44 pt-dir.
    - Bütün düymələrin toxunma sahəsi ən azı 44×44 pt-dir. Elementlər ekran kənarından ən azı 8 pt aralıdır.
    - Bütün ekranlar və pop-up-lar təhlükəsiz zonanın (safe area: kəsik, home indicator) içindədir.
    - **Menyu / Yenidən başla** səviyyənin ortasında təsdiq soruşur: "Səviyyədən çıxırsan? İrəliləyiş itəcək." (Bəli / Xeyr). Hələ heç bir hərəkət edilməyibsə (kart götürülməyib, çəkilməyib, joker işlənməyib, can itməyib) soruşmadan çıxır.

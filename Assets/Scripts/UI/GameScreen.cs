@@ -26,27 +26,24 @@ namespace CardArrows.UI
         int _topVersion, _shownTopVersion;
         BoardLayout _layout;
 
-        // Fixed-height panels (canvas units); the board takes all the space between them (GDD 10).
+        // Fixed heights above the table (canvas units); the table takes all the rest (GDD 14).
         // Kept low so that a card of the biggest board (6 x 7) is at least 44 pt wide on the iPhone SE.
-        public const float TopPanelHeight = 196f;
-        /// <summary>The message line at the top of the bottom panel.</summary>
-        public const float MessageHeight = 76f;
-        const float TableCardWidth = 126f, TableCardHeight = 176f;
-        const float BoosterY = UiFactory.Edge + TableCardHeight + 14f, BoosterHeight = 96f;
-        /// <summary>Without boosters (first levels) the bottom panel is lower and the board gets the space.</summary>
-        bool HasBoosters { get { return Boosters.IsUnlockedAt(BoosterType.Hint, _levelNumber); } }
-        float MessageY { get { return HasBoosters ? BoosterY + BoosterHeight + 20f : BoosterY; } }
-        public float BottomPanelHeight { get { return MessageY + MessageHeight - 6f; } }
+        const float BarHeight = 194f, MessageHeight = 68f;
+        /// <summary>From the top of the safe area to the table; the message line reaches a little onto the rim of the table.</summary>
+        public const float TopPanelHeight = 236f;
+        const float BoosterShare = 0.62f;   // height of a booster button in the bottom row, share of a card
         CardView[] _views;
-        Text _levelText, _messageText, _topText;
+        Text _levelText, _messageText;
         CoinCounter _coins;
         Streak _streak;          // null when the level has no streak rewards (left)
         StreakBar _streakBar;
         Image _suitGlow;
         Image _topSuit;
+        CardFace _topFace;
         RectTransform _topCard;
         Image[] _hearts;
         Button _stockButton;
+        CanvasGroup _stockGroup;
         readonly Dictionary<BoosterType, Button> _boosterButtons = new Dictionary<BoosterType, Button>();
         RectTransform _pointer;
         Coroutine _pointerAnim;
@@ -72,16 +69,17 @@ namespace CardArrows.UI
 
             BuildTopBar();
             _boardArea = UiFactory.Rect(_root, "Board", Vector2.zero, Vector2.one);
-            _boardArea.offsetMin = new Vector2(UiFactory.Edge + 4, BottomPanelHeight);
-            _boardArea.offsetMax = new Vector2(-UiFactory.Edge - 4, -TopPanelHeight);
             _layout = _boardArea.gameObject.AddComponent<BoardLayout>();
+            _layout.Setup(_state.Board.Cols, _state.Board.Rows, TopPanelHeight);
+            Backdrop.Create(_app.BackdropLayer, _app.SafeRoot, _layout, Cities.IndexOf(_levelNumber));
             BuildFoundationAndStock();
             _flightLayer = UiFactory.Rect(_root, "Flight", Vector2.zero, Vector2.one);
-            _messageText = UiFactory.Label(_root, "Message", new Vector2(0, 0), new Vector2(1, 0),
+            _messageText = UiFactory.Label(_root, "Message", new Vector2(0, 1), new Vector2(1, 1),
                 "", 36, Color.white, TextAnchor.MiddleCenter);
-            _messageText.rectTransform.pivot = new Vector2(0.5f, 0);
-            _messageText.rectTransform.offsetMin = new Vector2(30, MessageY);
-            _messageText.rectTransform.offsetMax = new Vector2(-30, MessageY + MessageHeight - 14f);
+            _messageText.rectTransform.offsetMin = new Vector2(30, -BarHeight - MessageHeight);
+            _messageText.rectTransform.offsetMax = new Vector2(-30, -BarHeight);
+            _messageText.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(2, -2);
+            _messageText.verticalOverflow = VerticalWrapMode.Truncate;   // two lines become smaller instead of leaving the box
             _messageText.resizeTextForBestFit = true;
             _messageText.resizeTextMinSize = 20;
             _messageText.resizeTextMaxSize = 36;
@@ -112,7 +110,7 @@ namespace CardArrows.UI
         void BuildTopBar()
         {
             var menu = UiFactory.TextButton(_root, "Menu", Vector2.zero, Vector2.zero,
-                Localization.T("ui.menu"), 36, Theme.ButtonDark, Color.white);
+                Localization.T("ui.menu"), 36, Theme.BarDark, Color.white);
             UiFactory.Place((RectTransform)menu.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(UiFactory.Edge, -UiFactory.Edge), new Vector2(220, 96));
             menu.onClick.AddListener(() => LeaveWithConfirm("confirm.leave", () => _app.ShowHome()));
             _hearts = new Image[GameState.StartLives];
@@ -121,13 +119,16 @@ namespace CardArrows.UI
                 _hearts[i] = UiFactory.IconImage(_root, "Heart" + i, Vector2.zero, Vector2.zero, Icon.Heart, Theme.HeartOn);
                 UiFactory.Place(_hearts[i].rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(28 + i * 66, -134), new Vector2(56, 56));
             }
+            var title = UiFactory.RoundBox(_root, "LevelBox", Vector2.zero, Vector2.zero, Theme.BarDark);
+            title.raycastTarget = false;
+            UiFactory.Place(title.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -UiFactory.Edge), new Vector2(440, 96));
             _levelText = UiFactory.Label(_root, "Level", Vector2.zero, Vector2.zero, "", 48, Color.white, TextAnchor.MiddleCenter);
-            UiFactory.Place(_levelText.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -UiFactory.Edge), new Vector2(480, 96));
+            UiFactory.Place(_levelText.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -UiFactory.Edge), new Vector2(400, 96));
             _levelText.resizeTextForBestFit = true;
             _levelText.resizeTextMinSize = 24;
             _levelText.resizeTextMaxSize = 48;
             var restart = UiFactory.TextButton(_root, "Restart", Vector2.zero, Vector2.zero,
-                Localization.T("ui.restart"), 36, Theme.ButtonDark, Color.white);
+                Localization.T("ui.restart"), 36, Theme.BarDark, Color.white);
             UiFactory.Place((RectTransform)restart.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-UiFactory.Edge, -UiFactory.Edge), new Vector2(220, 96));
             restart.onClick.AddListener(() => LeaveWithConfirm("confirm.restart", () => _app.ShowGame(_levelNumber)));
             _coins = new CoinCounter(_root, new Vector2(-UiFactory.Edge - 4, -132));
@@ -138,36 +139,49 @@ namespace CardArrows.UI
 
         void BuildBoosters()
         {
-            float x = -310f;
+            int place = 0;
             foreach (var t in Boosters.All)
             {
                 if (!Boosters.IsUnlockedAt(t, _levelNumber)) continue;
                 var type = t;
-                var b = UiFactory.TextButton(_root, "Booster " + t, Vector2.zero, Vector2.zero, "", 32, Theme.ButtonDark, Color.white);
-                UiFactory.Place((RectTransform)b.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(x, BoosterY), new Vector2(290, BoosterHeight));
+                var b = UiFactory.TextButton(_root, "Booster " + t, Vector2.zero, Vector2.zero, "", 30, Theme.ButtonBlue, Color.white);
+                var label = b.GetComponentInChildren<Text>();
+                label.rectTransform.anchorMin = new Vector2(0.05f, 0.04f);
+                label.rectTransform.anchorMax = new Vector2(0.95f, 0.96f);
+                label.verticalOverflow = VerticalWrapMode.Truncate;
+                label.resizeTextForBestFit = true; label.resizeTextMinSize = 18; label.resizeTextMaxSize = 34;
+                _layout.AddToBottomRow((RectTransform)b.transform, TableGeometry.BoosterColumn(_state.Board.Cols, place++), BoosterShare);
                 b.onClick.AddListener(() => OnBooster(type));
                 _boosterButtons[t] = b;
-                x += 310f;
             }
         }
 
         void BuildFoundationAndStock()
         {
-            var top = UiFactory.RoundBox(_root, "Top", Vector2.zero, Vector2.zero, Theme.CardWhite);
-            _topCard = top.rectTransform;
-            UiFactory.Place(_topCard, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-150, UiFactory.Edge), new Vector2(TableCardWidth, TableCardHeight));
-            _topText = UiFactory.Label(top.transform, "Rank", new Vector2(0, 0.5f), new Vector2(1, 0.95f), "", 66, Theme.Ink, TextAnchor.MiddleCenter);
-            _suitGlow = UiFactory.IconImage(top.transform, "SuitGlow", new Vector2(0.17f, 0.01f), new Vector2(0.83f, 0.57f), Icon.Spade, Theme.Glow);
+            int cols = _state.Board.Cols;
+            _topCard = UiFactory.Rect(_root, "Top", Vector2.zero, Vector2.zero);
+            _topFace = CardFace.Create(_topCard);
+            _layout.AddToBottomRow(_topCard, TableGeometry.TableCardColumn(cols));
+            _suitGlow = UiFactory.IconImage(_topCard, "SuitGlow", CardFace.MiddleMin, CardFace.MiddleMax, Icon.Spade, Theme.Glow);
             _suitGlow.gameObject.AddComponent<Pulse>();
-            _topSuit = UiFactory.IconImage(top.transform, "Suit", new Vector2(0.25f, 0.08f), new Vector2(0.75f, 0.5f), Icon.Spade, Theme.Ink);
+            _topSuit = UiFactory.IconImage(_topCard, "BigSuit", CardFace.MiddleMin + new Vector2(0.07f, 0.05f), CardFace.MiddleMax - new Vector2(0.07f, 0.05f), Icon.Spade, Theme.Ink);
 
-            _stockButton = UiFactory.TextButton(_root, "Stock", Vector2.zero, Vector2.zero, "", 44, Theme.ButtonBlue, Color.white);
-            UiFactory.Place((RectTransform)_stockButton.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(120, UiFactory.Edge + 13), new Vector2(300, 150));
+            var stock = UiFactory.Rect(_root, "Stock", Vector2.zero, Vector2.zero);
+            var border = CardBack.Create(stock);
+            _stockButton = stock.gameObject.AddComponent<Button>();
+            _stockButton.targetGraphic = border;
+            _stockButton.transition = Selectable.Transition.None;
+            stock.gameObject.AddComponent<MinTouchArea>();
+            _stockGroup = stock.gameObject.AddComponent<CanvasGroup>();
+            var count = UiFactory.RoundBox(stock, "Count", new Vector2(0.1f, 0.07f), new Vector2(0.9f, 0.29f), Theme.StockLabel);
+            count.raycastTarget = false;
+            var label = UiFactory.Label(count.transform, "Label", new Vector2(0.05f, 0f), new Vector2(0.95f, 1f), "", 40, Color.white, TextAnchor.MiddleCenter);
+            label.verticalOverflow = VerticalWrapMode.Truncate;
+            label.resizeTextForBestFit = true; label.resizeTextMinSize = 16; label.resizeTextMaxSize = 40;
+            _layout.AddToBottomRow(stock, TableGeometry.StockColumn(cols));
             _stockButton.onClick.AddListener(OnStockClicked);
-            if (_level.Stock.Count > 0) return;
-            // Levels 1-2: nothing to draw, so the table card stands alone in the middle.
-            _stockButton.gameObject.SetActive(false);
-            _topCard.anchoredPosition = new Vector2(0, _topCard.anchoredPosition.y);
+            // Levels 1-2: nothing to draw.
+            stock.gameObject.SetActive(_level.Stock.Count > 0);
         }
 
         void BuildPointer()
@@ -189,7 +203,7 @@ namespace CardArrows.UI
                 Object.Destroy(child);
             }
             var b = _state.Board;
-            _layout.Setup(b.Cols, b.Rows, MessageHeight);
+            _layout.Setup(b.Cols, b.Rows, TopPanelHeight);
             _views = new CardView[b.Cols * b.Rows];
             for (int y = 0; y < b.Rows; y++)
                 for (int x = 0; x < b.Cols; x++)
@@ -505,12 +519,13 @@ namespace CardArrows.UI
 
             UiFactory.SetLabel(_stockButton, Localization.T("ui.draw", _state.StockCount));
             _stockButton.interactable = _state.CanDraw;
+            _stockGroup.alpha = _state.StockCount > 0 ? 1f : 0.35f;
 
             foreach (var kv in _boosterButtons)
             {
                 int count = _app.Boosters.Count(kv.Key);
                 string second = count > 0 ? count.ToString() : Localization.T("booster.price", Boosters.Price(kv.Key));
-                UiFactory.SetLabel(kv.Value, BoosterName(kv.Key) + "  " + second);
+                UiFactory.SetLabel(kv.Value, BoosterName(kv.Key) + "\n" + second);
                 kv.Value.interactable = _state.Status == GameStatus.Playing;
             }
             if (_streak != null) _streakBar.Show(_streak, StreakPaid);
@@ -526,22 +541,9 @@ namespace CardArrows.UI
             _shownTopVersion = version;
             _suitGlow.gameObject.SetActive(_streak != null && !c.IsJoker);
             if (!c.IsJoker) _suitGlow.sprite = Icons.Get(Icons.Suit(c.Suit));
-            if (c.IsJoker)
-            {
-                _topText.text = Localization.T("ui.joker");
-                _topText.fontSize = 32;
-                _topText.color = Theme.Ink;
-                _topSuit.sprite = Icons.Get(Icon.Star);
-                _topSuit.color = Theme.StarOn;
-            }
-            else
-            {
-                _topText.text = Theme.Ranks[c.Rank];
-                _topText.fontSize = 66;
-                _topText.color = c.IsRedSuit ? Theme.RedInk : Theme.Ink;
-                _topSuit.sprite = Icons.Get(Icons.Suit(c.Suit));
-                _topSuit.color = _topText.color;
-            }
+            if (c.IsJoker) _topFace.ShowWord(Localization.T("ui.joker")); else _topFace.Show(c.Rank, c.Suit);
+            _topSuit.sprite = Icons.Get(c.IsJoker ? Icon.Star : Icons.Suit(c.Suit));
+            _topSuit.color = c.IsJoker ? Theme.StarOn : CardFace.Ink(c.Suit);
         }
 
         /// <summary>Table card on screen and in the rules (for tests).</summary>
@@ -650,7 +652,7 @@ namespace CardArrows.UI
             var list = new List<Rect>();
             foreach (var v in TappableCards())
                 foreach (var part in new[] { "Rank", "Suit", "Arrow" }) list.Add(LocalRect((RectTransform)v.Rect.Find(part)));
-            list.Add(LocalRect(_topText.rectTransform));
+            foreach (var part in new[] { "Rank", "Suit" }) list.Add(LocalRect((RectTransform)_topCard.Find(part)));
             list.Add(LocalRect(_topSuit.rectTransform));
             list.Add(LocalRect(_messageText.rectTransform));
             return list;
@@ -672,6 +674,7 @@ namespace CardArrows.UI
         /// <summary>The hand and what it points at (for tests).</summary>
         public RectTransform Pointer { get { return _pointer; } }
         public RectTransform PointerTarget { get; private set; }
+        public BoardLayout Layout { get { return _layout; } }
         public RectTransform Root { get { return _root; } }
 
         void HidePointer()

@@ -12,11 +12,11 @@ namespace CardArrows.Tests
         [Test]
         public void CardsAreFiveBySevenAndAsLargeAsPossible()
         {
-            var s = BoardLayout.FitCard(1000, 1200, 6, 7);
+            var s = TableGeometry.FitCard(1000, 1200, 6, 7);
             Assert.AreEqual(5f / 7f, s.x / s.y, 0.001f);
-            Assert.AreEqual(1200f, 7 * s.y + 6 * BoardLayout.Gap, 0.5f);   // height-limited: fills the height
-            var w = BoardLayout.FitCard(1000, 3000, 5, 6);
-            Assert.AreEqual(1000f, 5 * w.x + 4 * BoardLayout.Gap, 0.5f);  // width-limited: fills the width
+            Assert.AreEqual(1200f, 7 * s.y + 6 * TableGeometry.Gap, 0.5f);   // height-limited: fills the height
+            var w = TableGeometry.FitCard(1000, 3000, 5, 6);
+            Assert.AreEqual(1000f, 5 * w.x + 4 * TableGeometry.Gap, 0.5f);  // width-limited: fills the width
         }
 
         App _app;
@@ -66,31 +66,24 @@ namespace CardArrows.Tests
             }
         }
 
-        [UnityTest]
-        public IEnumerator BoardIsCentredBetweenThePanels()
+        [Test]
+        public void BlockIsCentredInsideTheFrameAndClearOfItsCorners()
         {
-            App.AutoStart = false;
-            foreach (var a in Object.FindObjectsByType<App>(FindObjectsSortMode.None)) Object.Destroy(a.gameObject);
-            yield return null;
-            App.SafeAreaOverride = new Rect(0, 0.04f, 1, 0.9f);
-            _app = new GameObject("TestApp").AddComponent<App>();
-            _app.Init(new MemorySaveService(), false);
-            _app.ShowGame(12);
-            yield return null;
-            var layout = Object.FindFirstObjectByType<BoardLayout>();
-            var area = (RectTransform)layout.transform;
-            // A flat area leaves no free height, a very high one leaves a lot: then the board moves to the middle.
-            area.anchorMin = area.anchorMax = new Vector2(0.5f, 0.5f);
-            area.sizeDelta = new Vector2(1000, 3000);
-            float top = float.MinValue, bottom = float.MaxValue;
-            for (int y = 0; y < 6; y += 5)
-            {
-                var slot = layout.Slot(0, y);
-                top = Mathf.Max(top, slot.anchoredPosition.y + slot.sizeDelta.y / 2);
-                bottom = Mathf.Min(bottom, slot.anchoredPosition.y - slot.sizeDelta.y / 2);
-            }
-            float above = 1500 - top, below = bottom + 1500 + GameScreen.MessageHeight;
-            Assert.AreEqual(above, below, 1f);
+            foreach (var size in new[] { new Vector2(1080, 1920), new Vector2(979, 1915), new Vector2(979, 1890), new Vector2(1247, 1663) })
+                foreach (var board in new[] { new Vector2Int(4, 5), new Vector2Int(5, 6), new Vector2Int(5, 7), new Vector2Int(6, 7) })
+                {
+                    var g = TableGeometry.Fit(size, GameScreen.TopPanelHeight, board.x, board.y);
+                    string where = size + " " + board;
+                    Assert.AreEqual(g.Table.center.x, g.Block.center.x, 0.01f, where);
+                    Assert.AreEqual(g.Table.center.y, g.Block.center.y, 0.01f, where);
+                    Assert.GreaterOrEqual(g.Block.xMin, g.Safe.xMin - 0.01f, where);
+                    Assert.GreaterOrEqual(g.Block.yMin, g.Safe.yMin - 0.01f, where);
+                    // As large as possible: it touches the safe area in one direction.
+                    Assert.Less(Mathf.Min(g.Block.xMin - g.Safe.xMin, g.Block.yMin - g.Safe.yMin), 0.1f, where);
+                    // The quarter circle of the frame: centre (38, 45), radius 92 in the 1449 x 2576 picture.
+                    float x = (g.Block.xMin - g.Table.xMin) / g.Table.width * 1449 - 38, y = (g.Table.yMax - g.Block.yMax) / g.Table.height * 2576 - 45;
+                    Assert.Greater(Mathf.Sqrt(x * x + y * y), 92f, where + ": a corner card touches the frame");
+                }
         }
 
         [UnityTest]

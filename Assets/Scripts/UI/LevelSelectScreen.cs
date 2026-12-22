@@ -60,7 +60,7 @@ namespace CardArrows.UI
             bool current = level == progress.HighestUnlocked;
 
             var circle = UiFactory.IconImage(cell, "Circle", new Vector2(0.12f, 0.28f), new Vector2(0.88f, 0.98f), Icon.Circle,
-                !unlocked ? Theme.Locked : Theme.CardWhite);
+                !unlocked ? Theme.Locked : Theme.Ivory);
             circle.raycastTarget = true;
             if (current)
             {

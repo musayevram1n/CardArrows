@@ -19,6 +19,9 @@ namespace CardArrows.UI
         public IRewardedAds Ads { get; set; } = new InstantRewardedAds();
 
         RectTransform _safeRoot;
+        /// <summary>Full-screen layer behind the safe area, for the pictures of a screen; emptied when the screen changes.</summary>
+        public RectTransform BackdropLayer { get; private set; }
+        public RectTransform SafeRoot { get { return _safeRoot; } }
         RectTransform _screenRoot;
         IScreen _current;
 
@@ -57,12 +60,18 @@ namespace CardArrows.UI
             StopAllCoroutines();
             if (_screenRoot != null)
             {
-                if (Application.isPlaying) Destroy(_screenRoot.gameObject);
-                else DestroyImmediate(_screenRoot.gameObject);
+                Remove(_screenRoot.gameObject);
             }
+            for (int i = BackdropLayer.childCount - 1; i >= 0; i--) Remove(BackdropLayer.GetChild(i).gameObject);
             _screenRoot = UiFactory.Rect(_safeRoot, screen.GetType().Name, Vector2.zero, Vector2.one);
             _current = screen;
             screen.Build(_screenRoot);
+        }
+
+        static void Remove(GameObject go)
+        {
+            if (Application.isPlaying) { go.SetActive(false); Destroy(go); }
+            else DestroyImmediate(go);
         }
 
         /// <summary>Rebuilds the current screen (after a language change).</summary>
@@ -91,6 +100,7 @@ namespace CardArrows.UI
             scaler.matchWidthOrHeight = 0.5f;
 
             UiFactory.Box(canvasGo.transform, "Felt", Vector2.zero, Vector2.one, Theme.Felt);
+            BackdropLayer = UiFactory.Rect(canvasGo.transform, "Backdrops", Vector2.zero, Vector2.one);
 
             // Safe-area root (notch, Dynamic Island, home indicator). Every screen and popup lives inside it.
             _safeRoot = UiFactory.Rect(canvasGo.transform, "SafeArea", Vector2.zero, Vector2.one);

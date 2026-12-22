@@ -1,31 +1,34 @@
+using System.Collections.Generic;
 using UnityEngine;
 
 namespace CardArrows.UI
 {
     /// <summary>
-    /// Lays out the card slots of the board: cards as large as the board area allows, always 5:7 (width:height),
-    /// with a small gap, centred. Re-runs whenever the board area changes size (screen size, safe area).
+    /// Puts the board cells and the bottom row (table card, stock, boosters) where TableGeometry says.
+    /// Fills the whole screen root; runs again whenever that changes size (screen size, safe area).
     /// </summary>
     [ExecuteAlways]   // the screen preview tool renders outside Play mode
     public sealed class BoardLayout : MonoBehaviour
     {
-        public const float Gap = 12f;
-        public const float Aspect = 5f / 7f;   // width / height
+        struct BottomItem { public RectTransform Rect; public float Column, Height; }
 
         int _cols, _rows;
-        float _spaceBelow;
+        float _top;
         RectTransform _rt;
         RectTransform[] _slots;
+        readonly List<BottomItem> _bottom = new List<BottomItem>();
 
-        public Vector2 CardSize { get; private set; }
+        public TableGeometry Geometry { get; private set; }
+        public Vector2 CardSize { get { return Geometry.Card; } }
+        public event System.Action Changed;
 
-        /// <param name="spaceBelow">Height under the board area that only the message line uses. The board is centred
-        /// between the panels including this space, but never moves out of its own area onto the message.</param>
-        public void Setup(int cols, int rows, float spaceBelow = 0f)
+        /// <param name="top">Height of the panel above the table.</param>
+        public void Setup(int cols, int rows, float top)
         {
-            _cols = cols; _rows = rows; _spaceBelow = spaceBelow;
+            _cols = cols; _rows = rows; _top = top;
             _rt = (RectTransform)transform;
             _slots = new RectTransform[cols * rows];
+            Apply();
         }
 
         /// <summary>Empty rect for cell (x, y); the card view fills it.</summary>
@@ -34,20 +37,19 @@ namespace CardArrows.UI
             int i = y * _cols + x;
             if (_slots[i] == null)
             {
-                var s = UiFactory.Rect(_rt, "Slot " + x + "," + y, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f));
-                _slots[i] = s;
+                _slots[i] = UiFactory.Rect(_rt, "Slot " + x + "," + y, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 0.5f));
                 Place(x, y);
             }
             return _slots[i];
         }
 
-        /// <summary>Card size for a board area of this size (also used by tests).</summary>
-        public static Vector2 FitCard(float width, float height, int cols, int rows)
+        /// <summary>Keeps an element of the screen root in the bottom row.</summary>
+        /// <param name="height">Share of the card height (the width is always one card).</param>
+        public void AddToBottomRow(RectTransform rt, float column, float height = 1f)
         {
-            float w = (width - (cols - 1) * Gap) / cols;
-            float h = (height - (rows - 1) * Gap) / rows;
-            if (w / h > Aspect) w = h * Aspect; else h = w / Aspect;
-            return new Vector2(Mathf.Max(1f, w), Mathf.Max(1f, h));
+            var item = new BottomItem { Rect = rt, Column = column, Height = height };
+            _bottom.Add(item);
+            Place(item);
         }
 
         void OnRectTransformDimensionsChange() { Apply(); }
@@ -55,22 +57,26 @@ namespace CardArrows.UI
         public void Apply()
         {
             if (_slots == null) return;
+            Geometry = TableGeometry.Fit(_rt.rect.size, _top, _cols, _rows);
             for (int y = 0; y < _rows; y++)
                 for (int x = 0; x < _cols; x++)
                     if (_slots[y * _cols + x] != null) Place(x, y);
+            foreach (var item in _bottom) Place(item);
+            if (Changed != null) Changed();
         }
 
         void Place(int x, int y)
         {
-            var size = _rt.rect.size;
-            CardSize = FitCard(size.x, size.y, _cols, _rows);
-            float totalW = _cols * CardSize.x + (_cols - 1) * Gap;
-            float totalH = _rows * CardSize.y + (_rows - 1) * Gap;
-            float down = Mathf.Clamp((size.y - totalH) / 2, 0f, _spaceBelow / 2);
             var s = _slots[y * _cols + x];
-            s.sizeDelta = CardSize;
-            s.anchoredPosition = new Vector2(-totalW / 2 + CardSize.x / 2 + x * (CardSize.x + Gap),
-                                             totalH / 2 - down - CardSize.y / 2 - y * (CardSize.y + Gap));
+            s.sizeDelta = Geometry.Card;
+            s.anchoredPosition = Geometry.Cell(x, y);
+        }
+
+        void Place(BottomItem item)
+        {
+            if (item.Rect == null) return;
+            var middle = new Vector2(0.5f, 0.5f);
+            UiFactory.Place(item.Rect, middle, middle, Geometry.BottomCell(item.Column), new Vector2(Geometry.Card.x, Geometry.Card.y * item.Height));
         }
     }
 }

@@ -14,7 +14,7 @@ namespace CardArrows.UI
 
         public StreakBar(Transform parent, Vector2 topCentre)
         {
-            var back = UiFactory.RoundBox(parent, "Streak", Vector2.zero, Vector2.zero, Theme.ButtonDark);
+            var back = UiFactory.RoundBox(parent, "Streak", Vector2.zero, Vector2.zero, Theme.BarDark);
             back.raycastTarget = false;
             UiFactory.Place(back.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), topCentre, new Vector2(Width, Height));
             var fill = UiFactory.RoundBox(back.transform, "Fill", Vector2.zero, Vector2.zero, Theme.StarOn);

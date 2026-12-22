@@ -9,7 +9,7 @@ using UnityEngine.UI;
 namespace CardArrows.Tests
 {
     /// <summary>
-    /// Every screen on the real sizes of iPhone SE, 12 Pro and 15 Pro (same numbers as the Device Simulator):
+    /// Every screen on the real sizes of iPhone SE, 12 Pro, 15 Pro and 15 Pro Max (same numbers as the Device Simulator):
     /// nothing under the notch or the home indicator, 8 pt from the edges, buttons at least 44 x 44 pt.
     /// </summary>
     public class DeviceTests : PlayTestBase
@@ -25,19 +25,89 @@ namespace CardArrows.Tests
             new Device { Name = "iPhone SE", W = 750, H = 1334, Top = 0, Bottom = 0, Scale = 2 },
             new Device { Name = "iPhone 12 Pro", W = 1170, H = 2532, Top = 141, Bottom = 102, Scale = 3 },
             new Device { Name = "iPhone 15 Pro", W = 1179, H = 2556, Top = 177, Bottom = 102, Scale = 3 },
+            new Device { Name = "iPhone 15 Pro Max", W = 1290, H = 2796, Top = 177, Bottom = 102, Scale = 3 },
         };
+
+        Camera Emulate(Device d)
+        {
+            App.SafeAreaOverride = new Rect(0, (float)d.Bottom / d.H, 1, (float)(d.H - d.Top - d.Bottom) / d.H);
+            _screen = new RenderTexture(d.W, d.H, 24);
+            var cam = new GameObject("DeviceCamera").AddComponent<Camera>();
+            cam.orthographic = true;
+            cam.targetTexture = _screen;
+            App_.Canvas.renderMode = RenderMode.ScreenSpaceCamera;
+            App_.Canvas.worldCamera = cam;
+            App_.Canvas.planeDistance = 10;
+            return cam;
+        }
+
+        RenderTexture _screen;
+
+        void EndEmulation(Camera cam)
+        {
+            Object.Destroy(cam.gameObject);
+            _screen.Release();
+        }
+
+        /// <summary>The layout rules of the table (GDD 14) on every device and board size.</summary>
+        [UnityTest]
+        public IEnumerator TableFollowsTheLayoutRules([ValueSource("Devices")] Device d, [Values(3, 19, 299)] int level)
+        {
+            var cam = Emulate(d);
+            App_.ShowGame(level);
+            yield return null;
+            yield return null;
+            var g = Game.Layout.Geometry;
+            var root = Game.Root;
+            Assert.AreEqual(level == 3 ? new Vector2Int(4, 5) : level == 19 ? new Vector2Int(5, 6) : new Vector2Int(6, 7), new Vector2Int(g.Cols, g.Rows));
+
+            Rect top = LocalRect(root, (RectTransform)root.Find("Top")), stock = LocalRect(root, (RectTransform)root.Find("Stock"));
+            float lowest = float.MaxValue;
+            var all = new List<Rect> { top, stock };
+            foreach (var v in Game.TappableCards()) { var r = LocalRect(root, v.Rect); all.Add(r); lowest = Mathf.Min(lowest, r.yMin); }
+            foreach (var r in all)   // rules 1 and 4
+            {
+                Assert.AreEqual(top.width, r.width, 0.1f);
+                Assert.AreEqual(top.height, r.height, 0.1f);
+            }
+            foreach (var b in root.GetComponentsInChildren<Button>()) if (b.name.StartsWith("Booster")) all.Add(LocalRect(root, (RectTransform)b.transform));
+            Assert.AreEqual(level == 3, all.Count == 2 + Game.State.Board.Count, "boosters are in the bottom row");
+            foreach (var r in all)
+                Assert.IsTrue(r.xMin >= g.Safe.xMin - 0.1f && r.xMax <= g.Safe.xMax + 0.1f && r.yMin >= g.Safe.yMin - 0.1f && r.yMax <= g.Safe.yMax + 0.1f, r + " is on the frame");
+            for (int i = 0; i < all.Count; i++)
+                for (int j = i + 1; j < all.Count; j++) Assert.AreEqual(0f, HandPlacer.Overlap(all[i], all[j]), 0.5f, "two elements overlap");
+            Assert.AreEqual(g.Cell(1, 0).x, top.center.x, 0.1f);   // rule 2
+            Assert.AreEqual(g.Cell(g.Cols - 2, 0).x, stock.center.x, 0.1f);
+            Assert.AreEqual(TableGeometry.Gap * 1.5f, g.Cell(0, g.Rows - 1).y - g.Card.y / 2 - top.yMax, 0.1f);   // rule 3
+            Assert.GreaterOrEqual(lowest, top.yMax + TableGeometry.Gap * 1.5f - 0.1f);
+
+            var panel = LocalRect(root, (RectTransform)root.Find("Message"));   // rule 5: nothing of the upper panel over the cards
+            Assert.Greater(panel.yMin, g.Block.yMax);
+            float w = PixelRect((RectTransform)root.Find("Top"), cam).width / d.Scale;
+            Assert.GreaterOrEqual(w, 44f, "cards are too small for a finger");
+
+            // The pictures cover the whole screen, the frame ends above the home indicator (rule 6).
+            var back = App_.BackdropLayer.GetChild(App_.BackdropLayer.childCount - 1);
+            Rect table = PixelRect((RectTransform)back.Find("Table"), cam), city = PixelRect((RectTransform)back.Find("City"), cam);
+            Assert.AreEqual(d.H, city.yMax, 1f);
+            Assert.AreEqual(table.yMax, city.yMin, 1f);
+            Assert.AreEqual(d.Bottom, table.yMin, 1f);
+            Assert.AreEqual(d.W, table.width, 1f);
+            EndEmulation(cam);
+        }
+
+        static Rect LocalRect(RectTransform root, RectTransform rt)
+        {
+            var c = new Vector3[4];
+            rt.GetWorldCorners(c);
+            Vector2 a = root.InverseTransformPoint(c[0]), b = root.InverseTransformPoint(c[2]);
+            return Rect.MinMaxRect(a.x, a.y, b.x, b.y);
+        }
 
         [UnityTest]
         public IEnumerator ScreensFitTheDevice([ValueSource("Devices")] Device d, [Values("en", "az")] string lang)
         {
-            App.SafeAreaOverride = new Rect(0, (float)d.Bottom / d.H, 1, (float)(d.H - d.Top - d.Bottom) / d.H);
-            var rt = new RenderTexture(d.W, d.H, 24);
-            var cam = new GameObject("DeviceCamera").AddComponent<Camera>();
-            cam.orthographic = true;
-            cam.targetTexture = rt;
-            App_.Canvas.renderMode = RenderMode.ScreenSpaceCamera;
-            App_.Canvas.worldCamera = cam;
-            App_.Canvas.planeDistance = 10;
+            var cam = Emulate(d);
             Localization.Load(lang);
             for (int l = 1; l <= 45; l++) App_.Progress.RecordWin(l, 2);
             yield return null;
@@ -67,8 +137,7 @@ namespace CardArrows.Tests
                     break;
                 }
             }
-            Object.Destroy(cam.gameObject);
-            rt.Release();
+            EndEmulation(cam);
             Assert.IsEmpty(problems, string.Join("\n", problems));
         }
 
@@ -79,7 +148,7 @@ namespace CardArrows.Tests
             float minY = Mathf.Max(m, d.Bottom - 0.5f), maxY = d.H - Mathf.Max(m, d.Top - 0.5f);
             foreach (var g in App_.Canvas.GetComponentsInChildren<Graphic>())
             {
-                if (g.name == "Felt") continue;   // the background fills the whole screen
+                if (g.name == "Felt" || g.transform.IsChildOf(App_.BackdropLayer)) continue;   // backgrounds fill the whole screen
                 Rect r = PixelRect(g, cam);
                 if (r.xMin < m || r.xMax > d.W - m || r.yMin < minY || r.yMax > maxY)
                     problems.Add(screen + ": " + g.name + " is too close to the edge " + r);

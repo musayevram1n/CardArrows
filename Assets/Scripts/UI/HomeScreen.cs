@@ -17,7 +17,7 @@ namespace CardArrows.UI
             new CoinCounter(root, new Vector2(-UiFactory.Edge - 8, -40)).Set(_app.Progress.Coins);
 
             // Title with a card + arrow emblem
-            var card = UiFactory.RoundBox(root, "Emblem", new Vector2(0.38f, 0.66f), new Vector2(0.62f, 0.82f), Theme.CardWhite);
+            var card = UiFactory.RoundBox(root, "Emblem", new Vector2(0.38f, 0.66f), new Vector2(0.62f, 0.82f), Theme.Ivory);
             UiFactory.IconImage(card.transform, "Arrow", new Vector2(0.15f, 0.12f), new Vector2(0.85f, 0.88f), Icon.Arrow, Theme.RedInk);
             UiFactory.Label(root, "Title", new Vector2(0.05f, 0.54f), new Vector2(0.95f, 0.64f),
                 Localization.T("app.title"), 110, Color.white, TextAnchor.MiddleCenter);
