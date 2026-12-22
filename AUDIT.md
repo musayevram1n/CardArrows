@@ -1,4 +1,26 @@
-# AUDIT: Card Arrows, 22 dekabr 2026
+# AUDIT: Card Arrows
+
+## Vəziyyət: 22 dekabr 2026, dizayn yenilənməsindən sonra
+
+| # | Köhnə problem | Vəziyyət | Nə edildi |
+|---|---|---|---|
+| 1 | Koloda son 1–2 kartda bəzən uyğun gəlmir | **düzəldi (qayda dəyişdi)** | Yeni gizli şans (GDD 2.9). Kömək kartı 3 mənbədən tapılır, ona görə "əvəz tapılmadı" halı qalmadı. Uyğunsuz çəkiş indi qəsdən mümkündür, amma nadirdir: son 1–2 kartda adi səviyyədə 16%, Çətində 24%; bir faydasız çəkişdən sonra 5–12%. Çox çətində nadir deyil: son 1 kartda 38%, son 2 kartda 57% (GDD-yə görə orada kömək yalnız son 1 kartdadır). |
+| 2 | İpucu səhv "yol yoxdur" deyir | **düzəldi** | Həlledici oyunun öz qaydasını işlədir və çəkilmiş kartları yadda saxlayır. 8748 ipucu yoxlandı: sona qədər izlənən 1192 ipucunun hamısı qələbəyə apardı. Köhnə səhv hallar `SolverExactTests`-dədir. |
+| 3 | 1-ci səviyyədə "Çək" səviyyəni udulmaz edir | **düzəldi** | 1–2-də koloda və düymə yoxdur, 3-də yalnız ilişəndə işləyir. Test 1–3-də bütün mümkün gedişləri yoxlayır: heç biri uduzdurmur. |
+| 4 | Çətinlik əyrisi qeyri-bərabərdir | **düzəldi** | 300 səviyyənin hər 8 paylaması botla hədəfə salındı: `docs/difficulty.md`. |
+| 5 | Mesaj Jokeri xatırlatmır | **düzəldi** | Yalnız açılmış və həqiqətən kömək edən vasitə təklif olunur. |
+| 6 | Rəqəm kartdan çıxır, "10" kiçikdir | **düzəldi** | Hamısı üçün eyni, kartın enindən hesablanan ölçü. Test var. |
+| 7 | 6×7 lövhədə kartlar kiçikdir | **düzəldi** | Nisbət 5:7, aşağı panel alçaldı. iPhone SE-də kart 38 pt əvəzinə 44,4 pt enindədir. |
+| 8 | Əvvəlki şəhərlərə qayıtmaq olmur | **düzəldi** | Əvvəlki / növbəti şəhər düymələri. |
+| 9 | Bəzi düymələr alçaqdır | **düzəldi** | Bütün düymələrin toxunma sahəsi ən azı 44×44 pt-dir. |
+| 10 | Əl qonşu kartı örtür | **düzəldi** | Əl heç bir kartın rəqəmini, işarəsini və oxunu örtməyən yer tapır. Test var. |
+
+**Qaldı (yoxlanmayıb):** real telefon və barmaq toxunuşu, animasiyaların gözlə görünüşü.
+Aşağıdakı köhnə hesabatdır: cədvəllər və rəqəmlər `eeb839b` versiyasına aiddir.
+
+---
+
+## Köhnə hesabat (`eeb839b`)
 
 Yoxlanan versiya: `eeb839b`. Oyun kodu dəyişdirilməyib; yoxlama `C:\Projects\CardArrows_audit` surətində aparılıb.
 

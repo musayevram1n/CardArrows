@@ -1,5 +1,129 @@
 # PROGRESS
 
+## 22 dekabr, dizayn yenilənməsi (0–6-cı mərhələlər)
+
+Altı mərhələnin hamısı bitdi. Testlər: **EditMode 118/118, PlayMode 37/37**. Hər iş ayrıca commit edildi və `main`-ə push olundu.
+Testlər redaktorda yox, layihənin surətlərində batchmode ilə işlədi.
+
+### Nə bitdi
+
+| Mərhələ | İş | Commit |
+|---|---|---|
+| 0 | GDD.md: təsdiqlənmiş 14 qərar | `548e737` |
+| 1 | İpucu hərəkətə qədər aktivdir, təkrar basmaq pulsuzdur | `cb48f7b` |
+| 1 | "Qələbə yolu yoxdur": yalnız kömək edən açıq vasitə təklif olunur | `25dbb47` |
+| 1 | Masa kartı uçan kart çatanda dəyişir, uçan kart mətnin altından keçir | `1be1276` |
+| 1 | Kilidli səviyyə: kilid titrəyir, "Əvvəlcə N-i keç" | `de46336` |
+| 1 | Əvvəlki / növbəti şəhər düymələri | `29ebddb` |
+| 1 | Bütün düymələrin toxunma sahəsi ən azı 44×44 pt | `2d69a8b` |
+| 1 | Yerləşmə: sikkə sağda, lövhə mərkəzdə, kənarlardan 8 pt, üç iPhone üçün test | `bbe8aab` |
+| 1 | Öyrətmə əli kartların rəqəmini, işarəsini, oxunu örtmür | `925c890` |
+| 2 | Kartlar 5:7, aşağı panel alçaq, SE-də kart eni 44,4 pt | `149f8b6` |
+| 2 | Rəqəmlər üçün bir hesablanan ölçü | `126dd82` |
+| 2 | İşıqlandırma yalnız 1–10, ayar açarı silindi | `0f6f805` |
+| 2 | Rəqəmlər bir az böyüdü | `0972b95` |
+| 2 | "Çətin" / "Çox çətin" nişanları və başlanğıc banneri, sikkə ×2 / ×3 | `38f1d24` |
+| 3 | Sabit forma + 8 paylama, gizli şans, dəqiq həlledici, 1–2-də "Çək" yoxdur | `bace4bd` |
+| 4 | Ulduzlar kolodada qalan kartlara görə | `31af6e9` |
+| 4 | Seriya zolağı, mükafat, rəng zənciri, 11-ci səviyyədə izah | `0728f9c` |
+| 5 | "+3 kart ilə davam et", "+2 kartla başla", `IRewardedAds` | `0a592f1` |
+| 6 | Bot aləti repoda, README, `docs/difficulty.md` | `7724fb2` |
+
+### Qərarlar (sual verilmədi, mən seçdim)
+**Gizli şans**
+- Kömək yalnız oyunçu ilişəndə işləyir. Götürülə bilən kart varkən çəkəndə koloda olduğu kimi gəlir.
+- Son kartlarda ehtimal ən çox 97%-dir. Heç vaxt 100% olmur.
+- Öyrətmədə (3-cü səviyyə) ilişəndə uyğun kart həmişə gəlir.
+
+**Paylama və balans**
+- Cəhd ilk hərəkətdən sayılır: səviyyəni açıb çıxmaq paylamanı dəyişmir.
+- Qələbə faizi = "ağılsız" və "ağıllı" botun ortası. Paylama yalnız hədəfin içindədirsə saxlanır (1000 təzə oyunla təkrar yoxlanır).
+- 11-ci səviyyədən "ağıllı" bot ən azı 5% çox udmalıdır. Yəni düşünmək fayda verməlidir.
+- Çətin: 15, 20, 30, 40, 45, 55... Çox çətin: 25, 37, 50, 62, 75, 87, 100... Nişanlı səviyyələr yan-yana gəlmir.
+
+**Ulduz və seriya**
+- 3 ulduzu bot qələbələrinin təxminən 30%-i, ən azı 2 ulduzu təxminən 70%-i alır. İtirilən can artıq ulduza təsir etmir.
+- Qələbə pəncərəsi kolodada neçə kart qaldığını və 3 ulduz üçün neçə lazım olduğunu yazır.
+- Seriya zolağı: 1-ci dolma 15 sikkə, 2-ci dolma 1 Joker, hər səviyyədə cəmi bir dəfə. İkisi də alınıbsa, zolaq görünmür.
+
+**Təkliflər**
+- "+3 kart ilə davam et": 1-ci dəfə reklam və ya 120 sikkə, 2-ci dəfə yalnız 240 sikkə, sonra yoxdur. Can bitibsə, +1 can verilir.
+- Təklif yalnız həlledici sübut edəndə çıxır ki, bu kartlarla səviyyə həqiqətən udulur.
+- Lövhədə 5 və ya az kart qalanda başlıq "Az qaldı!" olur.
+- "+2 kartla başla": eyni səviyyədə 3 dəfə ard-arda uduzandan sonra. "Xeyr" də, "Bəli" də sayğacı sıfırlayır. Davam edilən oyun uduzma sayılmır.
+
+**Digər**
+- Reklam SDK yoxdur: reklam düyməsi mükafatı dərhal verir (`InstantRewardedAds`). M3-də yalnız bu sinif əvəz olunacaq.
+- "Reklamları sil" bayrağı hazırdır (`Purchases.RemoveAds`), amma oyunda onu hələ heç nə açmır.
+
+### Ölçülər
+Tam cədvəl: `docs/difficulty.md`. Hər paylamanı hər bot 500 dəfə, paylamanı seçəndə işlənməyən təsadüfi oyunlarla oynayıb.
+
+| Qrup | Hədəf | Orta | Səviyyələr |
+|---|---|---|---|
+| 1–10 | 90–100% | 99% | 97–100% |
+| Adi (232) | 70–85% | 78% | 75–81% |
+| Çətin (35) | 40–55% | 48% | 45–51% |
+| Çox çətin (23) | 25–35% | 30% | 29–32% |
+
+Hədəfdən kənar səviyyə yoxdur.
+
+**Son kartlarda uyğun gəlməyən çəkişlər**
+
+| | Son 1 kart | Son 2 kart | Bir faydasız çəkişdən sonra |
+|---|---|---|---|
+| Adi | 17% | 15% | 5–6% |
+| Çətin | 25% | 23% | 11–12% |
+| Çox çətin | 38% | 57% (qat 3 burada işləmir) | 21% (son 1 kart) |
+
+Çox çətində bu, nadir deyil: GDD-yə görə orada kömək yalnız son 1 kartdadır və aşağıdan başlayır.
+
+**Uyğun kart neçənci çəkişdə gəlir:** 1-ci 71%, 2-ci 22%, 3-cü 5–6%, 4-cü və sonra 1–2%.
+Paylamalar bir-birindən fərqlidir: orta say 1,15-dən 1,65-ə qədər (ən çox 2,76), sabit naxış yoxdur.
+
+**İpucu:** 8748 sorğu, ən yavaşı 0,26 saniyə. Sona qədər izlənən 1192 ipucunun hamısı qələbəyə apardı.
+
+**Davam təklifi:** "ağılsız" botun 269 uduzmasının 215-də (80%) çıxdı. Qalanında 3 əlavə kartla qələbə tapılmadı. "+2 kartla başla" yoxlanan 97 səviyyənin hamısında mümkündür.
+
+### Nə qaldı
+- Real telefonda heç nə yoxlanmayıb. Yerləşmə yalnız iPhone SE, 12 Pro və 15 Pro ölçülərində testlə və şəkillə yoxlanıb.
+- Animasiyaları (kartın uçması, işarənin parlaması, bannerin itməsi) gözlə görməmişəm.
+- Faizlər botundur. Real oyunçuların nəticəsi fərqli ola bilər.
+- GDD-də olub hələ yazılmayanlar: üzü aşağı və buzlu kartlar, xəritə, gündəlik tapmaca, "ikiqat al", səs, reklam SDK, mağaza.
+- `CardArrows.slnx` və `ProjectSettings.asset` dəyişikliklərini Unity özü edib, commit etmədim.
+
+### Editor-da yoxlayın
+**Mərhələ 1**
+1. 12-ci səviyyədə İpucunu iki dəfə basın: say yalnız bir dəfə azalmalıdır.
+2. Kart götürün: masa kartı yalnız uçan kart çatanda dəyişməlidir.
+3. 1–2-ci səviyyədə "Çək" düyməsi olmamalıdır. Əl heç bir kartın rəqəmini və oxunu örtməməlidir.
+4. Səviyyələr ekranında kilidli səviyyəyə basın: kilid titrəməli, "Əvvəlcə N-i keç" yazılmalıdır. 20-dən sonra şəhər düymələri görünməlidir.
+5. Device Simulator-da iPhone SE, 12 Pro və 15 Pro seçin: heç nə çentikin və ya aşağı xəttin altına düşməməlidir.
+
+**Mərhələ 2**
+6. 10-cu səviyyədə sarı çərçivə var, 11-də yoxdur. Ayarlarda işıqlandırma açarı yoxdur.
+7. 15 və 25-ci səviyyənin əvvəlində narıncı "Çətin" və qırmızı "Çox çətin" banneri çıxıb itməlidir.
+
+**Mərhələ 3**
+8. Eyni səviyyəni açıb bir kart götürün, sonra "Yenidən" basın: kartların yeri eyni, rəqəmləri başqa olmalıdır.
+9. Kart çəkin, "Geri al" basın, yenə çəkin: eyni kart gəlməlidir.
+
+**Mərhələ 4**
+10. 11-ci səviyyədə izah cümləsi, zolaq və masa kartının işarəsində parıltı görünməlidir. Çəkəndə zolaq boşalmalıdır.
+11. Udanda pəncərədə "Kolodada qalan kart" yazılmalıdır.
+
+**Mərhələ 5**
+12. Qəsdən uduzun: davam təklifi çıxmalı, "Xeyr" başqa düymələrlə eyni ölçüdə olmalıdır. Bəzən təklif çıxmır: həmin vəziyyət 3 kartla da udulmur.
+13. Eyni səviyyədə 3 dəfə uduzun və "Xeyr" deyin. Növbəti cəhddə "+2 kartla başla" təklifi çıxmalıdır.
+
+**Mərhələ 6**
+14. **CardArrows → Balance report**: `docs/difficulty.md` yenilənməli, Console-da hədəfdən kənar səviyyə olmamalıdır.
+
+---
+
+# Əvvəlki hissələr
+
+
 22 dekabr 2026-cı il: 1 saatlıq avtonom iş (sahib yox idi, sual verilmədi).
 Hər iş kompilyasiyadan və EditMode testlərindən keçdi (sonda **58/58**), ayrıca commit edildi və `main`-ə push olundu.
 Heç bir əmr bloklanmadı, heç bir işdə 10 dəqiqədən çox ilişib qalmadım.
