@@ -1,12 +1,39 @@
 # PROGRESS
 
+## Növbəti sessiya üçün (22 dekabr axşamı yazılıb)
+
+### Nə bitdi
+- Dizayn yenilənməsi, 0–6-cı mərhələlər: 8 paylama, gizli şans, ulduzlar, seriya zolağı, təkliflər, 300 səviyyənin balansı.
+- Bakı şəkilləri və oyun ekranının yeni düzülüşü.
+- `Art/Incoming`-dəki bütün şəkillər repodadır.
+- Son testlər: EditMode 122/122, PlayMode 51/51. Onlardan sonra kod dəyişməyib.
+
+### Nə yarımçıq qaldı
+Yarımçıq kod yoxdur, WIP commit-ə ehtiyac olmadı. Hələ yoxlanmayanlar və edilməyənlər:
+- Yeni ekrana real telefonda və Play rejimində (animasiyalar) heç kim baxmayıb.
+- Ana ekran, səviyyə seçimi və ayarlar köhnə yaşıl fondadır.
+- Yalnız Bakının şəkilləri var, qalan 14 şəhər Bakınınkını göstərir.
+
+### Ev kompüterində başlamaq
+1. Repo varsa `git pull`, yoxdursa `git clone`. Unity versiyası: **6000.3.27f1** (iOS Build Support ilə).
+2. Layihəni Unity-də açın. İlk açılış uzun çəkir, çünki `Library` qovluğu yenidən yaranır.
+3. Git-də olmayanlar: `Logs/ScreenPreview`-dəki 9 şəkil (yenidən çıxarmaq: **CardArrows > Export layout previews**), oyundakı irəliləyiş (sikkə, səviyyə) və `C:\Projects\CardArrows_audit` surəti. Davam etmək üçün heç biri lazım deyil.
+4. `CardArrows.slnx` və `ProjectSettings.asset` iş kompüterində dəyişmiş görünür. Bunu Unity özü edib (boş ikon yerləri və layihə siyahısı), qəsdən commit olunmayıb.
+
+### Növbəti addım
+1. Play rejimində 1, 3 və 19-cu səviyyələrə baxın (siyahı aşağıda, "Editor-da yoxlayın").
+2. Xoşunuza gəlsə, GitHub > Actions > "iOS test build" işə salın və telefonda yoxlayın.
+3. Sonra seçin: ana ekran və səviyyə seçiminə də Bakı görünüşü vermək (təklifim budur), yoxsa növbəti şəhərin şəkilləri.
+
+---
+
 ## 22 dekabr, şəkillər və oyun ekranının yeni düzülüşü
 
 Hamısı bitdi və `main`-ə push olundu. Testlər: **EditMode 122/122, PlayMode 51/51**. Yeni testlər düzülüş qaydalarını iPhone SE, 12 Pro, 15 Pro və 15 Pro Max ölçülərində yoxlayır. SE-də 6×7 lövhədə kart eni təxminən 45 pt-dir.
 
 ### Nə edildi
 - Şəkillər `Art/Incoming`-dən hazırlanıb `Assets/Art/Resources` qovluğuna yazıldı: `bg_baku_v1`, `table_baku_v1`, `card_face`, `card_back`, `arrow`. iPhone və Android üçün ASTC sıxılması var.
-- `Art/Incoming`-dəki fayllara toxunulmadı. Bu qovluq git-ə əlavə edilməyib (23 MB, içində seçilməmiş variantlar da var).
+- `Art/Incoming`-dəki fayllara toxunulmadı. Qovluq sonradan repoya əlavə edildi (11 şəkil, 23 MB, seçilməmiş variantlarla birlikdə).
 - Yeni menyu: **CardArrows > Import art** (şəkilləri yenidən hazırlayır) və **CardArrows > Export layout previews** (aşağıdakı 9 şəkil).
 - Yeni şəhər: `Art/Incoming`-ə `bg_<şəhər>_v1.jpg` və `table_<şəhər>_v1.jpg` qoyun, **Import art** seçin. Kod dəyişmir. Şəhər adları: `istanbul`, `rome`, `paris`, `london`, `amsterdam`, `barcelona`, `cairo`, `dubai`, `mumbai`, `bangkok`, `tokyo`, `sydney`, `rio`, `newyork`. Şəkli olmayan şəhər Bakınınkını göstərir.
 
