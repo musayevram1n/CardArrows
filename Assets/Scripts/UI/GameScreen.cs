@@ -33,6 +33,8 @@ namespace CardArrows.UI
         RectTransform _pointer;
         Coroutine _pointerAnim;
         Coroutine _messageTimer;
+        // The hint shown for the current position. It stays valid (and free to show again) until a move changes the position.
+        SolutionStep? _activeHint;
         /// <summary>A mistake message stays this long, then the normal line (tutorial lesson) comes back.</summary>
         public const float MistakeMessageSeconds = 2f;
 
@@ -182,6 +184,7 @@ namespace CardArrows.UI
             switch (_state.TryTake(x, y))
             {
                 case MoveResult.Taken:
+                    _activeHint = null;
                     SetMessage(DefaultMessage());
                     _app.StartCoroutine(Anim.FlyTo(view, _root, _topCard, () => _app.StartCoroutine(Anim.Pop(_topCard))));
                     break;
@@ -208,6 +211,7 @@ namespace CardArrows.UI
             HidePointer();
             if (_state.DrawFromStock())
             {
+                _activeHint = null;
                 SetMessage(DefaultMessage());
                 _app.StartCoroutine(Anim.Pop(_topCard));
             }
@@ -220,6 +224,7 @@ namespace CardArrows.UI
         {
             if (_state.Status != GameStatus.Playing) return;
             var boosters = _app.Boosters;
+            if (t == BoosterType.Hint && _activeHint.HasValue) { ShowHint(_activeHint.Value); return; }
             bool free = t == BoosterType.Hint && HintRules.IsFree(_app.Settings.Highlight, _state.LegalMoveCount());
             if (!free && !boosters.CanAfford(t)) { SetMessage(Localization.T("msg.no_coins", Boosters.Price(t))); return; }
 
@@ -233,9 +238,8 @@ namespace CardArrows.UI
                         return;
                     }
                     if (!free) boosters.TryConsume(t);
-                    if (step.IsDraw) ShowPointer((RectTransform)_stockButton.transform);
-                    else ShowPointer(_views[step.Y * _state.Board.Cols + step.X].Rect);
-                    SetMessage("");
+                    _activeHint = step;
+                    ShowHint(step);
                     break;
 
                 case BoosterType.Undo:
@@ -243,6 +247,7 @@ namespace CardArrows.UI
                     boosters.TryConsume(t);
                     int ux, uy;
                     _state.Undo(out ux, out uy);
+                    _activeHint = null;
                     HidePointer();
                     BuildCardViews();
                     SetMessage("");
@@ -252,12 +257,20 @@ namespace CardArrows.UI
                     if (_state.Top.IsJoker) return;
                     boosters.TryConsume(t);
                     _state.UseJoker();
+                    _activeHint = null;
                     _app.StartCoroutine(Anim.Pop(_topCard, 0.25f, 0.3f));
                     HidePointer();
                     SetMessage(Localization.T("msg.joker"));
                     break;
             }
             Refresh();
+        }
+
+        void ShowHint(SolutionStep step)
+        {
+            if (step.IsDraw) ShowPointer((RectTransform)_stockButton.transform);
+            else ShowPointer(_views[step.Y * _state.Board.Cols + step.X].Rect);
+            SetMessage("");
         }
 
         // ---------- leaving ----------
