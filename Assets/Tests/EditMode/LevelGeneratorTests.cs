@@ -114,12 +114,50 @@ namespace CardArrows.Tests
         }
 
         [Test]
-        public void EveryFifthLevelIsHardAndHarderThanItsNeighbours()
+        public void BadgesFollowTheGdd()
         {
-            Assert.IsTrue(LevelParams.ForLevel(25).IsHard);
-            Assert.IsFalse(LevelParams.ForLevel(26).IsHard);
-            Assert.GreaterOrEqual(LevelParams.ForLevel(25).Cards, LevelParams.ForLevel(24).Cards);
-            Assert.Less(LevelParams.ForLevel(26).Cards, LevelParams.ForLevel(25).Cards);
+            for (int n = 1; n < LevelTags.FirstHard; n++) Assert.AreEqual(LevelTag.Normal, LevelTags.Of(n), "Level " + n);
+            Assert.AreEqual(LevelTag.Hard, LevelTags.Of(15));
+            Assert.AreEqual(LevelTag.Extreme, LevelTags.Of(25));
+            int hard = 0, extreme = 0, last = 0;
+            for (int n = 1; n <= 300; n++)
+            {
+                var tag = LevelTags.Of(n);
+                if (tag == LevelTag.Hard) hard++;
+                if (tag != LevelTag.Extreme) continue;
+                extreme++;
+                if (last > 0) Assert.That(n - last, Is.InRange(10, 15), "Extreme levels " + last + " and " + n);
+                last = n;
+            }
+            Assert.That(300.0 / (hard + extreme), Is.InRange(4.5, 6.5));
+            for (int n = 1; n < 300; n++)
+                Assert.IsTrue(LevelTags.Of(n) == LevelTag.Normal || LevelTags.Of(n + 1) == LevelTag.Normal, "no easier level between " + n + " and " + (n + 1));
+        }
+
+        [Test]
+        public void EveryDealOfALevelHasTheSameFormButOtherCards()
+        {
+            foreach (int n in new[] { 1, 3, 12, 25, 90, 150, 300 })
+            {
+                var form = LevelGenerator.FormFor(n);
+                var seen = new System.Collections.Generic.HashSet<string>();
+                for (int d = 0; d < Level.DealCount; d++)
+                {
+                    var deal = LevelGenerator.Generate(n, LevelParams.ForLevel(n), LevelGenerator.DealSeed(n, d));
+                    Assert.AreEqual(form.Cells, deal.Cells, "Level " + n);
+                    Assert.IsTrue(seen.Add(LevelCodec.Encode(new[] { deal }).deals[0].cards), "Level " + n + ": two equal deals");
+                }
+            }
+        }
+
+        [Test]
+        public void NoMoveCanLoseATutorialLevel()
+        {
+            for (int n = 1; n <= 3; n++)
+                for (int d = 0; d < 20; d++)
+                    Assert.IsTrue(NeverLosesCheck.Passes(LevelGenerator.Generate(n, LevelParams.ForLevel(n), LevelGenerator.DealSeed(n, d))), "Level " + n + ", deal " + d);
+            Assert.AreEqual(0, LevelGenerator.Generate(1).Stock.Count);
+            Assert.AreEqual(0, LevelGenerator.Generate(2).Stock.Count);
         }
 
         [Test]

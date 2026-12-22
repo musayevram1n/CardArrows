@@ -1,0 +1,14 @@
+{
+    "name": "CardArrows.Balance",
+    "rootNamespace": "CardArrows.Balance",
+    "references": ["CardArrows.Core", "CardArrows.Generation"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": true
+}

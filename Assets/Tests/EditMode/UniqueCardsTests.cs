@@ -41,21 +41,18 @@ namespace CardArrows.Tests
         }
 
         [Test]
-        public void FairStockNeverCreatesADuplicate()
+        public void ACardIsNeverShownWhileTheSameCardIsVisible()
         {
-            // A careless player: draws whenever possible before taking anything, then takes the first takeable card.
-            // Every card that ever appears (board, table, each draw) must be unique.
-            for (int n = 1; n <= 120; n++)
+            // A careless player: draws whenever possible before taking anything, or takes the first card that fits.
+            // Repeats are allowed only for cards that were taken, and only when nothing else fits (GDD 2.9): very rare.
+            int draws = 0, repeats = 0;
+            for (int n = 4; n <= 300; n++)
             {
-                var level = LevelGenerator.Generate(n);
-                var g = level.CreateState();
-                var seen = new HashSet<int>();
-                for (int y = 0; y < g.Board.Rows; y++)
-                    for (int x = 0; x < g.Board.Cols; x++)
-                        if (g.Board.Has(x, y)) seen.Add(g.Board.Get(x, y).Rank * 4 + g.Board.Get(x, y).Suit);
-                seen.Add(g.Top.Rank * 4 + g.Top.Suit);
+                var g = LevelGenerator.Generate(n).CreateState();
+                var seen = new HashSet<int> { g.Top.Id };
+                foreach (int id in OnBoard(g)) seen.Add(id);
                 bool drawFirst = n % 2 == 0;
-                for (int guard = 0; guard < 300 && g.Status == GameStatus.Playing; guard++)
+                while (g.Status == GameStatus.Playing)
                 {
                     bool took = false;
                     if (!(drawFirst && g.StockCount > 0))
@@ -63,27 +60,24 @@ namespace CardArrows.Tests
                             for (int x = 0; x < g.Board.Cols && !took; x++)
                                 if (g.CanTake(x, y)) { g.TryTake(x, y); took = true; }
                     if (took) continue;
-                    if (!g.DrawFromStock()) break;
-                    Assert.IsTrue(seen.Add(g.Top.Rank * 4 + g.Top.Suit),
-                        "Level " + n + ": draw " + g.StockIndex + " duplicates " + Theme(g.Top.Rank, g.Top.Suit));
+                    int before = g.Top.Id;
+                    g.DrawFromStock();
+                    draws++;
+                    Assert.AreNotEqual(before, g.Top.Id, "Level " + n + ": the table card came again");
+                    CollectionAssert.DoesNotContain(OnBoard(g), g.Top.Id, "Level " + n + ": the card is still on the board");
+                    if (!seen.Add(g.Top.Id)) repeats++;
                 }
             }
+            Assert.Less(repeats, draws * 0.01, repeats + " repeated cards in " + draws + " draws");
         }
 
-        [Test]
-        public void ReplacementTakesAFreeSuit()
+        static List<int> OnBoard(GameState g)
         {
-            // Board: 9 of spades and 8 of spades (both clear). 8 of hearts/diamonds and all four 10s are in the stock.
-            var b = new Board(4, 4);
-            b.Set(0, 0, new Card(9, 0, Direction.Up));
-            b.Set(3, 3, new Card(8, 0, Direction.Down));   // last row, points down: clear
-            var stock = new List<FaceCard> { new FaceCard(2, 3), new FaceCard(8, 1), new FaceCard(8, 2), new FaceCard(10, 0), new FaceCard(10, 1), new FaceCard(10, 2), new FaceCard(10, 3) };
-            var g = new GameState(b, new FaceCard(4, 3), stock, GameState.StartLives, new FairStock(false, 1));
-            Assert.IsTrue(g.DrawFromStock());   // 2 cards on board -> must fit
-            // Fits 9 -> 8 or 10, fits 8 -> 7 or 9. All 10s are used; of the 8s only clubs is free.
-            Assert.IsTrue(g.AnyMove());
-            Assert.IsFalse(g.Top.Rank == 10, "all 10s are already in the level");
-            if (g.Top.Rank == 8) Assert.AreEqual(3, g.Top.Suit);
+            var ids = new List<int>();
+            for (int y = 0; y < g.Board.Rows; y++)
+                for (int x = 0; x < g.Board.Cols; x++)
+                    if (g.Board.Has(x, y)) ids.Add(new FaceCard(g.Board.Get(x, y).Rank, g.Board.Get(x, y).Suit).Id);
+            return ids;
         }
     }
 }

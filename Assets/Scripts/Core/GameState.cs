@@ -33,15 +33,28 @@ namespace CardArrows.Core
         public GameStatus Status { get; private set; }
         public LoseReason LoseReason { get; private set; }
 
-        readonly List<FaceCard> _stock;
-        int _stockIndex;
-        // Cards of the level at the start (board + table card), never changed: used to keep every card unique.
-        readonly List<FaceCard> _startCards;
-        // The card actually shown for each stock position already drawn (differs from _stock when the fair stock helped).
-        readonly FaceCard[] _drawn;
-        public int StockCount { get { return _stock.Count - _stockIndex; } }
+        // The start position never changes; all copies of a state share it.
+        readonly BoardIndex _index;
+        readonly FaceCard _startTop;
+        readonly uint _luckSeed;
+        readonly LuckProfile _profile;
+        List<FaceCard> _stock;
+        HiddenLuck _luck;
+        DeckState _deck;
+        public int StockCount { get { return _stock.Count - _deck.DrawCount; } }
         /// <summary>How many stock cards were already drawn.</summary>
-        public int StockIndex { get { return _stockIndex; } }
+        public int DrawCount { get { return _deck.DrawCount; } }
+
+        /// <summary>Position as the solver and the balance bot see it.</summary>
+        public BoardIndex Index { get { return _index; } }
+        public HiddenLuck Luck { get { return _luck; } }
+        public DeckState Deck { get { return _deck; } }
+        /// <summary>Rank of the table card, 0 for a joker.</summary>
+        public int TopRank { get { return Top.IsJoker ? 0 : Top.Rank; } }
+
+        /// <summary>Level 3: the stock can be drawn only while no card can be taken, so no draw can spoil the level.</summary>
+        public bool DrawOnlyWhenStuck { get; set; }
+        public bool CanDraw { get { return Status == GameStatus.Playing && StockCount > 0 && !(DrawOnlyWhenStuck && AnyMove()); } }
 
         /// <summary>Set by the last Blocked move: the card that blocks the path.</summary>
         public int LastBlockerX { get; private set; }
@@ -52,7 +65,7 @@ namespace CardArrows.Core
         {
             public Board Board;
             public FaceCard Top;
-            public int StockIndex;
+            public DeckState Deck;
             public int TakeX, TakeY;   // -1 when the move was not a take
         }
         readonly Stack<Snapshot> _history = new Stack<Snapshot>();
@@ -61,20 +74,17 @@ namespace CardArrows.Core
         /// <summary>Tutorial levels: a blocked tap is shown as a mistake but costs no life (so no star is lost).</summary>
         public bool ForgiveBlocked { get; set; }
 
-        /// <summary>Optional fair-stock rule; null = the stock is drawn exactly as generated.</summary>
-        public FairStock Fair { get; private set; }
-
-        public GameState(Board board, FaceCard top, IEnumerable<FaceCard> stock, int lives = StartLives, FairStock fair = null)
+        /// <param name="profile">Hidden luck of this deal (GDD 2.9); null = the stock is drawn exactly as dealt.</param>
+        public GameState(Board board, FaceCard top, IEnumerable<FaceCard> stock, int lives = StartLives, LuckProfile profile = null, uint luckSeed = 0)
         {
-            Fair = fair;
             Board = board.Clone();
             Top = top;
+            _index = new BoardIndex(board);
+            _startTop = top;
+            _profile = profile ?? LuckProfile.None;
+            _luckSeed = luckSeed;
             _stock = new List<FaceCard>(stock);
-            _drawn = new FaceCard[_stock.Count];
-            _startCards = new List<FaceCard> { top };
-            for (int y = 0; y < board.Rows; y++)
-                for (int x = 0; x < board.Cols; x++)
-                    if (board.Has(x, y)) _startCards.Add(new FaceCard(board.Get(x, y).Rank, board.Get(x, y).Suit));
+            _luck = new HiddenLuck(_index, _startTop, _stock, _luckSeed, _profile);
             Lives = lives;
             Status = GameStatus.Playing;
             UpdateStatus();
@@ -82,61 +92,32 @@ namespace CardArrows.Core
 
         GameState(GameState o)
         {
-            Fair = o.Fair;
+            _index = o._index;
+            _startTop = o._startTop;
+            _profile = o._profile;
+            _luckSeed = o._luckSeed;
+            _luck = o._luck;
+            _deck = o._deck;
+            DrawOnlyWhenStuck = o.DrawOnlyWhenStuck;
             ForgiveBlocked = o.ForgiveBlocked;
             HasProgress = o.HasProgress;
             Board = o.Board.Clone();
             Top = o.Top;
-            _stock = o._stock;          // never modified, safe to share
-            _startCards = o._startCards;
-            _drawn = (FaceCard[])o._drawn.Clone();
-            _stockIndex = o._stockIndex;
+            _stock = o._stock;          // never modified (only replaced), safe to share
             Lives = o.Lives;
             Status = o.Status;
             LoseReason = o.LoseReason;
-        }
-
-        /// <summary>
-        /// True if the card (rank, suit) already belongs to the level, seen from a draw at stock position drawIndex:
-        /// start board, start table card, stock cards still to come after it, and the cards really shown by earlier draws.
-        /// Draws later than the current position are taken as generated (the solver uses this for planning).
-        /// </summary>
-        public bool IsCardUsed(int rank, int suit, int drawIndex)
-        {
-            foreach (var c in _startCards) if (c.Rank == rank && c.Suit == suit && !c.IsJoker) return true;
-            for (int k = 0; k < _stock.Count; k++)
-            {
-                if (k == drawIndex) continue;
-                var c = k < drawIndex && k < _stockIndex ? _drawn[k] : _stock[k];
-                if (c.Rank == rank && c.Suit == suit) return true;
-            }
-            return false;
-        }
-
-        public int[] StockSuits()
-        {
-            var r = new int[_stock.Count];
-            for (int i = 0; i < r.Length; i++) r[i] = _stock[i].Suit;
-            return r;
         }
 
         /// <summary>Number of legal moves now: takeable cards, plus one if the stock can be drawn.</summary>
         public int LegalMoveCount()
         {
             if (Status != GameStatus.Playing) return 0;
-            int n = _stockIndex < _stock.Count ? 1 : 0;
+            int n = CanDraw ? 1 : 0;
             for (int y = 0; y < Board.Rows; y++)
                 for (int x = 0; x < Board.Cols; x++)
                     if (CanTake(x, y)) n++;
             return n;
-        }
-
-        /// <summary>Ranks of the whole stock in draw order (already drawn ones included; see StockIndex).</summary>
-        public int[] StockRanks()
-        {
-            var r = new int[_stock.Count];
-            for (int i = 0; i < r.Length; i++) r[i] = _stock[i].Rank;
-            return r;
         }
 
         /// <summary>Copy without undo history.</summary>
@@ -190,13 +171,10 @@ namespace CardArrows.Core
         /// <summary>Flips the next stock card onto the foundation. False if stock is empty or game is over.</summary>
         public bool DrawFromStock()
         {
-            if (Status != GameStatus.Playing || StockCount == 0) return false;
+            if (!CanDraw) return false;
             Push(-1, -1);
             HasProgress = true;
-            var natural = _stock[_stockIndex];
-            Top = Fair != null ? Fair.Choose(this, natural) : natural;   // decided before the index moves
-            _drawn[_stockIndex] = Top;
-            _stockIndex++;
+            Top = FaceCard.FromId(_luck.Draw(ref _deck, Board.Mask, TopRank));
             UpdateStatus();
             return true;
         }
@@ -223,7 +201,7 @@ namespace CardArrows.Core
             var s = _history.Pop();
             Board = s.Board.Clone();
             Top = s.Top;
-            _stockIndex = s.StockIndex;
+            _deck = s.Deck;
             x = s.TakeX; y = s.TakeY;
             UpdateStatus();
             return true;
@@ -242,7 +220,7 @@ namespace CardArrows.Core
 
         void Push(int takeX, int takeY)
         {
-            _history.Push(new Snapshot { Board = Board.Clone(), Top = Top, StockIndex = _stockIndex, TakeX = takeX, TakeY = takeY });
+            _history.Push(new Snapshot { Board = Board.Clone(), Top = Top, Deck = _deck, TakeX = takeX, TakeY = takeY });
         }
 
         void UpdateStatus()

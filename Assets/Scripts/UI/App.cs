@@ -13,6 +13,7 @@ namespace CardArrows.UI
         public Progress Progress { get; private set; }
         public Boosters Boosters { get; private set; }
         public Settings Settings { get; private set; }
+        public Attempts Attempts { get; private set; }
 
         RectTransform _safeRoot;
         RectTransform _screenRoot;
@@ -33,6 +34,7 @@ namespace CardArrows.UI
             Progress = new Progress(save);
             Boosters = new Boosters(Progress);
             Settings = new Settings(save);
+            Attempts = new Attempts(save);
             Localization.Load(string.IsNullOrEmpty(Settings.Language) ? Localization.LanguageFromSystem() : Settings.Language);
             BuildEventSystem();
             BuildCanvas();

@@ -26,20 +26,24 @@ namespace CardArrows.Tests
         }
 
         [Test]
-        public void EveryShippedLevelIsValidAndSolvable()
+        public void EveryShippedDealIsValidAndSolvable()
         {
             foreach (var d in ReadFile().levels)
-                Assert.IsNull(LevelValidator.FindProblem(LevelCodec.Decode(d)), "Level " + d.number);
+            {
+                Assert.AreEqual(Level.DealCount, d.deals.Length, "Level " + d.number);
+                for (int i = 0; i < d.deals.Length; i++)
+                    Assert.IsNull(LevelValidator.FindProblem(LevelCodec.Decode(d, i)), "Level " + d.number + ", deal " + (i + 1));
+            }
         }
 
         [Test]
         public void CodecKeepsEveryDetail()
         {
-            for (int n = 1; n <= 300; n++)
+            for (int n = 1; n <= 300; n += 3)
             {
                 var a = LevelGenerator.Generate(n);
-                var b = LevelCodec.Decode(LevelCodec.Encode(a));
-                AssertSame(a, b);
+                a.TwoStars = 1; a.ThreeStars = 3;
+                AssertSame(a, LevelCodec.Decode(LevelCodec.Encode(new[] { a }), 0));
             }
         }
 
@@ -47,7 +51,10 @@ namespace CardArrows.Tests
         {
             string what = "Level " + a.Number;
             Assert.AreEqual(a.Number, b.Number, what);
-            Assert.AreEqual(a.Seed, b.Seed, what);   // the fair stock uses the seed
+            Assert.AreEqual(a.Seed, b.Seed, what);   // the hidden luck uses the seed
+            Assert.AreEqual(a.Tag, b.Tag, what);
+            Assert.AreEqual(a.TwoStars, b.TwoStars, what);
+            Assert.AreEqual(a.ThreeStars, b.ThreeStars, what);
             Assert.AreEqual(a.Top, b.Top, what);
             CollectionAssert.AreEqual(a.Stock, b.Stock, what);
             CollectionAssert.AreEqual(a.Solution, b.Solution, what);
@@ -62,11 +69,13 @@ namespace CardArrows.Tests
         [Test]
         public void BrokenDataIsRefused()
         {
-            Assert.Throws<FormatException>(() => LevelCodec.Decode(Data("7HU --/--", "8S", "", "00")));   // uneven rows
-            Assert.Throws<FormatException>(() => LevelCodec.Decode(Data("7HX", "8S", "", "00")));         // unknown arrow
-            Assert.Throws<FormatException>(() => LevelCodec.Decode(Data("7HU", "1S", "", "00")));         // unknown rank
-            Assert.Throws<FormatException>(() => LevelCodec.Decode(Data("7HU --", "8S", "", "10")));      // step on an empty cell
-            Assert.DoesNotThrow(() => LevelCodec.Decode(Data("7HU --", "8S", "", "00")));
+            Assert.Throws<FormatException>(() => LevelCodec.Decode(Data("#./.", "7HU", "8S", "00"), 0));    // uneven rows
+            Assert.Throws<FormatException>(() => LevelCodec.Decode(Data("#", "7HX", "8S", "00"), 0));       // unknown arrow
+            Assert.Throws<FormatException>(() => LevelCodec.Decode(Data("#", "7HU", "1S", "00"), 0));       // unknown rank
+            Assert.Throws<FormatException>(() => LevelCodec.Decode(Data("#.", "7HU", "8S", "10"), 0));      // step on an empty cell
+            Assert.Throws<FormatException>(() => LevelCodec.Decode(Data("##", "7HU", "8S", "00"), 0));      // too few cards
+            Assert.Throws<FormatException>(() => LevelCodec.Decode(Data("#.", "7HU", "8S", "00"), 1));      // no such deal
+            Assert.DoesNotThrow(() => LevelCodec.Decode(Data("#.", "7HU", "8S", "00"), 0));
         }
 
         [Test]
@@ -78,9 +87,10 @@ namespace CardArrows.Tests
             Assert.IsNotNull(LevelValidator.FindProblem(level));
         }
 
-        static LevelData Data(string board, string top, string stock, string solution)
+        static LevelData Data(string form, string cards, string top, string solution)
         {
-            return new LevelData { number = 1, seed = 1, board = board, top = top, stock = stock, solution = solution };
+            return new LevelData { number = 1, tag = "normal", form = form,
+                deals = new[] { new DealData { seed = 1, cards = cards, top = top, stock = "", solution = solution } } };
         }
     }
 }

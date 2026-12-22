@@ -38,6 +38,12 @@ namespace CardArrows.Tests
         /// <summary>Clicks a button found by path under the current screen.</summary>
         protected static void Click(Transform root, string path) { root.Find(path).GetComponent<Button>().onClick.Invoke(); }
 
+        protected void Tap(int x, int y)
+        {
+            foreach (var v in Game.TappableCards())
+                if (v.X == x && v.Y == y) { v.Rect.GetComponent<Button>().onClick.Invoke(); return; }
+        }
+
         protected static Rect WorldRect(RectTransform rt)
         {
             var c = new Vector3[4];

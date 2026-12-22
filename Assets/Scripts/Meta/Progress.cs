@@ -1,4 +1,5 @@
 using System;
+using CardArrows.Core;
 
 namespace CardArrows.Meta
 {
@@ -49,11 +50,11 @@ namespace CardArrows.Meta
         {
             stars = Math.Max(1, Math.Min(3, stars));
             int old = GetStars(level);
-            bool hard = Economy.IsHardLevel(level);
+            var tag = LevelTags.Of(level);
             var r = new WinReward { FirstWin = old == 0 };
 
-            if (old == 0) r.Coins = Economy.WinCoins(stars, hard);
-            else if (stars > old) r.Coins = Economy.WinCoins(stars, hard) - Economy.WinCoins(old, hard);
+            if (old == 0) r.Coins = Economy.WinCoins(stars, tag);
+            else if (stars > old) r.Coins = Economy.WinCoins(stars, tag) - Economy.WinCoins(old, tag);
 
             if (r.FirstWin && level % Economy.LevelsPerCity == 0)
             {

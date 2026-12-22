@@ -1,3 +1,4 @@
+using CardArrows.Core;
 using CardArrows.Meta;
 using UnityEngine;
 using UnityEngine.UI;
@@ -55,7 +56,7 @@ namespace CardArrows.UI
         {
             var progress = _app.Progress;
             bool unlocked = progress.IsUnlocked(level);
-            bool hard = Economy.IsHardLevel(level);
+            bool hard = LevelTags.Of(level) != LevelTag.Normal;
             bool current = level == progress.HighestUnlocked;
 
             var circle = UiFactory.IconImage(cell, "Circle", new Vector2(0.12f, 0.28f), new Vector2(0.88f, 0.98f), Icon.Circle,

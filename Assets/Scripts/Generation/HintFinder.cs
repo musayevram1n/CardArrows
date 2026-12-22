@@ -32,7 +32,7 @@ namespace CardArrows.Generation
             first = default(SolutionStep);
             if (state.Status != GameStatus.Playing) return false;
             var g = state.Clone();
-            int drawsToSkip = state.StockIndex;
+            int drawsToSkip = state.DrawCount;
             bool haveFirst = false;
             foreach (var s in level.Solution)
             {

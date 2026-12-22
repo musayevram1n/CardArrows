@@ -11,64 +11,96 @@ namespace CardArrows.Generation
         const string Ranks = "A23456789TJQK";
         const string Suits = "SHDC";     // same order as Card.Suit
         const string Arrows = "URDL";    // same order as Direction
-        const string Empty = "--";
+        const char Filled = '#', Empty = '.';
 
-        public static LevelData Encode(Level level)
+        /// <summary>All deals of one level; they must share the form.</summary>
+        public static LevelData Encode(IList<Level> deals)
         {
-            var b = level.Board;
-            var board = new StringBuilder();
+            var first = deals[0];
+            var data = new LevelData
+            {
+                number = first.Number,
+                tag = first.Tag.ToString().ToLowerInvariant(),
+                form = Form(first.Board),
+                deals = new DealData[deals.Count]
+            };
+            for (int i = 0; i < deals.Count; i++)
+            {
+                if (deals[i].Number != first.Number || deals[i].Tag != first.Tag || Form(deals[i].Board) != data.form)
+                    throw new ArgumentException("Level " + first.Number + ": deal " + (i + 1) + " has another form.");
+                data.deals[i] = EncodeDeal(deals[i]);
+            }
+            return data;
+        }
+
+        static string Form(Board b)
+        {
+            var s = new StringBuilder();
             for (int y = 0; y < b.Rows; y++)
             {
-                if (y > 0) board.Append('/');
-                for (int x = 0; x < b.Cols; x++)
-                {
-                    if (x > 0) board.Append(' ');
-                    if (!b.Has(x, y)) { board.Append(Empty); continue; }
-                    var c = b.Get(x, y);
-                    board.Append(Face(c.Rank, c.Suit)).Append(Arrows[(int)c.Arrow]);
-                }
+                if (y > 0) s.Append('/');
+                for (int x = 0; x < b.Cols; x++) s.Append(b.Has(x, y) ? Filled : Empty);
             }
+            return s.ToString();
+        }
 
+        static DealData EncodeDeal(Level level)
+        {
+            var b = level.Board;
+            var cards = new List<string>();
+            for (int y = 0; y < b.Rows; y++)
+                for (int x = 0; x < b.Cols; x++)
+                    if (b.Has(x, y)) { var c = b.Get(x, y); cards.Add(Face(c.Rank, c.Suit) + Arrows[(int)c.Arrow]); }
             var stock = new List<string>();
             foreach (var c in level.Stock) stock.Add(Face(c.Rank, c.Suit));
             var solution = new List<string>();
             foreach (var s in level.Solution) solution.Add(s.IsDraw ? "D" : "" + (char)('0' + s.X) + (char)('0' + s.Y));
-
-            return new LevelData
+            return new DealData
             {
-                number = level.Number,
                 seed = level.Seed,
-                board = board.ToString(),
+                cards = string.Join(" ", cards),
                 top = Face(level.Top.Rank, level.Top.Suit),
                 stock = string.Join(" ", stock),
-                solution = string.Join(" ", solution)
+                solution = string.Join(" ", solution),
+                stars2 = level.TwoStars,
+                stars3 = level.ThreeStars
             };
         }
 
-        public static Level Decode(LevelData d)
+        /// <summary>Deal number deal (0-based) of a level.</summary>
+        public static Level Decode(LevelData d, int deal)
         {
-            var rows = (d.board ?? "").Split('/');
-            int cols = rows[0].Split(' ').Length;
+            if (d.deals == null || deal < 0 || deal >= d.deals.Length) throw Bad(d, "deal number " + (deal + 1));
+            var data = d.deals[deal];
+            LevelTag tag;
+            if (!Enum.TryParse(d.tag, true, out tag)) throw Bad(d, "tag '" + d.tag + "'");
+
+            var rows = (d.form ?? "").Split('/');
+            int cols = rows[0].Length;
             var board = new Board(cols, rows.Length);
+            var cards = Tokens(data.cards);
+            int next = 0;
             for (int y = 0; y < rows.Length; y++)
             {
-                var cells = rows[y].Split(' ');
-                if (cells.Length != cols) throw Bad(d, "row " + y + " has " + cells.Length + " cells, expected " + cols);
+                if (rows[y].Length != cols) throw Bad(d, "row " + y + " has " + rows[y].Length + " cells, expected " + cols);
                 for (int x = 0; x < cols; x++)
                 {
-                    string t = cells[x];
-                    if (t == Empty) continue;
+                    if (rows[y][x] == Empty) continue;
+                    if (rows[y][x] != Filled) throw Bad(d, "form letter '" + rows[y][x] + "'");
+                    if (next == cards.Length) throw Bad(d, "number of cards in deal " + (deal + 1));
+                    string t = cards[next++];
                     if (t.Length != 3) throw Bad(d, "card '" + t + "'");
                     var f = ParseFace(d, t.Substring(0, 2));
                     board.Set(x, y, new Card(f.Rank, f.Suit, (Direction)IndexIn(d, Arrows, t[2])));
                 }
             }
+            if (next != cards.Length) throw Bad(d, "number of cards in deal " + (deal + 1));
 
             var stock = new List<FaceCard>();
-            foreach (var t in Tokens(d.stock)) stock.Add(ParseFace(d, t));
+            foreach (var t in Tokens(data.stock)) stock.Add(ParseFace(d, t));
 
             var solution = new List<SolutionStep>();
-            foreach (var t in Tokens(d.solution))
+            foreach (var t in Tokens(data.solution))
             {
                 if (t == "D") { solution.Add(SolutionStep.Draw()); continue; }
                 if (t.Length != 2 || !board.Has(t[0] - '0', t[1] - '0')) throw Bad(d, "solution step '" + t + "'");
@@ -77,7 +109,8 @@ namespace CardArrows.Generation
 
             return new Level
             {
-                Number = d.number, Seed = d.seed, Board = board, Top = ParseFace(d, d.top), Stock = stock, Solution = solution
+                Number = d.number, Tag = tag, Seed = data.seed, Board = board, Top = ParseFace(d, data.top), Stock = stock,
+                Solution = solution, TwoStars = data.stars2, ThreeStars = data.stars3
             };
         }
 

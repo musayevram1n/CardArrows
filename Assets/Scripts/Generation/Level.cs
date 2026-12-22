@@ -14,29 +14,58 @@ namespace CardArrows.Generation
         public static SolutionStep Take(int x, int y) { return new SolutionStep(false, x, y); }
     }
 
-    /// <summary>A generated level: start position plus the planned solution that proves it is solvable.</summary>
-    public sealed class Level
+    /// <summary>
+    /// What never changes between attempts of a level (GDD 3.0): which cells hold cards, and the difficulty badge.
+    /// </summary>
+    public sealed class LevelForm
     {
         public int Number;
+        public int Cols;
+        public int Rows;
+        /// <summary>Bit y * Cols + x set = the cell holds a card.</summary>
+        public ulong Cells;
+        public LevelTag Tag;
+
+        public int CardCount { get { return Bits.Count(Cells); } }
+    }
+
+    /// <summary>
+    /// One deal of a level: ranks, suits, arrows and stock laid on the level's form,
+    /// plus the planned solution that proves it is solvable.
+    /// </summary>
+    public sealed class Level
+    {
+        /// <summary>Pre-made deals per level; every new attempt uses the next one.</summary>
+        public const int DealCount = 8;
+
+        public int Number;
+        public LevelTag Tag;
+        /// <summary>Seed of this deal; the hidden luck uses it too.</summary>
         public uint Seed;
         public Board Board;
         public FaceCard Top;
         public List<FaceCard> Stock;
         public List<SolutionStep> Solution;
+        /// <summary>Stock cards left that give 2 and 3 stars (GDD 2.6).</summary>
+        public int TwoStars, ThreeStars;
 
-        /// <summary>Every 5th level is hard (GDD 4.2); it gets the stricter fair-stock rule.</summary>
-        public bool IsHard { get { return Number % 5 == 0; } }
+        public ulong Cells { get { return Board.Mask; } }
 
-        /// <summary>Play state with the fair-stock rule on (GDD 2.2).</summary>
+        /// <summary>Levels 1-3 teach the rules (GDD 9): mistakes cost no life and no move can lose.</summary>
+        public bool IsTutorial { get { return Number >= 1 && Number <= LevelParams.LastTutorialLevel; } }
+
+        /// <summary>Play state with the hidden luck on (GDD 2.9).</summary>
         public GameState CreateState()
         {
-            return new GameState(Board, Top, Stock, GameState.StartLives, new FairStock(IsHard, Seed)) { ForgiveBlocked = IsTutorial };
+            var luck = IsTutorial ? LuckProfile.Tutorial : LuckProfile.For(Seed, Tag);
+            return new GameState(Board, Top, Stock, GameState.StartLives, luck, Seed)
+            {
+                ForgiveBlocked = IsTutorial,
+                DrawOnlyWhenStuck = IsTutorial
+            };
         }
 
-        /// <summary>Levels 1-3 teach the rules (GDD 9): mistakes cost no life there.</summary>
-        public bool IsTutorial { get { return Number >= 1 && Number <= 3; } }
-
-        /// <summary>Play state with the stock exactly as generated (for tests and tools).</summary>
+        /// <summary>Play state with the stock exactly as dealt (for tests and tools).</summary>
         public GameState CreateRawState() { return new GameState(Board, Top, Stock); }
     }
 }

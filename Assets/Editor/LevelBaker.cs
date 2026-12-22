@@ -2,7 +2,7 @@
 using System;
 using System.IO;
 using System.Text;
-using CardArrows.Generation;
+using CardArrows.Balance;
 using CardArrows.Meta;
 using CardArrows.UI;
 using UnityEditor;
@@ -11,9 +11,9 @@ using UnityEngine;
 namespace CardArrows.EditorTools
 {
     /// <summary>
-    /// Creates all levels, checks each one and writes Assets/Resources/levels.json (GDD 3.3).
-    /// Run it again after any change to the generator or to LevelParams; otherwise the game keeps the old levels.
-    /// Batch mode: -executeMethod CardArrows.EditorTools.LevelBaker.Bake
+    /// Balances all levels with the bots (8 deals each), checks them and writes Assets/Resources/levels.json (GDD 3.3).
+    /// Run it again after any change to the generator, the hidden luck or the bots; otherwise the game keeps the old levels.
+    /// It takes 10-30 minutes. Batch mode: -executeMethod CardArrows.EditorTools.LevelBaker.Bake
     /// </summary>
     public static class LevelBaker
     {
@@ -22,23 +22,12 @@ namespace CardArrows.EditorTools
         [MenuItem("CardArrows/Bake levels.json")]
         public static void Bake()
         {
-            int total = Cities.TotalLevels;
-            var sb = new StringBuilder();
-            sb.Append("{\"version\":").Append(LevelFile.CurrentVersion).Append(",\"levels\":[\n");
-            for (int n = 1; n <= total; n++)
-            {
-                var data = LevelCodec.Encode(LevelGenerator.Generate(n));
-                // Check what the game will really read, not the object in memory.
-                string problem = LevelValidator.FindProblem(LevelCodec.Decode(data));
-                if (problem != null) throw new InvalidOperationException("Level " + n + ": " + problem + ". levels.json was not changed.");
-                sb.Append(JsonUtility.ToJson(data)).Append(n < total ? ",\n" : "\n");   // one level per line: readable diffs
-            }
-            sb.Append("]}\n");
-
-            File.WriteAllText(AssetPath, sb.ToString(), new UTF8Encoding(false));
+            // One core stays free, so the computer remains usable.
+            var levels = Baker.BakeAll(Cities.TotalLevels, Math.Max(1, Environment.ProcessorCount - 1));
+            File.WriteAllText(AssetPath, Baker.ToJson(levels), new UTF8Encoding(false));
             AssetDatabase.ImportAsset(AssetPath);
             LevelLibrary.Reload();
-            Debug.Log("[CardArrows] Baked " + total + " levels into " + AssetPath + ".");
+            Debug.Log("[CardArrows] Baked " + levels.Length + " levels into " + AssetPath + ".");
         }
     }
 }

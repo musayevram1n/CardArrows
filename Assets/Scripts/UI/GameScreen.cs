@@ -16,6 +16,7 @@ namespace CardArrows.UI
         Level _level;
         GameState _state;
         bool _finished;
+        bool _attemptStarted;   // the first move was made
 
         RectTransform _root, _boardArea;
         RectTransform _flightLayer;   // flying cards: above the board and the table card, below texts and buttons
@@ -60,7 +61,8 @@ namespace CardArrows.UI
         public void Build(RectTransform root)
         {
             _root = root;
-            _level = LevelLibrary.Get(_levelNumber);
+            _level = LevelLibrary.Get(_levelNumber, _app.Attempts.NextDeal(_levelNumber, Level.DealCount));
+            _attemptStarted = false;
             _state = _level.CreateState();
 
             BuildTopBar();
@@ -150,6 +152,10 @@ namespace CardArrows.UI
             _stockButton = UiFactory.TextButton(_root, "Stock", Vector2.zero, Vector2.zero, "", 44, Theme.ButtonBlue, Color.white);
             UiFactory.Place((RectTransform)_stockButton.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(120, UiFactory.Edge + 13), new Vector2(300, 150));
             _stockButton.onClick.AddListener(OnStockClicked);
+            if (_level.Stock.Count > 0) return;
+            // Levels 1-2: nothing to draw, so the table card stands alone in the middle.
+            _stockButton.gameObject.SetActive(false);
+            _topCard.anchoredPosition = new Vector2(0, _topCard.anchoredPosition.y);
         }
 
         void BuildPointer()
@@ -219,6 +225,17 @@ namespace CardArrows.UI
                     _app.StartCoroutine(Anim.Shake(view.Rect));
                     break;
             }
+            AfterMove();
+        }
+
+        /// <summary>After every move. The first one uses up this deal: the next attempt gets the next one.</summary>
+        void AfterMove()
+        {
+            if (!_attemptStarted && _state.HasProgress)
+            {
+                _attemptStarted = true;
+                _app.Attempts.Start(_levelNumber, Level.DealCount);
+            }
             Refresh();
             CheckEnd();
             UpdateTutorialPointer();
@@ -235,9 +252,7 @@ namespace CardArrows.UI
                 SetMessage(DefaultMessage());
                 _app.StartCoroutine(Anim.Pop(_topCard));
             }
-            Refresh();
-            CheckEnd();
-            UpdateTutorialPointer();
+            AfterMove();
         }
 
         void OnBooster(BoosterType t)
@@ -358,12 +373,12 @@ namespace CardArrows.UI
 
             for (int i = 0; i < _hearts.Length; i++) _hearts[i].color = i < _state.Lives ? Theme.HeartOn : Theme.HeartOff;
 
-            bool hard = Economy.IsHardLevel(_levelNumber);
+            bool hard = _level.Tag != LevelTag.Normal;
             _levelText.text = Localization.T("ui.level", _levelNumber) + (hard ? "  - " + Localization.T("ui.hard") : "");
             _levelText.color = hard ? new Color(1f, 0.55f, 0.5f) : Color.white;
 
             UiFactory.SetLabel(_stockButton, Localization.T("ui.draw", _state.StockCount));
-            _stockButton.interactable = _state.StockCount > 0 && _state.Status == GameStatus.Playing;
+            _stockButton.interactable = _state.CanDraw;
 
             foreach (var kv in _boosterButtons)
             {
@@ -403,6 +418,7 @@ namespace CardArrows.UI
         /// <summary>Table card on screen and in the rules (for tests).</summary>
         public FaceCard ShownTop { get { return _shownTop; } }
         public GameState State { get { return _state; } }
+        public Level Level { get { return _level; } }
 
         void RefreshCoins() { _coins.Set(_app.Progress.Coins); }
 

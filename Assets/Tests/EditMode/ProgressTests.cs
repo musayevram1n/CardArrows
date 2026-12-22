@@ -1,3 +1,4 @@
+using CardArrows.Core;
 using CardArrows.Meta;
 using NUnit.Framework;
 
@@ -31,11 +32,14 @@ namespace CardArrows.Tests
         }
 
         [Test]
-        public void HardLevelPaysDouble()
+        public void HardLevelsPayDoubleAndExtremeOnesTriple()
         {
-            Assert.AreEqual(50, Economy.WinCoins(3, true));
-            Assert.AreEqual(20, Economy.WinCoins(2, false));
-            Assert.AreEqual(30, Fresh().RecordWin(5, 1).Coins);
+            Assert.AreEqual(50, Economy.WinCoins(3, LevelTag.Hard));
+            Assert.AreEqual(20, Economy.WinCoins(2, LevelTag.Normal));
+            Assert.AreEqual(75, Economy.WinCoins(3, LevelTag.Extreme));
+            Assert.AreEqual(15, Fresh().RecordWin(5, 1).Coins);
+            Assert.AreEqual(30, Fresh().RecordWin(15, 1).Coins);
+            Assert.AreEqual(45, Fresh().RecordWin(25, 1).Coins);
         }
 
         [Test]
@@ -64,7 +68,7 @@ namespace CardArrows.Tests
             var p = Fresh();
             var r = p.RecordWin(20, 3);
             Assert.IsTrue(r.CityCompleted);
-            Assert.AreEqual(Economy.WinCoins(3, true) + Economy.CityCompleteBonus, r.Coins);
+            Assert.AreEqual(Economy.WinCoins(3, LevelTag.Hard) + Economy.CityCompleteBonus, r.Coins);
             Assert.IsFalse(p.RecordWin(20, 3).CityCompleted);
         }
 

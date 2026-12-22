@@ -18,21 +18,22 @@ namespace CardArrows.UI
         /// <summary>Number of pre-made levels.</summary>
         public static int Count { get { EnsureLoaded(); return _levels.Count; } }
 
-        public static Level Get(int number)
+        /// <param name="deal">0-based, below Level.DealCount.</param>
+        public static Level Get(int number, int deal)
         {
             Level level;
-            if (TryGetBaked(number, out level)) return level;
-            Debug.LogWarning("[CardArrows] Level " + number + " is not in levels.json; generating it.");
-            return LevelGenerator.Generate(number);
+            if (TryGetBaked(number, deal, out level)) return level;
+            Debug.LogWarning("[CardArrows] Level " + number + ", deal " + (deal + 1) + " is not in levels.json; generating it.");
+            return LevelGenerator.Generate(number, LevelParams.ForLevel(number), LevelGenerator.DealSeed(number, deal));
         }
 
-        public static bool TryGetBaked(int number, out Level level)
+        public static bool TryGetBaked(int number, int deal, out Level level)
         {
             EnsureLoaded();
             level = null;
             LevelData data;
             if (!_levels.TryGetValue(number, out data)) return false;
-            try { level = LevelCodec.Decode(data); return true; }
+            try { level = LevelCodec.Decode(data, deal); return true; }
             catch (FormatException e) { Debug.LogError("[CardArrows] " + e.Message); return false; }
         }
 

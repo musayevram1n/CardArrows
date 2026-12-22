@@ -15,9 +15,12 @@ namespace CardArrows.Tests
             Assert.AreEqual(Cities.TotalLevels, LevelLibrary.Count);
             for (int n = 1; n <= Cities.TotalLevels; n++)
             {
-                Level level;
-                Assert.IsTrue(LevelLibrary.TryGetBaked(n, out level), "Level " + n);
-                Assert.AreEqual(n, level.Number);
+                for (int d = 0; d < Level.DealCount; d++)
+                {
+                    Level level;
+                    Assert.IsTrue(LevelLibrary.TryGetBaked(n, d, out level), "Level " + n + ", deal " + (d + 1));
+                    Assert.AreEqual(n, level.Number);
+                }
             }
         }
     }
