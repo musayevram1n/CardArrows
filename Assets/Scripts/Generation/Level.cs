@@ -54,6 +54,21 @@ namespace CardArrows.Generation
         /// <summary>Levels 1-3 teach the rules (GDD 9): mistakes cost no life and no move can lose.</summary>
         public bool IsTutorial { get { return Number >= 1 && Number <= LevelParams.LastTutorialLevel; } }
 
+        /// <summary>
+        /// Stars of a finished game (GDD 2.6): 0 if not won, otherwise 1-3 by the stock cards left.
+        /// Bonus cards of an offer do not count. A level without a stock always gives 3.
+        /// </summary>
+        public int Stars(GameState g)
+        {
+            if (g.Status != GameStatus.Won) return 0;
+            if (Stock.Count == 0) return 3;
+            int left = StockLeft(g);
+            return left >= ThreeStars ? 3 : left >= TwoStars ? 2 : 1;
+        }
+
+        /// <summary>Stock cards left that count for the stars.</summary>
+        public static int StockLeft(GameState g) { return System.Math.Max(0, g.StockCount - g.BonusCards); }
+
         /// <summary>Play state with the hidden luck on (GDD 2.9).</summary>
         public GameState CreateState()
         {

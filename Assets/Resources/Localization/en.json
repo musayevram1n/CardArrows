@@ -275,6 +275,14 @@
     {
       "key": "tag.coins",
       "value": "Coins ×{0}"
+    },
+    {
+      "key": "win.stock_left",
+      "value": "Cards left in the stock: {0}"
+    },
+    {
+      "key": "win.three_stars",
+      "value": "3 stars: {0} or more"
     }
   ]
 }

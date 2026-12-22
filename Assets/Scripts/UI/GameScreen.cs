@@ -338,19 +338,29 @@ namespace CardArrows.UI
             HidePointer();
             if (_state.Status == GameStatus.Won)
             {
-                var reward = _app.Progress.RecordWin(_levelNumber, _state.Stars);
-                string text = reward.Coins > 0 ? Localization.T("win.coins", reward.Coins) : "";
+                var reward = _app.Progress.RecordWin(_levelNumber, _level.Stars(_state));
+                string text = StarsText();
+                if (reward.Coins > 0) text += "\n" + Localization.T("win.coins", reward.Coins);
                 if (reward.CityCompleted) text += "\n" + Localization.T("win.city");
                 RefreshCoins();
-                _app.StartCoroutine(ShowEndPanelLater(true, text));
+                _app.StartCoroutine(ShowEndPanelLater(true, text.TrimStart('\n')));
             }
             else _app.StartCoroutine(ShowEndPanelLater(false, Localization.T("lose.cards_left", _state.Board.Count)));
+        }
+
+        /// <summary>Tells how the stars were earned: cards left in the stock, and what 3 stars need.</summary>
+        string StarsText()
+        {
+            if (_level.Stock.Count == 0) return "";
+            string text = Localization.T("win.stock_left", Level.StockLeft(_state));
+            if (_level.Stars(_state) < 3) text += "\n" + Localization.T("win.three_stars", _level.ThreeStars);
+            return text;
         }
 
         IEnumerator ShowEndPanelLater(bool won, string reward)
         {
             yield return new WaitForSecondsRealtime(0.35f);
-            EndPanel.Show(_app, _root, won, _state.Stars, won ? Localization.T("win.title")
+            EndPanel.Show(_app, _root, won, _level.Stars(_state), won ? Localization.T("win.title")
                     : Localization.T(_state.LoseReason == LoseReason.NoLives ? "lose.lives" : "lose.moves"), reward,
                 won ? Localization.T("ui.next") : Localization.T("ui.retry"),
                 () => _app.ShowGame(won ? Mathf.Min(_levelNumber + 1, Cities.TotalLevels) : _levelNumber),

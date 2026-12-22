@@ -275,6 +275,14 @@
     {
       "key": "tag.coins",
       "value": "Sikkə ×{0}"
+    },
+    {
+      "key": "win.stock_left",
+      "value": "Kolodada qalan kart: {0}"
+    },
+    {
+      "key": "win.three_stars",
+      "value": "3 ulduz üçün: ən azı {0}"
     }
   ]
 }

@@ -76,7 +76,6 @@ namespace CardArrows.Tests
             var g = Make(b, 5);
             g.TryTake(1, 1);
             Assert.AreEqual(GameStatus.Won, g.Status);
-            Assert.AreEqual(3, g.Stars);
             Assert.AreEqual(MoveResult.GameOver, g.TryTake(1, 1));
         }
 
@@ -122,25 +121,6 @@ namespace CardArrows.Tests
             g.DrawFromStock();
             Assert.AreEqual(3, g.Top.Rank);
             Assert.AreEqual(0, g.StockCount);
-        }
-
-        [Test]
-        public void StarsFollowLostLives()
-        {
-            Assert.AreEqual(2, WinAfterBlocked(1).Stars);
-            Assert.AreEqual(1, WinAfterBlocked(2).Stars);
-        }
-
-        static GameState WinAfterBlocked(int blockedTaps)
-        {
-            var b = new Board(3, 3);
-            b.Set(1, 2, new Card(6, 0, Direction.Up));
-            b.Set(1, 0, new Card(7, 0, Direction.Left));   // blocker, path to the left is clear
-            var g = Make(b, 8);
-            for (int i = 0; i < blockedTaps; i++) g.TryTake(1, 2);
-            Assert.AreEqual(MoveResult.Taken, g.TryTake(1, 0));   // 7 next to 8
-            Assert.AreEqual(MoveResult.Taken, g.TryTake(1, 2));   // 6 next to 7
-            return g;
         }
     }
 }

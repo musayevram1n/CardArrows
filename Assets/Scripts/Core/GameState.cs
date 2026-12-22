@@ -45,6 +45,9 @@ namespace CardArrows.Core
         /// <summary>How many stock cards were already drawn.</summary>
         public int DrawCount { get { return _deck.DrawCount; } }
 
+        /// <summary>Extra cards given by an offer ("+3 cards"); they do not count for stars.</summary>
+        public int BonusCards { get; private set; }
+
         /// <summary>Position as the solver and the balance bot see it.</summary>
         public BoardIndex Index { get { return _index; } }
         public HiddenLuck Luck { get { return _luck; } }
@@ -99,6 +102,7 @@ namespace CardArrows.Core
             _luck = o._luck;
             _deck = o._deck;
             DrawOnlyWhenStuck = o.DrawOnlyWhenStuck;
+            BonusCards = o.BonusCards;
             ForgiveBlocked = o.ForgiveBlocked;
             HasProgress = o.HasProgress;
             Board = o.Board.Clone();
@@ -229,16 +233,6 @@ namespace CardArrows.Core
             else if (Lives <= 0) { Status = GameStatus.Lost; LoseReason = LoseReason.NoLives; }
             else if (StockCount == 0 && !AnyMove()) { Status = GameStatus.Lost; LoseReason = LoseReason.NoMoves; }
             else { Status = GameStatus.Playing; LoseReason = LoseReason.None; }
-        }
-
-        /// <summary>3 stars with no lost life, 2 with one, 1 otherwise. 0 if not won.</summary>
-        public int Stars
-        {
-            get
-            {
-                if (Status != GameStatus.Won) return 0;
-                return LivesLost == 0 ? 3 : LivesLost == 1 ? 2 : 1;
-            }
         }
     }
 }

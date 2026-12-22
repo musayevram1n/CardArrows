@@ -39,7 +39,7 @@ namespace CardArrows.Tests
             if (FindBlocked(g, out x, out y)) g.TryTake(x, y);
             foreach (var s in level.Solution) { if (s.IsDraw) g.DrawFromStock(); else g.TryTake(s.X, s.Y); }
             Assert.AreEqual(GameStatus.Won, g.Status);
-            Assert.AreEqual(3, g.Stars);
+            Assert.AreEqual(3, level.Stars(g));
         }
 
         [Test]
