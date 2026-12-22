@@ -59,6 +59,13 @@ namespace CardArrows.Tests
                 yield return null;
                 yield return null;
                 Check(kv.Key, d, cam, problems);
+                if (kv.Key != "game 300") continue;
+                foreach (var v in Game.TappableCards())   // the biggest board, 6 x 7
+                {
+                    float w = PixelRect(v.Rect, cam).width / d.Scale;
+                    if (w < 44f) problems.Add("game 300: cards are only " + w + " pt wide");
+                    break;
+                }
             }
             Object.Destroy(cam.gameObject);
             rt.Release();

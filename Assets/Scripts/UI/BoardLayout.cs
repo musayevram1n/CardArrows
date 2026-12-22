@@ -3,14 +3,14 @@ using UnityEngine;
 namespace CardArrows.UI
 {
     /// <summary>
-    /// Lays out the card slots of the board: cards as large as the board area allows, always 2:3 (width:height),
+    /// Lays out the card slots of the board: cards as large as the board area allows, always 5:7 (width:height),
     /// with a small gap, centred. Re-runs whenever the board area changes size (screen size, safe area).
     /// </summary>
     [ExecuteAlways]   // the screen preview tool renders outside Play mode
     public sealed class BoardLayout : MonoBehaviour
     {
         public const float Gap = 12f;
-        public const float Aspect = 2f / 3f;   // width / height
+        public const float Aspect = 5f / 7f;   // width / height
 
         int _cols, _rows;
         float _spaceBelow;

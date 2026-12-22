@@ -13,7 +13,7 @@ namespace CardArrows.UI
         public Outline Glow;
         public bool Flying;
 
-        /// <summary>Creates the card inside its slot (BoardLayout gives the slot its 2:3 size).</summary>
+        /// <summary>Creates the card inside its slot (BoardLayout gives the slot its 5:7 size).</summary>
         public static CardView Create(RectTransform slot, int x, int y, Card card, System.Action onClick)
         {
             var rt = UiFactory.Rect(slot, "Card " + x + "," + y, Vector2.zero, Vector2.one);

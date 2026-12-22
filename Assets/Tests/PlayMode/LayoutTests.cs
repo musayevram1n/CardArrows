@@ -10,10 +10,10 @@ namespace CardArrows.Tests
     public class LayoutTests
     {
         [Test]
-        public void CardsAreTwoByThreeAndAsLargeAsPossible()
+        public void CardsAreFiveBySevenAndAsLargeAsPossible()
         {
             var s = BoardLayout.FitCard(1000, 1200, 6, 7);
-            Assert.AreEqual(2f / 3f, s.x / s.y, 0.001f);
+            Assert.AreEqual(5f / 7f, s.x / s.y, 0.001f);
             Assert.AreEqual(1200f, 7 * s.y + 6 * BoardLayout.Gap, 0.5f);   // height-limited: fills the height
             var w = BoardLayout.FitCard(1000, 3000, 5, 6);
             Assert.AreEqual(1000f, 5 * w.x + 4 * BoardLayout.Gap, 0.5f);  // width-limited: fills the width
@@ -87,7 +87,7 @@ namespace CardArrows.Tests
                 {
                     var r = WorldRect(v.Rect);
                     string where = "Level " + level + " " + v.Rect.name;
-                    Assert.AreEqual(2f / 3f, r.width / r.height, 0.01f, where + " is not 2:3");
+                    Assert.AreEqual(5f / 7f, r.width / r.height, 0.01f, where + " is not 5:7");
                     Assert.GreaterOrEqual(r.xMin, root.xMin - 0.5f, where);
                     Assert.LessOrEqual(r.xMax, root.xMax + 0.5f, where);
                     Assert.Greater(r.yMin, stock.yMax, where + " overlaps the bottom panel");

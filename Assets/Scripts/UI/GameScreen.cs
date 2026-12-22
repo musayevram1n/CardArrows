@@ -25,10 +25,16 @@ namespace CardArrows.UI
         BoardLayout _layout;
 
         // Fixed-height panels (canvas units); the board takes all the space between them (GDD 10).
-        public const float TopPanelHeight = 210f;
-        public const float BottomPanelHeight = 485f;
+        // Kept low so that a card of the biggest board (6 x 7) is at least 44 pt wide on the iPhone SE.
+        public const float TopPanelHeight = 196f;
         /// <summary>The message line at the top of the bottom panel.</summary>
-        public const float MessageHeight = 90f;
+        public const float MessageHeight = 76f;
+        const float TableCardWidth = 126f, TableCardHeight = 176f;
+        const float BoosterY = UiFactory.Edge + TableCardHeight + 14f, BoosterHeight = 96f;
+        /// <summary>Without boosters (first levels) the bottom panel is lower and the board gets the space.</summary>
+        bool HasBoosters { get { return Boosters.IsUnlockedAt(BoosterType.Hint, _levelNumber); } }
+        float MessageY { get { return HasBoosters ? BoosterY + BoosterHeight + 20f : BoosterY; } }
+        public float BottomPanelHeight { get { return MessageY + MessageHeight - 6f; } }
         CardView[] _views;
         Text _levelText, _messageText, _topText;
         CoinCounter _coins;
@@ -67,8 +73,8 @@ namespace CardArrows.UI
             _messageText = UiFactory.Label(_root, "Message", new Vector2(0, 0), new Vector2(1, 0),
                 "", 36, Color.white, TextAnchor.MiddleCenter);
             _messageText.rectTransform.pivot = new Vector2(0.5f, 0);
-            _messageText.rectTransform.offsetMin = new Vector2(30, 405);
-            _messageText.rectTransform.offsetMax = new Vector2(-30, 475);
+            _messageText.rectTransform.offsetMin = new Vector2(30, MessageY);
+            _messageText.rectTransform.offsetMax = new Vector2(-30, MessageY + MessageHeight - 14f);
             _messageText.resizeTextForBestFit = true;
             _messageText.resizeTextMinSize = 20;
             _messageText.resizeTextMaxSize = 36;
@@ -104,7 +110,7 @@ namespace CardArrows.UI
             for (int i = 0; i < _hearts.Length; i++)
             {
                 _hearts[i] = UiFactory.IconImage(_root, "Heart" + i, Vector2.zero, Vector2.zero, Icon.Heart, Theme.HeartOn);
-                UiFactory.Place(_hearts[i].rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(28 + i * 76, -130), new Vector2(64, 64));
+                UiFactory.Place(_hearts[i].rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(28 + i * 66, -134), new Vector2(56, 56));
             }
             _levelText = UiFactory.Label(_root, "Level", Vector2.zero, Vector2.zero, "", 48, Color.white, TextAnchor.MiddleCenter);
             UiFactory.Place(_levelText.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -UiFactory.Edge), new Vector2(480, 96));
@@ -126,7 +132,7 @@ namespace CardArrows.UI
                 if (!Boosters.IsUnlockedAt(t, _levelNumber)) continue;
                 var type = t;
                 var b = UiFactory.TextButton(_root, "Booster " + t, Vector2.zero, Vector2.zero, "", 32, Theme.ButtonDark, Color.white);
-                UiFactory.Place((RectTransform)b.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(x, 295), new Vector2(290, 96));
+                UiFactory.Place((RectTransform)b.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(x, BoosterY), new Vector2(290, BoosterHeight));
                 b.onClick.AddListener(() => OnBooster(type));
                 _boosterButtons[t] = b;
                 x += 310f;
@@ -137,12 +143,12 @@ namespace CardArrows.UI
         {
             var top = UiFactory.RoundBox(_root, "Top", Vector2.zero, Vector2.zero, Theme.CardWhite);
             _topCard = top.rectTransform;
-            UiFactory.Place(_topCard, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-170, UiFactory.Edge), new Vector2(170, 255));
-            _topText = UiFactory.Label(top.transform, "Rank", new Vector2(0, 0.5f), new Vector2(1, 0.95f), "", 90, Theme.Ink, TextAnchor.MiddleCenter);
+            UiFactory.Place(_topCard, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(-150, UiFactory.Edge), new Vector2(TableCardWidth, TableCardHeight));
+            _topText = UiFactory.Label(top.transform, "Rank", new Vector2(0, 0.5f), new Vector2(1, 0.95f), "", 66, Theme.Ink, TextAnchor.MiddleCenter);
             _topSuit = UiFactory.IconImage(top.transform, "Suit", new Vector2(0.25f, 0.08f), new Vector2(0.75f, 0.5f), Icon.Spade, Theme.Ink);
 
             _stockButton = UiFactory.TextButton(_root, "Stock", Vector2.zero, Vector2.zero, "", 44, Theme.ButtonBlue, Color.white);
-            UiFactory.Place((RectTransform)_stockButton.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(170, 52), new Vector2(300, 190));
+            UiFactory.Place((RectTransform)_stockButton.transform, new Vector2(0.5f, 0), new Vector2(0.5f, 0), new Vector2(120, UiFactory.Edge + 13), new Vector2(300, 150));
             _stockButton.onClick.AddListener(OnStockClicked);
         }
 
@@ -379,7 +385,7 @@ namespace CardArrows.UI
             if (c.IsJoker)
             {
                 _topText.text = Localization.T("ui.joker");
-                _topText.fontSize = 40;
+                _topText.fontSize = 32;
                 _topText.color = Theme.Ink;
                 _topSuit.sprite = Icons.Get(Icon.Star);
                 _topSuit.color = Theme.StarOn;
@@ -387,7 +393,7 @@ namespace CardArrows.UI
             else
             {
                 _topText.text = Theme.Ranks[c.Rank];
-                _topText.fontSize = 90;
+                _topText.fontSize = 66;
                 _topText.color = c.IsRedSuit ? Theme.RedInk : Theme.Ink;
                 _topSuit.sprite = Icons.Get(Icons.Suit(c.Suit));
                 _topSuit.color = _topText.color;
