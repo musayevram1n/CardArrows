@@ -1,5 +1,42 @@
 # PROGRESS
 
+## 22 dekabr, şəkillər və oyun ekranının yeni düzülüşü
+
+Hamısı bitdi və `main`-ə push olundu. Testlər: **EditMode 122/122, PlayMode 51/51**. Yeni testlər düzülüş qaydalarını iPhone SE, 12 Pro, 15 Pro və 15 Pro Max ölçülərində yoxlayır. SE-də 6×7 lövhədə kart eni təxminən 45 pt-dir.
+
+### Nə edildi
+- Şəkillər `Art/Incoming`-dən hazırlanıb `Assets/Art/Resources` qovluğuna yazıldı: `bg_baku_v1`, `table_baku_v1`, `card_face`, `card_back`, `arrow`. iPhone və Android üçün ASTC sıxılması var.
+- `Art/Incoming`-dəki fayllara toxunulmadı. Bu qovluq git-ə əlavə edilməyib (23 MB, içində seçilməmiş variantlar da var).
+- Yeni menyu: **CardArrows > Import art** (şəkilləri yenidən hazırlayır) və **CardArrows > Export layout previews** (aşağıdakı 9 şəkil).
+- Yeni şəhər: `Art/Incoming`-ə `bg_<şəhər>_v1.jpg` və `table_<şəhər>_v1.jpg` qoyun, **Import art** seçin. Kod dəyişmir. Şəhər adları: `istanbul`, `rome`, `paris`, `london`, `amsterdam`, `barcelona`, `cairo`, `dubai`, `mumbai`, `bangkok`, `tokyo`, `sydney`, `rio`, `newyork`. Şəkli olmayan şəhər Bakınınkını göstərir.
+
+### Qərarlar (sual verilmədi, mən seçdim)
+- **Kömək düymələri alt sıranın boş yerlərindədir:** İpucu 1-ci sütunda, Joker ortada, Geri al sonuncu sütunda. Ayrıca sıra olsaydı, iPhone SE-də 6×7 lövhənin kartları 44 pt-dən kiçik olardı.
+- **Mesaj sətri** yuxarıya, canların altına keçdi.
+- **1–2-ci səviyyədə** (koloda yoxdur) masa kartı da 2-ci sütundadır. Əvvəl ortada idi.
+- **Masa** ekranın hündürlüyünə görə uzanır ki, çərçivə bütöv görünsün: SE-də bir az basıqdır. Çərçivə home indikatorunun üstündə bitir, altında masanın kənar rəngi davam edir.
+- **Kartlar çərçivənin künc qövslərinə də dəymir.** Bütün şəhərlərin masasında çərçivə eyni yerdə olmalıdır.
+- **iPhone SE-də** yuxarı zolaq alçaqdır: qüllələrin ucu və keçidin bir hissəsi düymələrin arxasında qalır.
+- **Kartın arxası** 5:7-yə gətiriləndə təxminən 1% uzanıb, gözlə bilinmir.
+- **Yaşıl fon** ana ekranda, səviyyə seçimində və ayarlarda qaldı: tapşırıq yalnız oyun ekranı haqqında idi.
+
+### Ekran şəkilləri (`Logs/ScreenPreview`)
+Unity-nin Device Simulator pəncərəsində yox, eyni ölçülər və təhlükəsiz zonalarla kodla çəkilib.
+
+| Cihaz | 4×5 (səviyyə 3) | 5×6 (səviyyə 19) | 6×7 (səviyyə 299) |
+|---|---|---|---|
+| iPhone SE | `layout_se_4x5.png` | `layout_se_5x6.png` | `layout_se_6x7.png` |
+| iPhone 12 Pro | `layout_12pro_4x5.png` | `layout_12pro_5x6.png` | `layout_12pro_6x7.png` |
+| iPhone 15 Pro Max | `layout_15promax_4x5.png` | `layout_15promax_5x6.png` | `layout_15promax_6x7.png` |
+
+`Logs` qovluğu git-ə düşmür, şəkillər yalnız bu kompüterdədir.
+
+### Editor-da yoxlayın
+1. 1-ci səviyyə: əl işarəsi, kartın masa kartına uçması (indi kiçilmir).
+2. 19-cu səviyyə: "Çək" kartın arxasıdır; koloda bitəndə solğunlaşır.
+3. 10-cu və sonrakı səviyyələr: Joker basanda masa kartında "Joker" yazısı və ulduz.
+4. Window > General > Device Simulator: iPhone SE və 15 Pro Max.
+
 ## 22 dekabr, dizayn yenilənməsi (0–6-cı mərhələlər)
 
 Altı mərhələnin hamısı bitdi. Testlər: **EditMode 118/118, PlayMode 37/37**. Hər iş ayrıca commit edildi və `main`-ə push olundu.
