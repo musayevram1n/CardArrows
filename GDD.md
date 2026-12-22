@@ -1,6 +1,6 @@
 # Card Arrows: oyun dizayn sənədi (GDD)
 
-Versiya 0.1 · 21 dekabr 2026 · İş adı: **Card Arrows** (yekun ad buraxılışdan əvvəl seçiləcək)
+Versiya 0.2 · 22 dekabr 2026 · İş adı: **Card Arrows** (yekun ad buraxılışdan əvvəl seçiləcək)
 
 Bu sənəd oyun haqqında razılaşdırılmış bütün qərarları bir yerdə saxlayır. Claude Code-da Unity layihəsinə başlayanda ilk iş olaraq bu faylı layihənin kök qovluğuna `GDD.md` adı ilə qoyun və Claude Code-a "əvvəlcə GDD.md-ni oxu" deyin.
 
@@ -34,21 +34,15 @@ Məqsəd: masadakı bütün kartları götürmək.
 ### 2.1 Lövhə
 - Kartlar düzbucaqlı şəbəkədə yerləşir (məsələn, 5 sütun × 6 sıra). Bəzi xanalar boşdur.
 - Hər kartın rəqəmi (A, 2–10, J, Q, K), rəngi (♠ ♥ ♦ ♣) və bir oxu (↑ → ↓ ←) var.
-- Rəng (suit) oyun qaydasına təsir etmir, yalnız görünüş üçündür.
-- **Hər kart (rəqəm + rəng) səviyyədə ən çox bir dəfə olur**, adi kart dəstindəki kimi: lövhə, başlanğıc masa kartı, koloda və ədalətli kolodanın gətirdiyi kartlar birlikdə. Ona görə bir rəqəm səviyyədə ən çox 4 dəfə görünür.
+- Rəng (suit) kartın götürülə bilməsinə təsir etmir. 11-ci səviyyədən rəng zəncirində əlavə seriya xalı verir (bax: 2.8).
+- **Hər kart (rəqəm + rəng) səviyyədə bir dəfə olur**, adi kart dəstindəki kimi: lövhə, başlanğıc masa kartı və koloda birlikdə. Ona görə bir rəqəm ən çox 4 dəfə görünür. Gizli köməyin yeganə istisnası 2.9-dadır.
 - Lövhədə 12 və daha çox kart olan səviyyədə ən azı 8 fərqli rəqəm olur (rəqəmlər geniş yayılır).
 
 ### 2.2 Masa kartı və koloda
-- Ekranın yuxarısında **masa kartı** (foundation) var.
+- Ekranın aşağısında **masa kartı** (foundation) var.
 - Yanında **koloda** (stock): sayı məhduddur. Toxunanda növbəti kart masa kartı olur.
-- **Ədalətli koloda** (oyunçu bunu görmür, kart adi çəkiş kimi gəlir):
-  - Oyunçu **ilişəndə** (götürülə bilən kart yoxdur) kolodadan gələn kart gizli şəkildə elə seçilir ki, yolu açıq kartlardan biri ilə ±1 uyğun gəlsin (K↔A daxil).
-  - **Adi səviyyələrdə** bu hər ilişmədə işləyir; **çətin səviyyələrdə** (hər 5-ci) yalnız lövhədə 3 və daha az kart qalanda.
-  - Lövhədə **1–2 kart** qalanda növbəti çəkiş həmişə uyğun gəlir (ilişmə olmasa da, çətin səviyyədə də).
-  - Oyunçu ilişməyəndə koloda generatorun qurduğu kimi qalır.
-  - Kolodanın əsl kartı artıq açıq kartlardan birinə uyğundursa, o dəyişdirilmir; ona görə generatorun planlanmış həlli pozulmur.
-  - Seçim sabitdir: "Geri al"dan sonra yenidən çəkəndə eyni kart gəlir.
-  - Gətirilən kart səviyyədə hələ olmayan rəqəm + rəng olur (bax: 2.1).
+- 1-ci və 2-ci səviyyədə koloda yoxdur və "Çək" düyməsi görünmür. 3-cü səviyyədə "Çək" yalnız götürülə bilən kart olmayanda işləyir.
+- Kolodanın gizli köməyi: bax 2.9.
 
 ### 2.3 Hərəkət
 Oyunçu lövhədəki karta toxunur:
@@ -58,7 +52,8 @@ Oyunçu lövhədəki karta toxunur:
 
 ### 2.4 Canlar
 - Hər səviyyədə **3 can** var. Can yalnız yolu bağlı karta toxunanda itirilir.
-- **1–3-cü səviyyələrdə (öyrətmə) can itirilmir:** kart yenə titrəyir, yolu kəsən kart qırmızı yanır, izah göstərilir, amma can və ulduz itmir.
+- **1–3-cü səviyyələrdə (öyrətmə) can itirilmir:** kart yenə titrəyir, yolu kəsən kart qırmızı yanır, izah göstərilir, amma can itmir.
+- **1–3-cü səviyyələrdə heç bir hərəkət səviyyəni udulmaz etmir.**
 - **Ümumi enerji sistemi YOXDUR** ("30 dəqiqə gözlə" tipli). Oyunçu istədiyi qədər oynaya bilər.
 
 ### 2.5 Qələbə və uduzma
@@ -67,16 +62,52 @@ Oyunçu lövhədəki karta toxunur:
 - Uduzanda "davam et" təklifi göstərilir (bax: 6.3).
 
 ### 2.6 Ulduzlar
-- 3 ulduz: heç bir can itirilməyib.
-- 2 ulduz: 1 can itirilib.
-- 1 ulduz: 2 can itirilib və ya "davam et" istifadə olunub.
+- Ulduzlar qələbə anında **kolodada qalan kartların sayına** görə verilir. 1 ulduz = udmaq.
+- 2 və 3 ulduz həddi hər paylama üçün botun nəticəsindən hesablanır və `levels.json`-da saxlanılır.
+- Əlavə verilən kartlar ("+3 kart", "+2 kart") ulduz üçün sayılmır.
+- Koloda olmayan 1–2-ci səviyyələrdə qələbə həmişə 3 ulduzdur.
 
-### 2.7 Vizual köməklər
-- Götürülə bilən kartların çərçivəsi incə sarı işıqla yanır (ayarlarda söndürmək olar, "çətin rejim" kimi).
+### 2.7 İşıqlandırma
+- Götürülə bilən kartların incə sarı çərçivəsi **yalnız 1–10-cu səviyyələrdədir**. 11-ci səviyyədən yoxdur.
+- Ayarlarda bunun açarı yoxdur.
+
+### 2.8 Seriya və rəng zənciri (11-ci səviyyədən)
+- **Seriya:** kolodadan çəkmədən ard-arda götürülən kartlar. "Çək" seriyanı sıfırlayır.
+- Hər götürülən kart **1 seriya xalı** verir. **Rəng zənciri** xalı artırır: kart masa kartı ilə eyni işarədədirsə (♠♥♦♣) **×2**, yalnız eyni rəngdədirsə (qırmızı/qara) **×1,5**.
+- Masa kartının işarəsi yüngülcə parlayır ki, oyunçu zənciri görsün.
+- Ekranda zolaq var. Dolanda mükafat verilir: səviyyədə birinci dəfə sikkə, ikinci dəfə pulsuz Joker (bax: 6.1). Hər mükafat hər səviyyədə yalnız bir dəfə alınır ki, eyni səviyyəni təkrarlayıb yığmaq olmasın.
+- 11-ci səviyyədə bir cümləlik izah göstərilir.
+
+### 2.9 Gizli şans (oyunçu bunu görmür)
+Kart həmişə adi çəkiş kimi gəlir. Üç qat var:
+
+**Qat 1: kolodanın xarakteri.** Generator hər paylamanın kolodasını ayrı xarakterlə qurur: *səxavətli*, *xəsis* və ya *dalğalı*. Sabit naxış yoxdur.
+
+**Qat 2: ehtiyat qoruma.** Oyunçu ilişib kolodadan çəkəndə və kart heç nəyə uymayanda (faydasız çəkiş) növbəti çəkişdə uyğun kart ehtimalı artır.
+- Başlanğıc ehtimal və artım hər paylamada fərqlidir (seed-dən). Sabit say yoxdur.
+- Paylama başına kömək limiti 1–3-dür (seed-dən). Çətin və Çox çətin səviyyədə başlanğıc aşağı, limit azdır.
+- Kömək olunan kart həmişə "ən yaxşı" deyil, bəzən sadəcə bir addımdır.
+
+**Qat 3: son kartlar.** Lövhədə 1–2 kart qalanda ehtimal yüksəkdir, amma heç vaxt 100% deyil. Hər faydasız çəkişdə sürətlə artır, 2–3 çəkişdə demək olar zəmanətdir.
+- Çox çətin səviyyədə yalnız son 1 kartda işləyir və daha aşağıdan başlayır.
+- Koloda boşdursa, zəmanət yoxdur: "Az qaldı!" təklifi çıxır (bax: 6.3).
+
+**Ortaq qaydalar**
+- Kömək yalnız oyunçu ilişəndə (götürülə bilən kart yoxdur) işləyir. Kolodanın əsl kartı uyğundursa, dəyişdirilmir.
+- Kömək kartının mənbəyi, sıra ilə: (1) səviyyədə istifadə olunmamış kart; (2) kolodada hələ çəkilməmiş uyğun kart önə gətirilir; (3) artıq götürülmüş, görünməyən kartın eynisi. **Lövhədə və ya masada görünən kartın eynisi heç vaxt gəlmir.**
+- Hamısı deterministikdir: eyni paylama + eyni hərəkətlər = eyni kartlar, "Geri al"dan sonra da.
+- 1–3-cü səviyyələrdə ilişəndə uyğun kart həmişə gəlir (öyrətmə).
 
 ---
 
 ## 3. Səviyyə generatoru
+
+### 3.0 Sabit forma, təzə paylama
+- **Sabit olan:** səviyyənin forması (hansı xanalarda kart var), çətinlik nişanı, xüsusi kartlar, tapşırıq, şəhər.
+- **Hər cəhddə dəyişən:** rəqəm, rəng, ox istiqaməti və koloda sırası.
+- Hər səviyyənin **8 əvvəlcədən hazırlanmış paylaması** var. Hamısı həll olunur və botla yoxlanıb: eyni çətinlik aralığındadır.
+- Hər yeni cəhddə sıra ilə növbəti paylama gəlir (1→8→1), nəticədən asılı olmayaraq. Cəhd ilk hərəkətdən sayılır: səviyyəni açıb heç nə etmədən çıxmaq paylamanı dəyişmir.
+- Gündəlik tapmaca hamı üçün eyni paylamadır.
 
 ### 3.1 Əsas prinsip
 Hər səviyyə **həmişə həll oluna bilən** şəkildə yaradılır. Generator əvvəlcə "ideal həll ardıcıllığını" qurur, sonra kartları bu ardıcıllığın **tərsinə** yerləşdirir.
@@ -87,15 +118,13 @@ Hər səviyyə **həmişə həll oluna bilən** şəkildə yaradılır. Generato
    - Kartlar "seriyalar" şəklində qurulur: hər seriya 4–7 kartdır, hər addım ±1 (K↔A keçidi var).
    - Seriya daxilində istiqamət əsasən eyni qalır (25% ehtimalla dəyişir) ki, rəqəmlər müxtəlif olsun.
    - Seriya bitəndə növbəti seriyanın başlanğıcı kolodaya yazılır.
-   - Kolodaya əlavə olaraq ehtiyat kartlar qoyulur (çətinlikdən asılı olaraq 1–4).
-2. **Yerləşdirmə (tərs sıra ilə):**
-   - Son götürüləcək kartdan başlayaraq hər kart üçün boş xana və istiqamət seçilir.
-   - Şərt: həmin istiqamətdəki yolda **artıq yerləşdirilmiş kart olmamalıdır** (yəni ondan sonra götürüləcək kartlar).
-   - Uyğun variant yoxdursa, generasiya yenidən başlayır.
-3. **Yoxlama:** həll ardıcıllığı simulyasiya ilə yoxlanılır.
+   - Kolodaya əlavə olaraq ehtiyat kartlar qoyulur. Onların sayı və yeri kolodanın xarakterindən asılıdır (bax: 2.9).
+2. **Yerləşdirmə:** səviyyənin sabit formasında götürülmə sırası qurulur. Hər addımda yolu qalan kartlardan açıq olan xana və istiqamət seçilir. Bu üsul istənilən formada həmişə alınır.
+3. **Yoxlama:** həll ardıcıllığı əsl oyun qaydaları (gizli şans daxil) ilə yoxlanılır.
+4. **Balans:** iki bot paylamanı yüzlərlə dəfə oynayır. Qələbə faizi hədəfə (4.2) düşməyən paylama atılır, yenisi yaradılır.
 
 ### 3.3 Determinizm
-- Hər səviyyə nömrəsi sabit **seed** ilə yaradılır, ona görə bütün oyunçular eyni səviyyəni görür.
+- Hər səviyyə nömrəsi sabit **seed** ilə yaradılır, ona görə bütün oyunçular eyni 8 paylamanı eyni sıra ilə görür.
 - Öz PRNG-mizdən istifadə edirik (məsələn, mulberry32 və ya xorshift). `UnityEngine.Random` və `System.Random` istifadə edilmir, çünki platformalar arasında nəticə fərqlənə bilər.
 - **Buraxılış səviyyələri əvvəlcədən yaradılır** və `levels.json` faylı kimi oyuna qoşulur. Bu, hər səviyyəni əvvəlcədən yoxlamağa və çətinliyə görə sıralamağa imkan verir.
 - Fayl: `Assets/Resources/levels.json`. Unity menyusu **CardArrows → Bake levels.json** onu yaradır və hər səviyyəni yoxlayır. Generator və ya çətinlik parametrləri dəyişəndə yenidən işə salınmalıdır, əks halda oyun köhnə səviyyələri göstərir.
@@ -122,14 +151,21 @@ Bu bal ilə səviyyələr çətinlik əyrisinə uyğun düzülür (bax: 4).
 | Ehtiyat kolodada | 3–4 | 0–1 |
 | Tələ sıxlığı | aşağı | yüksək |
 
-### 4.2 Əyri ("mişar dişi")
-- Ümumi istiqamət yavaş-yavaş çətinləşir.
-- **Hər 5-ci səviyyə "Çətin"** işarəlidir (qırmızı nişan, 2× sikkə).
-- Çətin səviyyədən sonrakı səviyyə asan olur.
+### 4.2 Nişanlar, hədəflər və əyri ("mişar dişi")
+| Nişan | Ekranda | Hədəf qələbə faizi (ilk cəhd) | Mükafat |
+|---|---|---|---|
+| 1–10-cu səviyyələr | nişan yoxdur | 90–100% | ×1 |
+| Adi | nişan yoxdur | 70–85% | ×1 |
+| Çətin | "Çətin" / "Hard" (narıncı) | 40–55% | ×2 sikkə |
+| Çox çətin | "Çox çətin" / "Extreme" (qırmızı) | 25–35% | ×3 sikkə |
+
+- **Faizi bot ölçür:** "ağılsız" botun (təsadüfi düzgün gediş) və "ağıllı" botun (ən uzun seriyanı axtaran) qələbə faizlərinin ortası. Nəticələr: `docs/difficulty.md`.
+- **Tezlik:** Çətin təxminən hər 5-ci səviyyədir (ilki 15). Çox çətin təxminən hər 12–13-cü səviyyədir (ilki 25). Aralarında həmişə adi səviyyə var.
+- "Səviyyə" sözü nişanda yazılmır. Nişan səviyyə seçimində dairənin üstündə və səviyyə başlayanda qısa banner kimi görünür.
 
 | Səviyyələr | Lövhə | Kart | Qeyd |
 |---|---|---|---|
-| 1–3 | 4×5 | 8–10 | Öyrətmə. İstisna: 1-ci səviyyə 6 kart (bax: 9); 2-ci 8, 3-cü 10 kart |
+| 1–3 | 4×5 | 6 / 8 / 10 | Öyrətmə (bax: 9) |
 | 4–20 | 5×6 | 12–18 | |
 | 21–60 | 5×6 | 18–22 | |
 | 61–120 | 5×7 | 20–24 | Üzü aşağı kartlar (41-dən) |
@@ -141,14 +177,17 @@ Bu bal ilə səviyyələr çətinlik əyrisinə uyğun düzülür (bax: 4).
 |---|---|---|
 | **Üzü aşağı** | Yolu açılana qədər rəqəmi görünmür | 41-ci səviyyə (v1.0) |
 | **Buzlu** | Birinci toxunuş buzu qırır, ikinci götürür (yolu açıq olmalıdır) | 101-ci səviyyə (v1.0) |
-| **Kilidli + açar** | Əvvəlcə lövhədən açar kartı götürülməlidir | v1.1 yeniləməsi |
+| **İşarəli kilid** | Kilidli kart öz işarəsindən istənilən kart götürüləndən sonra açılır (♠ kilidi istənilən ♠-dən sonra) | v1.1 yeniləməsi |
 | **İki oxlu** | Oyunçu iki istiqamətdən birini seçir | v1.2 yeniləməsi |
 
 Hər yeni növ ilk dəfə çıxanda qısa izahlı ekran göstərilir.
 
-### 4.4 Buraxılışdan sonra
+### 4.4 Səviyyə tapşırıqları (gələcək, M3)
+Hələ yazılmayıb. Nümunələr: "5 ♥ topla", "6 kartlıq seriya qur", qızıl kartları götür. Tapşırıq səviyyənin sabit hissəsidir.
+
+### 4.5 Buraxılışdan sonra
 - Analitikada (bax: 10) hər səviyyənin qələbə faizinə baxılır.
-- Qələbə faizi 40%-dən aşağı olan adi səviyyələr asanlaşdırılır, 95%-dən yuxarı olanlar çətinləşdirilir.
+- 4.2-dəki aralıqdan çıxan səviyyələrin paylamaları yenidən yaradılır.
 
 ---
 
@@ -170,7 +209,9 @@ Bakı, İstanbul, Roma, Paris, London, Amsterdam, Barselona, Qahirə, Dubay, Mum
 ### 5.4 Xəritə ekranı
 - Şaquli sürüşən yol, üzərində səviyyə dairələri.
 - Keçilmiş səviyyələrdə ulduzlar görünür.
-- Çətin səviyyələr qırmızı nişanla işarələnir.
+- Çətin səviyyələr narıncı, Çox çətin səviyyələr qırmızı nişanla işarələnir.
+- Xəritə hazır olana qədər səviyyə seçimində "əvvəlki / növbəti şəhər" düymələri var (yalnız açılmış şəhərlər).
+- Kilidli səviyyəyə toxunanda kilid titrəyir və "Əvvəlcə N-i keç" yazılır.
 
 ---
 
@@ -180,7 +221,8 @@ Bakı, İstanbul, Roma, Paris, London, Amsterdam, Barselona, Qahirə, Dubay, Mum
 | Mənbə | Miqdar |
 |---|---|
 | Başlanğıc (yeni oyunçu) | 200 |
-| Qələbə | 10 + 5 × ulduz (çətin səviyyədə 2×). Tam mükafat yalnız səviyyə **ilk dəfə** udulanda verilir; təkrar oyunda yalnız yeni qazanılan ulduzlara görə fərq verilir (məsələn, 1 ulduzdan 3 ulduza: +10). |
+| Qələbə | 10 + 5 × ulduz (Çətin ×2, Çox çətin ×3). Tam mükafat yalnız səviyyə **ilk dəfə** udulanda verilir; təkrar oyunda yalnız yeni qazanılan ulduzlara görə fərq verilir (məsələn, 1 ulduzdan 3 ulduza: +10). |
+| Seriya zolağı (11-dən) | səviyyədə 1-ci dolma: 15 sikkə; 2-ci dolma: 1 Joker. Hər biri hər səviyyədə bir dəfə. |
 | Gündəlik tapmaca | 50 (seriya bonusu ilə) |
 | Mükafatlı reklam: qələbədə "ikiqat al" | qazancın 2 qatı |
 | Şəhər tamamlandı | 100 |
@@ -192,22 +234,42 @@ Bakı, İstanbul, Roma, Paris, London, Amsterdam, Barselona, Qahirə, Dubay, Mum
 | **Joker** | Masa kartını istənilən rəqəmlə uyğunlaşan joker ilə əvəz edir | 10-cu səviyyə | 2 | 90 sikkə |
 | **Geri al** | Son hərəkəti ləğv edir (itirilmiş canı qaytarmır) | 15-ci səviyyə | 3 | 40 sikkə |
 
-- **İpucu** ədalətli kolodanı nəzərə alır (bax: 2.2). Ədalətli koloda oyunçunu xilas edə bilirsə, ipucu "qələbə yolu yoxdur" demir, "Çək" düyməsini göstərir.
-- **Pulsuz ipucu:** işıqlandırma açıqdırsa və cəmi **bir** mümkün hərəkət varsa (götürülə bilən kart və ya "Çək"), ipucu onu göstərir və sayı/sikkə xərclənmir.
-- "Qələbə yolu yoxdur" mesajı yalnız açılmış vasitələrin adını çəkir: "Geri al" hələ açılmayıbsa (15-ci səviyyədən əvvəl) mesaj "Qələbə yolu yoxdur. Yenidən başla." olur.
+- **İpucu** gizli şansı (2.9) dəqiq simulyasiya edir: çəkiş xilas edirsə, "Çək" düyməsini göstərir.
+- Göstərilən ipucu hərəkət edilənə qədər aktivdir. Təkrar basmaq pulsuzdur: nə say, nə sikkə çıxılır.
+- **Pulsuz ipucu:** işıqlandırma olan səviyyədə (1–10) cəmi **bir** mümkün hərəkət varsa, ipucu xərclənmir.
+- "Qələbə yolu yoxdur" mesajı yalnız açılmış və həqiqətən kömək edən vasitəni təklif edir (Joker, Geri al). Heç biri kömək etmirsə, "Yenidən başla" deyir. Bu mesaj üçün ipucu xərclənmir.
 
 Rəqəmlər ilkindir, test zamanı tənzimlənəcək.
 
-### 6.3 Uduzanda "davam et"
+### 6.3 Reklam anları
+İkisi də könüllüdür. Yanında eyni ölçüdə "Xeyr" düyməsi olur.
+
+**a) Uduzanda: "+3 kart ilə davam et"**
 | Cəhd | Seçim | Nəticə |
 |---|---|---|
-| 1-ci | Reklam izlə **və ya** 120 sikkə | +1 can **və ya** kolodaya +3 kart (hansı lazımdırsa) |
+| 1-ci | Reklam **və ya** 120 sikkə | kolodaya +3 kart (can bitibsə: +1 can) |
 | 2-ci | Yalnız 240 sikkə | Eyni |
-| Daha sonra | — | Səviyyə yenidən başlayır |
+| Daha sonra | yoxdur | Səviyyə yenidən başlayır |
+
+- Lövhədə az kart qalıbsa, başlıq "Az qaldı!" olur.
+- Təklif yalnız həmin 3 kartla (və ya 1 canla) səviyyə həqiqətən udula bilirsə göstərilir. Ümidsiz vəziyyətdə heç nə satılmır.
+
+**b) Eyni səviyyəni 3 dəfə ard-arda uduzanda, növbəti cəhddən əvvəl: "Reklama bax → +2 kartla başla"**
+- İmtina edilsə, növbəti 3 uduzmaya qədər soruşulmur.
+- "Reklamları sil" alana pulsuzdur.
 
 ### 6.4 Prinsip
 - Qələbəni birbaşa satmırıq. Hər səviyyə köməksiz də həll oluna bilər.
 - Oyunçu heç vaxt "sikkə al" ekranına məcbur edilmir.
+
+### 6.5 Dürüstlük qaydaları
+1. Uduzma şansdan yox, oyunçunun oyunundan asılı olmalıdır: hər paylama həll olunandır.
+2. Reklam heç vaxt məcburi deyil: mükafatlı reklamların hamısı könüllüdür.
+3. Interstitial ilk 10 səviyyədə yoxdur, yalnız qələbədən sonra çıxır və 3 səviyyədə ən çox 1 dəfə.
+4. Çətinlik bot rəqəmləri ilə qurulur, satış üçün yox.
+5. Bütün vasitələr oynayaraq qazanılır.
+6. Hədiyyələrin çoxu reklamsızdır.
+7. "Reklamları sil" alanlar əlavə dəyər alır (məsələn, 6.3 b pulsuzdur).
 
 ---
 
@@ -216,8 +278,8 @@ Rəqəmlər ilkindir, test zamanı tənzimlənəcək.
 ### 7.1 Reklamlar
 | Növ | Qayda |
 |---|---|
-| **Səviyyələr arası (interstitial)** | 9-cu səviyyədən başlayır. Hər 2 qələbədən sonra, aralarında ən azı 90 saniyə. Uduzandan sonra və sessiyanın ilk 3 dəqiqəsində göstərilmir. |
-| **Mükafatlı (rewarded)** | Yalnız könüllü: davam et, sikkəni ikiqat al, pulsuz ipucu (gündə 3 dəfə). |
+| **Səviyyələr arası (interstitial)** | 11-ci səviyyədən başlayır. Yalnız qələbədən sonra, 3 səviyyədə ən çox 1 dəfə, aralarında ən azı 90 saniyə. Uduzandan sonra və sessiyanın ilk 3 dəqiqəsində göstərilmir. |
+| **Mükafatlı (rewarded)** | Yalnız könüllü: davam et, +2 kartla başla, sikkəni ikiqat al, pulsuz ipucu (gündə 3 dəfə). |
 | **Banner** | Yoxdur. |
 
 ### 7.2 Pullu alışlar
@@ -238,6 +300,7 @@ Qiymətlər buraxılışdan əvvəl rəqiblərə baxılaraq təyin ediləcək (o
 
 ## 8. Gündəlik tapmaca
 - Hər gün bütün oyunçular üçün eyni tapmaca (seed = tarix).
+- Hamı üçün eyni paylama (8 paylama dövrəsi burada yoxdur).
 - Çətinlik: orta.
 - Mükafat: 50 sikkə. Ardıcıl günlər üçün seriya: 3-cü gün +25, 7-ci gün +100 və kömək vasitəsi.
 - Təqvim ekranı: həll olunmuş günlər işarələnir. Keçmiş 7 günü reklamla açıb həll etmək olar.
@@ -247,10 +310,11 @@ Qiymətlər buraxılışdan əvvəl rəqiblərə baxılaraq təyin ediləcək (o
 
 ## 9. İlk açılış və öyrətmə
 - **Yeni oyunçu** oyunu açanda menyu görmür, **dərhal 1-ci səviyyə başlayır**. Uzun giriş yoxdur. Qayıdan oyunçu (1-ci səviyyəni artıq udub) ana ekranı görür.
-- **1-ci səviyyə** (6 kart, rəqəmlər bir düz ardıcıllıqdır, koloda lazım deyil): əl işarəsi götürülə bilən karta işarə edir. Mətn: "Kartın oxu açıq yola baxanda onu götürə bilərsən."
-- **2-ci səviyyə** (8 kart): rəqəm qaydası öyrədilir. Mətn: "Masa kartından bir vahid böyük və ya kiçik kart götür."
+- **1-ci səviyyə** (6 kart, rəqəmlər bir düz ardıcıllıqdır, koloda yoxdur): əl işarəsi götürülə bilən karta işarə edir. Mətn: "Kartın oxu açıq yola baxanda onu götürə bilərsən."
+- **2-ci səviyyə** (8 kart, koloda yoxdur): rəqəm qaydası öyrədilir. Mətn: "Masa kartından bir vahid böyük və ya kiçik kart götür."
 - **3-cü səviyyə** (10 kart, koloda mütləq lazımdır): koloda öyrədilir. Götürülə bilən kart varsa əsas qayda mətni göstərilir; "Hərəkət yoxdursa, kolodadan kart çək." mətni və "Çək" düyməsinə işarə edən əl yalnız götürülə bilən kart olmayanda çıxır.
-- Əl işarəsi kartın aşağı-sağ küncünə işarə edir (ox və rəqəm görünür qalır) və ekrandan çıxmır.
+- Əl işarəsi heç bir kartın rəqəmini, rəngini və oxunu örtmür və ekrandan çıxmır.
+- **11-ci səviyyə:** seriya və rəng zənciri bir cümlə ilə izah olunur.
 - Səhv toxunuşun izahı 2 saniyədən sonra yox olur, öyrətmə mətni geri qayıdır.
 - Hər kömək vasitəsi açılanda qısa göstəriş və pulsuz ədədlər verilir.
 - Mətnlər qısadır, bir cümlə. Mümkün olan yerdə göstərmə mətndən üstündür.
@@ -295,7 +359,7 @@ Qiymətlər buraxılışdan əvvəl rəqiblərə baxılaraq təyin ediləcək (o
 ---
 
 ## 13. Ayarlar, gizlilik, Apple tələbləri
-- **Ayarlar ekranı:** musiqi, səslər, vibrasiya, götürülə bilən kartların işıqlanması, dil, alışları bərpa et, gizlilik siyasəti, istifadə şərtləri, versiya nömrəsi.
+- **Ayarlar ekranı:** musiqi, səslər, vibrasiya, dil, alışları bərpa et, gizlilik siyasəti, istifadə şərtləri, versiya nömrəsi.
 - **Gizlilik siyasəti:** GitHub Pages-də (pulsuz), App Store Connect-də linki göstərilir.
 - **ATT (izləmə icazəsi):** ilk reklamdan əvvəl, təxminən 8-ci səviyyədən sonra. Əvvəlcə öz izah ekranımız göstərilir, sonra Apple-ın sistem sorğusu.
 - **Yaş reytinqi:** hədəf 4+. Reklam şəbəkəsinin tələbinə görə dəyişə bilər.
@@ -308,11 +372,12 @@ Qiymətlər buraxılışdan əvvəl rəqiblərə baxılaraq təyin ediləcək (o
 1. **Yükləmə** (qısa, loqo)
 2. **Xəritə** (əsas ekran): səviyyə yolu, sikkə, gündəlik tapmaca düyməsi, ayarlar, mağaza
 3. **Oyun:** yuxarıda canlar, səviyyə nömrəsi, fasilə. Ortada lövhə. Aşağıda masa kartı, koloda, kömək vasitələri.
-   - Lövhə yuxarı və aşağı panellər arasındakı bütün yeri tutur. Kartlar sütun/sıra sayına görə mümkün qədər böyükdür, nisbəti həmişə 2:3, aralarında kiçik boşluq.
+   - Lövhə yuxarı və aşağı panellər arasındakı bütün yeri tutur. Kartlar sütun/sıra sayına görə mümkün qədər böyükdür, nisbəti həmişə **5:7**, aralarında kiçik boşluq. iPhone SE-də 6×7 lövhədə kart eni ən azı 44 pt-dir.
+   - Bütün düymələrin toxunma sahəsi ən azı 44×44 pt-dir. Elementlər ekran kənarından ən azı 8 pt aralıdır.
    - Bütün ekranlar və pop-up-lar təhlükəsiz zonanın (safe area: kəsik, home indicator) içindədir.
    - **Menyu / Yenidən başla** səviyyənin ortasında təsdiq soruşur: "Səviyyədən çıxırsan? İrəliləyiş itəcək." (Bəli / Xeyr). Hələ heç bir hərəkət edilməyibsə (kart götürülməyib, çəkilməyib, joker işlənməyib, can itməyib) soruşmadan çıxır.
 4. **Qələbə:** ulduzlar, sikkə, "ikiqat al" (reklam), "Növbəti"
-5. **Uduzma:** "davam et" təklifi, "Yenidən başla", "Lövhədə N kart qaldı"
+5. **Uduzma:** "Lövhədə N kart qaldı", "+3 kart ilə davam et" (reklam / sikkə), eyni ölçüdə "Xeyr"
 6. **Fasilə:** davam et, yenidən başla, ayarlar, xəritəyə qayıt
 7. **Mağaza:** sikkə paketləri, reklamı sil, başlanğıc paketi
 8. **Gündəlik tapmaca təqvimi**
@@ -353,7 +418,7 @@ Tools/LevelBaker/   (səviyyələri əvvəlcədən yaradan alət, Editor skripti
 - Saxlama hər səviyyədən sonra və tətbiq fona keçəndə edilir.
 
 ### 15.4 Servislər interfeys arxasında
-- `IAdsService`, `IIapService`, `IAnalyticsService`: test zamanı və redaktorda "saxta" (mock) versiyaları işləyir. Real SDK-lar sonuncu mərhələdə qoşulur.
+- `IRewardedAds` (mükafatlı reklam; SDK qoşulana qədər mükafatı birbaşa verir), `IAdsService`, `IIapService`, `IAnalyticsService`: test zamanı və redaktorda "saxta" (mock) versiyaları işləyir. Real SDK-lar sonuncu mərhələdə qoşulur.
 
 ### 15.5 Yığma və test (Mac olmadan)
 - Kod GitHub-da saxlanılır (açıq repo).
@@ -371,7 +436,7 @@ Tools/LevelBaker/   (səviyyələri əvvəlcədən yaradan alət, Editor skripti
 | **M0** | Unity layihəsi, GitHub, GitHub Actions, AltStore ilə telefonda test | Boş layihə telefonda açılır |
 | **M1** | Əsas oyun: lövhə, qaydalar, canlar, koloda, generator, qələbə və uduzma | Prototipdəki oyun telefonda işləyir |
 | **M2** | `levels.json`, xəritə, şəhərlər, ulduzlar, yaddaş | 300 səviyyə ardıcıl oynanılır |
-| **M3** | Kömək vasitələri, sikkə, "davam et", öyrətmə | Bütün köməklər işləyir |
+| **M3** | Kömək vasitələri, sikkə, "davam et", öyrətmə, səviyyə tapşırıqları (4.4), reklam SDK | Bütün köməklər işləyir |
 | **M4** | Xüsusi kartlar (üzü aşağı, buzlu), gündəlik tapmaca | |
 | **M5** | Səs, musiqi, vibrasiya, ayarlar, 11 dil | |
 | **M6** | AdMob, Unity IAP, GameAnalytics, ATT, gizlilik siyasəti | Test reklamları və test alışları işləyir |
@@ -407,7 +472,7 @@ Tools/LevelBaker/   (səviyyələri əvvəlcədən yaradan alət, Editor skripti
 ## 19. Buraxılışdan sonrakı plan
 | Versiya | Vaxt | Məzmun |
 |---|---|---|
-| **v1.1** | Buraxılışdan 3–4 həftə sonra | Kilidli + açar kartlar, 5 yeni şəhər (+100 səviyyə), analitikaya görə çətinlik düzəlişləri |
+| **v1.1** | Buraxılışdan 3–4 həftə sonra | İşarəli kilid kartları (4.3), 5 yeni şəhər (+100 səviyyə), analitikaya görə çətinlik düzəlişləri |
 | **v1.2** | +4 həftə | İki oxlu kartlar, həftəlik tədbir (xüsusi səviyyələr, mükafat), +100 səviyyə |
 | **v1.3** | +4 həftə | Android versiyası, yeni dillər |
 | **Daimi** | Hər ay | +100 səviyyə, mövsümi temalar (yeni il, yay) |
