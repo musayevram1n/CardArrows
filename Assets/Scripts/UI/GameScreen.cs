@@ -90,6 +90,7 @@ namespace CardArrows.UI
             else SetMessage(DefaultMessage());
             Refresh();
             UpdateTutorialPointer();
+            if (_level.Tag != LevelTag.Normal) TagBadge.ShowBanner(_app, _root, _level.Tag, Economy.CoinFactor(_level.Tag));
         }
 
         /// <summary>Cards that are on the board and not flying (for the raycast check).</summary>
@@ -373,9 +374,7 @@ namespace CardArrows.UI
 
             for (int i = 0; i < _hearts.Length; i++) _hearts[i].color = i < _state.Lives ? Theme.HeartOn : Theme.HeartOff;
 
-            bool hard = _level.Tag != LevelTag.Normal;
-            _levelText.text = Localization.T("ui.level", _levelNumber) + (hard ? "  - " + Localization.T("ui.hard") : "");
-            _levelText.color = hard ? new Color(1f, 0.55f, 0.5f) : Color.white;
+            _levelText.text = Localization.T("ui.level", _levelNumber);
 
             UiFactory.SetLabel(_stockButton, Localization.T("ui.draw", _state.StockCount));
             _stockButton.interactable = _state.CanDraw;

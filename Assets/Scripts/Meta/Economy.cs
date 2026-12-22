@@ -12,8 +12,9 @@ namespace CardArrows.Meta
         /// <summary>Win reward: 10 + 5 per star; Hard levels pay double, Extreme ones triple.</summary>
         public static int WinCoins(int stars, LevelTag tag)
         {
-            int factor = tag == LevelTag.Extreme ? 3 : tag == LevelTag.Hard ? 2 : 1;
-            return (10 + 5 * stars) * factor;
+            return (10 + 5 * stars) * CoinFactor(tag);
         }
+
+        public static int CoinFactor(LevelTag tag) { return tag == LevelTag.Extreme ? 3 : tag == LevelTag.Hard ? 2 : 1; }
     }
 }

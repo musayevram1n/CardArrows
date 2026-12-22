@@ -5,7 +5,7 @@ using UnityEngine.UI;
 
 namespace CardArrows.UI
 {
-    /// <summary>The 20 levels of one city: locked, open, stars, hard-level marker.</summary>
+    /// <summary>The 20 levels of one city: locked, open, stars, difficulty badge.</summary>
     public sealed class LevelSelectScreen : IScreen
     {
         const int Columns = 4;
@@ -56,11 +56,11 @@ namespace CardArrows.UI
         {
             var progress = _app.Progress;
             bool unlocked = progress.IsUnlocked(level);
-            bool hard = LevelTags.Of(level) != LevelTag.Normal;
+            var tag = LevelTags.Of(level);
             bool current = level == progress.HighestUnlocked;
 
             var circle = UiFactory.IconImage(cell, "Circle", new Vector2(0.12f, 0.28f), new Vector2(0.88f, 0.98f), Icon.Circle,
-                !unlocked ? Theme.Locked : hard ? Theme.HardRed : Theme.CardWhite);
+                !unlocked ? Theme.Locked : Theme.CardWhite);
             circle.raycastTarget = true;
             if (current)
             {
@@ -75,7 +75,7 @@ namespace CardArrows.UI
                 btn.targetGraphic = circle;
                 btn.onClick.AddListener(() => _app.ShowGame(level));
                 UiFactory.Label(circle.transform, "Number", Vector2.zero, Vector2.one, level.ToString(), 60,
-                    hard ? Color.white : Theme.Ink, TextAnchor.MiddleCenter);
+                    Theme.Ink, TextAnchor.MiddleCenter);
             }
             else
             {
@@ -89,6 +89,8 @@ namespace CardArrows.UI
                     _app.StartCoroutine(Anim.Shake(padlock.rectTransform));
                 });
             }
+
+            if (tag != LevelTag.Normal) TagBadge.Create(cell, tag, new Vector2(0.08f, 0.83f), new Vector2(0.92f, 1f), 32);
 
             int stars = progress.GetStars(level);
             for (int s = 0; s < 3; s++)

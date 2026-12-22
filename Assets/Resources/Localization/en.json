@@ -5,10 +5,6 @@
       "value": "Level {0}"
     },
     {
-      "key": "ui.hard",
-      "value": "Hard"
-    },
-    {
       "key": "ui.draw",
       "value": "Draw ({0})"
     },
@@ -267,6 +263,18 @@
     {
       "key": "levels.locked",
       "value": "Finish level {0} first."
+    },
+    {
+      "key": "tag.hard",
+      "value": "Hard"
+    },
+    {
+      "key": "tag.extreme",
+      "value": "Extreme"
+    },
+    {
+      "key": "tag.coins",
+      "value": "Coins ×{0}"
     }
   ]
 }

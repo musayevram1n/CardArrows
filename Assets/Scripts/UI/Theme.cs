@@ -19,7 +19,8 @@ namespace CardArrows.UI
         public static readonly Color ButtonGreen = new Color(0.16f, 0.45f, 0.3f);
         public static readonly Color ButtonBlue = new Color(0.16f, 0.25f, 0.5f);
         public static readonly Color ButtonDark = new Color(0f, 0f, 0f, 0.35f);
-        public static readonly Color HardRed = new Color(0.85f, 0.2f, 0.2f);
+        public static readonly Color TagHard = new Color(0.93f, 0.49f, 0.08f);
+        public static readonly Color TagExtreme = new Color(0.8f, 0.14f, 0.16f);
         public static readonly Color Locked = new Color(0.45f, 0.5f, 0.47f);
 
         public static readonly string[] Ranks = { "", "A", "2", "3", "4", "5", "6", "7", "8", "9", "10", "J", "Q", "K" };

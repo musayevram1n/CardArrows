@@ -5,10 +5,6 @@
       "value": "Səviyyə {0}"
     },
     {
-      "key": "ui.hard",
-      "value": "Çətin"
-    },
-    {
       "key": "ui.draw",
       "value": "Çək ({0})"
     },
@@ -267,6 +263,18 @@
     {
       "key": "levels.locked",
       "value": "Əvvəlcə {0}-i keç."
+    },
+    {
+      "key": "tag.hard",
+      "value": "Çətin"
+    },
+    {
+      "key": "tag.extreme",
+      "value": "Çox çətin"
+    },
+    {
+      "key": "tag.coins",
+      "value": "Sikkə ×{0}"
     }
   ]
 }
