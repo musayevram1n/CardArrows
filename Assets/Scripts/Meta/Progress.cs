@@ -14,7 +14,7 @@ namespace CardArrows.Meta
     /// <summary>Player progress: unlocked levels, best stars per level, coins. Saved through ISaveService.</summary>
     public sealed class Progress
     {
-        const string KeyUnlocked = "progress.unlocked";
+        public const string KeyUnlocked = "progress.unlocked";
         const string KeyCoins = "progress.coins";
         const string KeyStars = "progress.stars.";
 

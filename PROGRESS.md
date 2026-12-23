@@ -21,7 +21,7 @@ Yarımçıq kod yoxdur, WIP commit-ə ehtiyac olmadı. Hələ yoxlanmayanlar və
 4. `CardArrows.slnx` və `ProjectSettings.asset` iş kompüterində dəyişmiş görünür. Bunu Unity özü edib (boş ikon yerləri və layihə siyahısı), qəsdən commit olunmayıb.
 
 ### Növbəti addım
-1. Play rejimində 1, 3 və 19-cu səviyyələrə baxın (siyahı aşağıda, "Editor-da yoxlayın").
+1. Play rejimində 1, 3 və 19-cu səviyyələrə baxın (siyahı aşağıda, "Editor-da yoxlayın"). İstənilən səviyyəni **CardArrows > Test levels** pəncərəsindən açmaq olar (yalnız Unity-də, 23 dekabrda əlavə edildi).
 2. Xoşunuza gəlsə, GitHub > Actions > "iOS test build" işə salın və telefonda yoxlayın.
 3. Sonra seçin: ana ekran və səviyyə seçiminə də Bakı görünüşü vermək (təklifim budur), yoxsa növbəti şəhərin şəkilləri.
 
