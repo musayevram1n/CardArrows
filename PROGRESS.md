@@ -1,5 +1,15 @@
 # PROGRESS
 
+## 27 dekabr: yekun vizual (branch `visual-v2`, tapşırıq: `docs/visual_integration_task.md`)
+
+### 1-ci bölmə: şəkillərin köçürülməsi (hazırdır)
+- `ASSETS_FINAL.md`-dəki bütün FINAL şəkillər `Assets/Art/Resources/<qovluq>`-dadır: Backgrounds, Tables, Postcards, Cards, UI, Icons, Digits, Shop, FX, Branding. Kod şəkilləri adla yüklədiyi üçün qovluq `Resources` içindədir. App Store ikonu `Assets/Art/Branding`-dədir (oyunun içinə düşmür).
+- Köhnə şəkillər silindi. Test yoxlayır ki, `Assets/Art`-da siyahıdan artıq və ya köhnəlmiş fayl olmasın.
+- İdxal: sprite, mipmap yoxdur, ASTC 6×6, 9-slice kənarları cədvəldəki kimi. Ölçü həddi 1024 (fon və masa 2048). Kiçik şəkillərə (ikon, rəqəm, işarə) daha kiçik hədd qoyulub, çünki mipmap olmadan 4–5 dəfə kiçildilən şəkil kobud görünür.
+- Yalnız üç köhnə faylın boş kənarları kəsilir: `card_face_v2`, `card_back_v3`, `arrow_v1`. Qalanları olduğu kimi köçürülür.
+- Yeni `CardArrows.Editor.asmdef`: testlər redaktor alətlərini də yoxlaya bilsin deyə.
+- Testlər: EditMode 126/126, PlayMode 57/57 (layihənin müvəqqəti surətində, batchmode).
+
 ## 26 dekabr axşam: UI şəkilləri oyunda
 - `Art/Incoming`-dəki `button_v1`, `plate_v1`, `tray_v1` və 8 ikon **CardArrows > Import art** ilə `Assets/Art/Resources`-a hazırlanır: `ui_button`, `ui_plate`, `ui_tray` (parıltı və artıq piksellər kəsilir, 9-slice kənarları importer qoyur), `icon_*` (192×192 şəffaf kvadrat). `icons_v1.png` (8 ikonun birgə vərəqi) istifadə olunmur, yalnız mənbə kimi saxlanılır.
 - Yeni `SliceScale`: 9-slice şəklin küncləri elementin hündürlüyünə görə miqyaslanır, kiçik düymədə də, böyük paneldə də qızılı çərçivə eyni nisbətdə görünür.

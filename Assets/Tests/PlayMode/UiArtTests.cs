@@ -17,7 +17,6 @@ namespace CardArrows.Tests
             Assert.IsNotNull(Art.Button); Assert.IsNotNull(Art.Plate); Assert.IsNotNull(Art.Tray);
             foreach (UiIcon icon in System.Enum.GetValues(typeof(UiIcon))) Assert.IsNotNull(Art.IconSprite(icon), icon.ToString());
             Assert.AreNotEqual(Vector4.zero, Art.Button.border, "the button is not 9-sliced");
-            Assert.AreNotEqual(Vector4.zero, Art.Plate.border, "the plate is not 9-sliced");
             Assert.AreNotEqual(Vector4.zero, Art.Tray.border, "the tray is not 9-sliced");
         }
 

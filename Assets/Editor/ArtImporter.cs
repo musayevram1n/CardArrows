@@ -1,6 +1,8 @@
-// Prepares the pictures of Art/Incoming for the game (menu: CardArrows > Import art) and sets how Unity compresses them.
+// Copies the final pictures of Art/Incoming (see ASSETS_FINAL.md) into the game. Menu: CardArrows > Import art.
 #if UNITY_EDITOR
+using System.Collections.Generic;
 using System.IO;
+using CardArrows.Meta;
 using CardArrows.UI;
 using UnityEditor;
 using UnityEngine;
@@ -11,26 +13,72 @@ namespace CardArrows.EditorTools
     {
         const string From = "Art/Incoming/";
         public const string To = "Assets/Art/Resources/";
+        /// <summary>Not loaded by the game itself: only the App Store icon.</summary>
+        public const string Branding = "Assets/Art/Branding/";
         const byte Solid = 200;   // more opaque than this belongs to the picture
+
+        /// <summary>Every FINAL picture by folder, exactly the list of ASSETS_FINAL.md. Nothing else may be in Assets/Art.</summary>
+        public static Dictionary<string, List<string>> Files()
+        {
+            var d = new Dictionary<string, List<string>>
+            {
+                { "Backgrounds", new List<string>() }, { "Tables", new List<string>() }, { "Postcards", new List<string>() },
+                { "Cards", Names("card_face_v2 card_back_v3 card_joker_v1 card_ice_overlay_v1 card_glow_red card_glow_gold arrow_v1 arrow_light_v1 " +
+                    "suit_spade suit_heart suit_diamond suit_club rank_A rank_2 rank_3 rank_4 rank_5 rank_6 rank_7 rank_8 rank_9 rank_10 rank_J rank_Q rank_K") },
+                { "UI", Names("btn_gold_v1 btn_navy_v1 btn_green_v1 btn_close_v1 btn_round_v1 btn_square_v1 popup_frame_v1 pill_v1 progress_bar_v1 badge_v1 " +
+                    "toggle_on_v1 toggle_off_v1 tabbar_bg title_plate_v2 tray_v2 photo_frame_v1 photo_frame_mask_v1 divider_v1 ribbon_hard ribbon_veryhard " +
+                    "level_node_open level_node_current level_node_locked path_dot tutorial_hand info_box info_box_frame fade_left_v1 " +
+                    "cal_day_done cal_day_today cal_day_missed cal_day_future arrow_gold") },
+                { "Icons", Names("icon_hint_v2 icon_joker_v2 icon_undo_v2 icon_home_v2 icon_restart_v2 icon_back_v2 icon_settings_v2 icon_map_v2 icon_album_v2 " +
+                    "icon_shop_v2 icon_sound_v2 icon_music_v2 icon_vibration_v2 icon_globe_v2 icon_lock_v2 icon_video_v2 icon_gift_v2 icon_timer_v2 icon_calendar_v2 " +
+                    "icon_mappin_v2 icon_trophy_v2 icon_shield_v2 icon_warning_v2 icon_info_v2 icon_check_v2 icon_plus_v2 icon_star_v2 icon_star_empty_v2 " +
+                    "icon_heart_v2 icon_heart_red_v2 icon_heart_empty_v2 icon_coin_v2 icon_sparkle_v2") },
+                { "Digits", Names("digit_0 digit_1 digit_2 digit_3 digit_4 digit_5 digit_6 digit_7 digit_8 digit_9 digit_plus digit_times digit_slash digit_colon") },
+                { "Shop", Names("shop_coins_s shop_coins_m shop_coins_l shop_noads shop_chest") },
+                { "FX", new List<string>() },
+                { "Branding", Names("logo_v2") },
+            };
+            foreach (var city in Cities.Keys)
+            {
+                d["Backgrounds"].Add(Art.BackgroundFile(city) + ".jpg");
+                d["Tables"].Add(Art.TableFile(city) + ".jpg");
+                d["Postcards"].Add(Art.PostcardFile(city) + ".jpg");
+            }
+            for (int i = 1; i <= Art.ConfettiCount; i++) d["FX"].Add("fx_confetti_" + i.ToString("00") + ".png");
+            for (int i = 1; i <= Art.SparkleCount; i++) d["FX"].Add("fx_sparkle_" + i.ToString("00") + ".png");
+            return d;
+        }
+
+        static List<string> Names(string list)
+        {
+            var names = new List<string>();
+            foreach (var n in list.Split(' ')) names.Add(n + ".png");
+            return names;
+        }
 
         [MenuItem("CardArrows/Import art")]
         public static void Import()
         {
-            Directory.CreateDirectory(To);
-            Save("card_face", Card(Load("card_face_v2.png"), 480));
-            Save("card_back", Card(Load("card_back_v3.png"), 480));
-            Save("arrow", Square(Load("arrow_v1.png"), 256));
-            // Panels: their glow and stray pixels around the gold frame are cut off; Unity 9-slices them (see Borders).
-            Save(Art.ButtonFile, Panel(Load("button_v1.png"), 256));
-            Save(Art.PlateFile, Panel(Load("plate_v1.png"), 640));
-            Save(Art.TrayFile, Panel(Load("tray_v1.png"), 640));
-            foreach (UiIcon icon in System.Enum.GetValues(typeof(UiIcon)))
-                Save(Art.IconFile(icon), Fit(Load(Art.IconFile(icon) + "_v1.png"), 192));
-            foreach (var kind in new[] { "bg", "table" })   // every city: bg_[city]_v1, table_[city]_v1
-                foreach (var file in Directory.GetFiles(From, kind + "_*_v1.jpg"))
-                    File.Copy(file, To + Path.GetFileName(file), true);
+            foreach (var folder in Files())
+            {
+                Directory.CreateDirectory(To + folder.Key);
+                foreach (var file in folder.Value) Copy(file, To + folder.Key + "/" + file);
+            }
+            Directory.CreateDirectory(Branding);
+            Copy("app_icon_v1.png", Branding + "app_icon_v1.png");
             AssetDatabase.Refresh();
             Debug.Log("[CardArrows] Art written to " + To);
+        }
+
+        /// <summary>
+        /// Files are copied as they are. Only the three oldest ones still have empty margins in Art/Incoming:
+        /// the card face, the card back and the dark arrow are cut to their visible edge here.
+        /// </summary>
+        static void Copy(string file, string to)
+        {
+            if (file == "card_face_v2.png" || file == "card_back_v3.png") File.WriteAllBytes(to, Card(Load(file), 480).EncodeToPNG());
+            else if (file == "arrow_v1.png") File.WriteAllBytes(to, Square(Load(file), 256).EncodeToPNG());
+            else File.Copy(From + file, to, true);
         }
 
         static Texture2D Load(string name)
@@ -39,8 +87,6 @@ namespace CardArrows.EditorTools
             t.LoadImage(File.ReadAllBytes(From + name));
             return t;
         }
-
-        static void Save(string name, Texture2D t) { File.WriteAllBytes(To + name + ".png", t.EncodeToPNG()); }
 
         /// <summary>The solid part of a picture (its transparent margins cut off).</summary>
         static RectInt Bounds(Color32[] px, int w, int h)
@@ -70,7 +116,7 @@ namespace CardArrows.EditorTools
                     float cx = x + 0.5f, cy = y + 0.5f;
                     float ax = Mathf.Clamp(cx, r, w - r), ay = Mathf.Clamp(cy, r, h - r);
                     var off = Vector2.ClampMagnitude(new Vector2(cx - ax, cy - ay), r - rim);
-                    Color c = Average(px, src.width, b, (ax + off.x) / w, (ay + off.y) / h, (float)b.width / w, (float)b.height / h);
+                    Color c = Average(px, src.width, new Rect(b.x, b.y, b.width, b.height), (ax + off.x) / w, (ay + off.y) / h, (float)b.width / w, (float)b.height / h);
                     c.a = Art.RoundedAlpha(cx, cy, w, h, r);
                     result[y * w + x] = c;
                 }
@@ -92,40 +138,7 @@ namespace CardArrows.EditorTools
             return Make(result, size, size);
         }
 
-        /// <summary>The solid part only (glow and stray pixels outside it are dropped), scaled to this width.</summary>
-        static Texture2D Panel(Texture2D src, int width)
-        {
-            var px = src.GetPixels32();
-            var b = Bounds(px, src.width, src.height);
-            int height = Mathf.RoundToInt(width * (float)b.height / b.width);
-            return Resample(px, src.width, new Rect(b.x, b.y, b.width, b.height), width, height);
-        }
-
-        /// <summary>An icon (already cut out) centred in a transparent square, keeping its proportions and soft edges.</summary>
-        static Texture2D Fit(Texture2D src, int size)
-        {
-            var px = src.GetPixels32();
-            float side = Mathf.Max(src.width, src.height);
-            var square = new Rect((src.width - side) / 2, (src.height - side) / 2, side, side);
-            return Resample(px, src.width, square, size, size);
-        }
-
-        static Texture2D Resample(Color32[] px, int srcWidth, Rect area, int w, int h)
-        {
-            var result = new Color32[w * h];
-            float stepX = area.width / w, stepY = area.height / h;
-            for (int y = 0; y < h; y++)
-                for (int x = 0; x < w; x++)
-                    result[y * w + x] = Average(px, srcWidth, area, (x + 0.5f) / w, (y + 0.5f) / h, stepX, stepY);
-            return Make(result, w, h);
-        }
-
         /// <summary>Mean colour (weighted by opacity) of the source pixels under one new pixel.</summary>
-        static Color Average(Color32[] px, int width, RectInt area, float u, float v, float stepX, float stepY)
-        {
-            return Average(px, width, new Rect(area.x, area.y, area.width, area.height), u, v, stepX, stepY);
-        }
-
         static Color Average(Color32[] px, int width, Rect area, float u, float v, float stepX, float stepY)
         {
             int height = px.Length / width, n = 0;
@@ -147,45 +160,6 @@ namespace CardArrows.EditorTools
             t.SetPixels32(px);
             t.Apply();
             return t;
-        }
-    }
-
-    /// <summary>Every picture in Assets/Art: sprite, original size, ASTC on phones.</summary>
-    sealed class ArtTextureSettings : AssetPostprocessor
-    {
-        void OnPreprocessTexture()
-        {
-            if (!assetPath.StartsWith("Assets/Art/")) return;
-            var imp = (TextureImporter)assetImporter;
-            bool big = assetPath.EndsWith(".jpg");   // full-screen pictures
-            imp.textureType = TextureImporterType.Sprite;
-            imp.spriteImportMode = SpriteImportMode.Single;
-            var s = new TextureImporterSettings();
-            imp.ReadTextureSettings(s);
-            s.spriteMeshType = SpriteMeshType.FullRect;
-            imp.SetTextureSettings(s);
-            imp.spriteBorder = Border(Path.GetFileNameWithoutExtension(assetPath));
-            imp.npotScale = TextureImporterNPOTScale.None;
-            imp.wrapMode = TextureWrapMode.Clamp;
-            imp.alphaIsTransparency = !big;
-            imp.mipmapEnabled = !big;   // cards are drawn much smaller than the picture
-            imp.filterMode = big ? FilterMode.Bilinear : FilterMode.Trilinear;
-            imp.maxTextureSize = 4096;
-            foreach (var platform in new[] { "iPhone", "Android" })
-                imp.SetPlatformTextureSettings(new TextureImporterPlatformSettings
-                {
-                    name = platform, overridden = true, maxTextureSize = 4096,
-                    format = big ? TextureImporterFormat.ASTC_6x6 : TextureImporterFormat.ASTC_4x4,
-                });
-        }
-
-        /// <summary>9-slice borders (left, bottom, right, top) in pixels of the imported picture: corners and ornaments never stretch.</summary>
-        static Vector4 Border(string file)
-        {
-            if (file == Art.ButtonFile) return new Vector4(40, 40, 40, 40);     // 256 x 256: the rounded gold corners
-            if (file == Art.PlateFile) return new Vector4(96, 30, 96, 30);      // 640 x 137: the ornaments at both ends
-            if (file == Art.TrayFile) return new Vector4(28, 28, 28, 28);       // 640 x 161: the rounded corners
-            return Vector4.zero;
         }
     }
 }

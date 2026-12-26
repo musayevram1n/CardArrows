@@ -1,0 +1,14 @@
+{
+    "name": "CardArrows.Editor",
+    "rootNamespace": "CardArrows.EditorTools",
+    "references": ["CardArrows.Core", "CardArrows.Generation", "CardArrows.Meta", "CardArrows.Balance", "CardArrows.Services", "CardArrows.UI", "Unity.ugui", "Unity.TextMeshPro", "Unity.InputSystem"],
+    "includePlatforms": ["Editor"],
+    "excludePlatforms": [],
+    "allowUnsafeCode": false,
+    "overrideReferences": false,
+    "precompiledReferences": [],
+    "autoReferenced": true,
+    "defineConstraints": [],
+    "versionDefines": [],
+    "noEngineReferences": false
+}

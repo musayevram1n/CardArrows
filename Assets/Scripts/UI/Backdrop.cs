@@ -24,8 +24,8 @@ namespace CardArrows.UI
             var rt = UiFactory.Rect(layer, "Backdrop", Vector2.zero, Vector2.one);
             var b = rt.gameObject.AddComponent<Backdrop>();
             b._rt = rt; b._safeRoot = safeRoot; b._layout = layout;
-            b._city = b.Picture("City", Art.Background(cityIndex));
-            var table = Art.Table(cityIndex);
+            b._city = b.Picture("City", Art.Background(cityIndex).texture);
+            var table = Art.Table(cityIndex).texture;
             b._fade = b.Picture("TableFade", table);
             b._fade.gameObject.AddComponent<FadeUp>();
             b._bottom = b.Picture("TableBottom", table);
