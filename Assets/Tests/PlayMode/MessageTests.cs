@@ -38,9 +38,9 @@ namespace CardArrows.Tests
             var s = (GameScreen)_app.Current;
             string lesson = s.MessageText;
             Assert.IsNotEmpty(lesson);
-            // tap a card that cannot be taken (not glowing)
+            // tap a card that cannot be taken
             CardView wrong = null;
-            foreach (var v in s.TappableCards()) if (!v.Glow.enabled) { wrong = v; break; }
+            foreach (var v in s.TappableCards()) if (!s.State.CanTake(v.X, v.Y)) { wrong = v; break; }
             Assert.IsNotNull(wrong, "level 2 has no untakeable card at the start");
             wrong.Rect.GetComponent<Button>().onClick.Invoke();
             Assert.AreNotEqual(lesson, s.MessageText, "no mistake message");

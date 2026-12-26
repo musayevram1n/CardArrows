@@ -36,7 +36,7 @@ namespace CardArrows.Tests
         static void TakeOneCard(GameScreen s)
         {
             foreach (var v in s.TappableCards())
-                if (v.Glow.enabled) { v.Rect.GetComponent<Button>().onClick.Invoke(); return; }
+                if (s.State.CanTake(v.X, v.Y)) { v.Rect.GetComponent<Button>().onClick.Invoke(); return; }
             Click(s, "Stock");
         }
 

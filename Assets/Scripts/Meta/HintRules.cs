@@ -3,8 +3,8 @@ namespace CardArrows.Meta
     /// <summary>Small rules around the Hint booster (GDD 6.2).</summary>
     public static class HintRules
     {
-        /// <summary>Cards that can be taken glow only on the first levels (GDD 2.7).</summary>
-        public const int LastHighlightLevel = 10;
+        /// <summary>Cards that can be taken glow only on the tutorial levels (GDD 2.7).</summary>
+        public const int LastHighlightLevel = 3;
         public static bool Highlight(int level) { return level <= LastHighlightLevel; }
 
         /// <summary>

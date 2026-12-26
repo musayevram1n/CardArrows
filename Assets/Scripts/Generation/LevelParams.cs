@@ -7,7 +7,7 @@ namespace CardArrows.Generation
     public sealed class LevelParams
     {
         public const int LastTutorialLevel = 3;
-        /// <summary>Levels up to this one are easy for everybody and highlight the cards that can be taken (GDD 2.7).</summary>
+        /// <summary>Levels up to this one are easy for everybody (GDD 2.7).</summary>
         public const int LastEasyLevel = 10;
 
         public int Cols;
