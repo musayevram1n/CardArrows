@@ -3,6 +3,9 @@ using UnityEngine;
 
 namespace CardArrows.UI
 {
+    /// <summary>Painted icons of the interface (Art/Incoming/icon_[name]_v1.png).</summary>
+    public enum UiIcon { Hint, Joker, Undo, Home, Restart, Coin, Heart, Star }
+
     /// <summary>
     /// The art files in Assets/Art/Resources, loaded by name. A city needs two files, bg_[city]_v1 and table_[city]_v1
     /// (city = its key in Cities.Keys); until a city has its own, the ones of Baku are used. No code change is needed to add a city.
@@ -20,6 +23,18 @@ namespace CardArrows.UI
         public static Sprite Back { get { return Resources.Load<Sprite>("card_back"); } }
         /// <summary>Points up.</summary>
         public static Sprite Arrow { get { return Resources.Load<Sprite>("arrow"); } }
+
+        public const string ButtonFile = "ui_button", PlateFile = "ui_plate", TrayFile = "ui_tray";
+        /// <summary>Square navy button with a gold frame (9-sliced).</summary>
+        public static Sprite Button { get { return Resources.Load<Sprite>(ButtonFile); } }
+        /// <summary>Wide plate with gold ornaments at both ends, for the level number (9-sliced).</summary>
+        public static Sprite Plate { get { return Resources.Load<Sprite>(PlateFile); } }
+        /// <summary>Dark panel behind the bottom row (9-sliced).</summary>
+        public static Sprite Tray { get { return Resources.Load<Sprite>(TrayFile); } }
+
+        public static string IconFile(UiIcon icon) { return "icon_" + icon.ToString().ToLowerInvariant(); }
+        /// <summary>A painted icon; shown untinted (Image.color white), grey when switched off.</summary>
+        public static Sprite IconSprite(UiIcon icon) { return Resources.Load<Sprite>(IconFile(icon)); }
 
         public static Texture2D Background(int cityIndex) { return ForCity("bg", cityIndex); }
         public static Texture2D Table(int cityIndex) { return ForCity("table", cityIndex); }

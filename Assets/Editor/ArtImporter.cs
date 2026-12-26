@@ -20,6 +20,12 @@ namespace CardArrows.EditorTools
             Save("card_face", Card(Load("card_face_v2.png"), 480));
             Save("card_back", Card(Load("card_back_v3.png"), 480));
             Save("arrow", Square(Load("arrow_v1.png"), 256));
+            // Panels: their glow and stray pixels around the gold frame are cut off; Unity 9-slices them (see Borders).
+            Save(Art.ButtonFile, Panel(Load("button_v1.png"), 256));
+            Save(Art.PlateFile, Panel(Load("plate_v1.png"), 640));
+            Save(Art.TrayFile, Panel(Load("tray_v1.png"), 640));
+            foreach (UiIcon icon in System.Enum.GetValues(typeof(UiIcon)))
+                Save(Art.IconFile(icon), Fit(Load(Art.IconFile(icon) + "_v1.png"), 192));
             foreach (var kind in new[] { "bg", "table" })   // every city: bg_[city]_v1, table_[city]_v1
                 foreach (var file in Directory.GetFiles(From, kind + "_*_v1.jpg"))
                     File.Copy(file, To + Path.GetFileName(file), true);
@@ -86,6 +92,34 @@ namespace CardArrows.EditorTools
             return Make(result, size, size);
         }
 
+        /// <summary>The solid part only (glow and stray pixels outside it are dropped), scaled to this width.</summary>
+        static Texture2D Panel(Texture2D src, int width)
+        {
+            var px = src.GetPixels32();
+            var b = Bounds(px, src.width, src.height);
+            int height = Mathf.RoundToInt(width * (float)b.height / b.width);
+            return Resample(px, src.width, new Rect(b.x, b.y, b.width, b.height), width, height);
+        }
+
+        /// <summary>An icon (already cut out) centred in a transparent square, keeping its proportions and soft edges.</summary>
+        static Texture2D Fit(Texture2D src, int size)
+        {
+            var px = src.GetPixels32();
+            float side = Mathf.Max(src.width, src.height);
+            var square = new Rect((src.width - side) / 2, (src.height - side) / 2, side, side);
+            return Resample(px, src.width, square, size, size);
+        }
+
+        static Texture2D Resample(Color32[] px, int srcWidth, Rect area, int w, int h)
+        {
+            var result = new Color32[w * h];
+            float stepX = area.width / w, stepY = area.height / h;
+            for (int y = 0; y < h; y++)
+                for (int x = 0; x < w; x++)
+                    result[y * w + x] = Average(px, srcWidth, area, (x + 0.5f) / w, (y + 0.5f) / h, stepX, stepY);
+            return Make(result, w, h);
+        }
+
         /// <summary>Mean colour (weighted by opacity) of the source pixels under one new pixel.</summary>
         static Color Average(Color32[] px, int width, RectInt area, float u, float v, float stepX, float stepY)
         {
@@ -130,6 +164,7 @@ namespace CardArrows.EditorTools
             imp.ReadTextureSettings(s);
             s.spriteMeshType = SpriteMeshType.FullRect;
             imp.SetTextureSettings(s);
+            imp.spriteBorder = Border(Path.GetFileNameWithoutExtension(assetPath));
             imp.npotScale = TextureImporterNPOTScale.None;
             imp.wrapMode = TextureWrapMode.Clamp;
             imp.alphaIsTransparency = !big;
@@ -142,6 +177,15 @@ namespace CardArrows.EditorTools
                     name = platform, overridden = true, maxTextureSize = 4096,
                     format = big ? TextureImporterFormat.ASTC_6x6 : TextureImporterFormat.ASTC_4x4,
                 });
+        }
+
+        /// <summary>9-slice borders (left, bottom, right, top) in pixels of the imported picture: corners and ornaments never stretch.</summary>
+        static Vector4 Border(string file)
+        {
+            if (file == Art.ButtonFile) return new Vector4(40, 40, 40, 40);     // 256 x 256: the rounded gold corners
+            if (file == Art.PlateFile) return new Vector4(96, 30, 96, 30);      // 640 x 137: the ornaments at both ends
+            if (file == Art.TrayFile) return new Vector4(28, 28, 28, 28);       // 640 x 161: the rounded corners
+            return Vector4.zero;
         }
     }
 }
