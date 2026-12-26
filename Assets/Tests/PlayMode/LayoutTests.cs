@@ -67,7 +67,7 @@ namespace CardArrows.Tests
         }
 
         [Test]
-        public void BlockIsCentredInsideTheFrameAndClearOfItsCorners()
+        public void BoardIsCentredInsideTheFrameAndClearOfItsCorners()
         {
             foreach (var size in new[] { new Vector2(1080, 1920), new Vector2(979, 1915), new Vector2(979, 1890), new Vector2(1247, 1663) })
                 foreach (var board in new[] { new Vector2Int(4, 5), new Vector2Int(5, 6), new Vector2Int(5, 7), new Vector2Int(6, 7) })
@@ -75,15 +75,37 @@ namespace CardArrows.Tests
                     var g = TableGeometry.Fit(size, GameScreen.TopPanelHeight, board.x, board.y);
                     string where = size + " " + board;
                     Assert.AreEqual(g.Table.center.x, g.Block.center.x, 0.01f, where);
-                    Assert.AreEqual(g.Table.center.y, g.Block.center.y, 0.01f, where);
+                    Assert.AreEqual(g.Table.center.x, g.Row.center.x, 0.01f, where);
                     Assert.GreaterOrEqual(g.Block.xMin, g.Safe.xMin - 0.01f, where);
-                    Assert.GreaterOrEqual(g.Block.yMin, g.Safe.yMin - 0.01f, where);
-                    // As large as possible: it touches the safe area in one direction.
-                    Assert.Less(Mathf.Min(g.Block.xMin - g.Safe.xMin, g.Block.yMin - g.Safe.yMin), 0.1f, where);
+                    Assert.LessOrEqual(g.Block.yMax, g.Safe.yMax + 0.01f, where);
+                    Assert.GreaterOrEqual(g.Row.yMin, g.Safe.yMin - 0.01f, where);
+                    Assert.GreaterOrEqual(g.Block.yMin, g.Row.yMax + TableGeometry.RowGap - 0.01f, where + ": the board is on the bottom row");
                     // The quarter circle of the frame: centre (38, 45), radius 92 in the 1449 x 2576 picture.
                     float x = (g.Block.xMin - g.Table.xMin) / g.Table.width * 1449 - 38, y = (g.Table.yMax - g.Block.yMax) / g.Table.height * 2576 - 45;
                     Assert.Greater(Mathf.Sqrt(x * x + y * y), 92f, where + ": a corner card touches the frame");
                 }
+        }
+
+        [Test]
+        public void BottomRowIsTheSameOnEveryBoard()
+        {
+            foreach (var size in new[] { new Vector2(1080, 1920), new Vector2(979, 1890), new Vector2(1247, 1663) })
+            {
+                var biggest = TableGeometry.Fit(size, GameScreen.TopPanelHeight, 6, 7);
+                // The biggest board fills the frame in one direction, with the row as big as its cards.
+                var all = Rect.MinMaxRect(biggest.Row.xMin, biggest.Row.yMin, biggest.Block.xMax, biggest.Block.yMax);
+                Assert.Less(Mathf.Min(all.xMin - biggest.Safe.xMin, all.yMin - biggest.Safe.yMin), 0.1f, size + "");
+                Assert.AreEqual(biggest.RowCard.x, biggest.Card.x, 0.01f, "the biggest board has the cards of the row");
+                foreach (var board in new[] { new Vector2Int(4, 5), new Vector2Int(5, 6), new Vector2Int(5, 7) })
+                {
+                    var g = TableGeometry.Fit(size, GameScreen.TopPanelHeight, board.x, board.y);
+                    Assert.AreEqual(biggest.RowCard.x, g.RowCard.x, 0.01f, size + " " + board);
+                    Assert.AreEqual(biggest.RowCard.y, g.RowCard.y, 0.01f, size + " " + board);
+                    for (int i = 0; i < TableGeometry.Slots; i++)
+                        Assert.Less(Vector2.Distance(biggest.BottomCell(i), g.BottomCell(i)), 0.01f, size + " " + board + " place " + i);
+                    Assert.GreaterOrEqual(g.Card.x, g.RowCard.x - 0.01f, "smaller boards have bigger cards");
+                }
+            }
         }
 
         [UnityTest]

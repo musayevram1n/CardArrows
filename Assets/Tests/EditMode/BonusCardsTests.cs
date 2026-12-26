@@ -102,5 +102,20 @@ namespace CardArrows.Tests
             g.TryTake(0, 0); g.TryTake(0, 1);
             Assert.AreEqual(GameStatus.Won, g.Status);
         }
+
+        [Test]
+        public void ContinueGivesBackAllThreeLives()
+        {
+            var b = new Board(1, 2);
+            b.Set(0, 0, new Card(5, 0, Direction.Up));
+            b.Set(0, 1, new Card(6, 0, Direction.Up));
+            var g = new GameState(b, new FaceCard(4, 0), new List<FaceCard>());
+            for (int i = 0; i < GameState.StartLives; i++) g.TryTake(0, 1);   // every blocked tap costs one life
+            Assert.AreEqual(0, g.Lives);
+            Assert.AreEqual(LoseReason.NoLives, g.LoseReason);
+            g.RefillLives();
+            Assert.AreEqual(3, g.Lives);
+            Assert.AreEqual(GameStatus.Playing, g.Status);
+        }
     }
 }

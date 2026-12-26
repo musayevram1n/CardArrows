@@ -39,7 +39,9 @@ namespace CardArrows.UI
             group.blocksRaycasts = false;   // a flying card must never catch taps meant for other cards
             rt.SetParent(flightLayer, true);
             rt.SetAsLastSibling();
-            Vector3 from = rt.position;
+            Vector3 from = rt.position, startScale = rt.localScale;
+            // The table card can be smaller or bigger than a board card: the flying card takes its size on the way.
+            float endScale = target.rect.width / Mathf.Max(1f, rt.rect.width);
             const float duration = 0.28f;
             for (float t = 0; t < duration; t += Time.unscaledDeltaTime)
             {
@@ -50,6 +52,7 @@ namespace CardArrows.UI
                 Vector3 p = Vector3.Lerp(from, to, e);
                 p.y += Mathf.Sin(k * Mathf.PI) * 60f * rt.lossyScale.y;   // small arc
                 rt.position = p;
+                rt.localScale = startScale * Mathf.Lerp(1f, endScale, e);
                 yield return null;
             }
             if (rt != null) rt.gameObject.SetActive(false);

@@ -68,7 +68,7 @@ Oyunçu lövhədəki karta toxunur:
 - Koloda olmayan 1–2-ci səviyyələrdə qələbə həmişə 3 ulduzdur.
 
 ### 2.7 İşıqlandırma
-- Götürülə bilən kartların incə sarı çərçivəsi **yalnız 1–10-cu səviyyələrdədir**. 11-ci səviyyədən yoxdur.
+- Götürülə bilən kartların incə sarı çərçivəsi **yalnız 1–3-cü səviyyələrdədir** (öyrətmə). 4-cü səviyyədən yoxdur.
 - Ayarlarda bunun açarı yoxdur.
 
 ### 2.8 Seriya və rəng zənciri (11-ci səviyyədən)
@@ -239,7 +239,7 @@ Bakı, İstanbul, Roma, Paris, London, Amsterdam, Barselona, Qahirə, Dubay, Mum
 
 - **İpucu** gizli şansı (2.9) dəqiq simulyasiya edir: çəkiş xilas edirsə, "Çək" düyməsini göstərir.
 - Göstərilən ipucu hərəkət edilənə qədər aktivdir. Təkrar basmaq pulsuzdur: nə say, nə sikkə çıxılır.
-- **Pulsuz ipucu:** işıqlandırma olan səviyyədə (1–10) cəmi **bir** mümkün hərəkət varsa, ipucu xərclənmir.
+- **Pulsuz ipucu:** işıqlandırma olan səviyyədə (1–3) cəmi **bir** mümkün hərəkət varsa, ipucu xərclənmir.
 - "Qələbə yolu yoxdur" mesajı yalnız açılmış və həqiqətən kömək edən vasitəni təklif edir (Joker, Geri al). Heç biri kömək etmirsə, "Yenidən başla" deyir. Bu mesaj üçün ipucu xərclənmir.
 
 Rəqəmlər ilkindir, test zamanı tənzimlənəcək.
@@ -250,12 +250,12 @@ Rəqəmlər ilkindir, test zamanı tənzimlənəcək.
 **a) Uduzanda: "+3 kart ilə davam et"**
 | Cəhd | Seçim | Nəticə |
 |---|---|---|
-| 1-ci | Reklam **və ya** 120 sikkə | kolodaya +3 kart (can bitibsə: +1 can) |
+| 1-ci | Reklam **və ya** 120 sikkə | kolodaya +3 kart (can bitibsə: +3 can, canlar yenidən dolur) |
 | 2-ci | Yalnız 240 sikkə | Eyni |
 | Daha sonra | yoxdur | Səviyyə yenidən başlayır |
 
 - Lövhədə az kart qalıbsa, başlıq "Az qaldı!" olur.
-- Təklif yalnız həmin 3 kartla (və ya 1 canla) səviyyə həqiqətən udula bilirsə göstərilir. Ümidsiz vəziyyətdə heç nə satılmır.
+- Təklif yalnız həmin 3 kartla (və ya 3 canla) səviyyə həqiqətən udula bilirsə göstərilir. Ümidsiz vəziyyətdə heç nə satılmır.
 
 **b) Eyni səviyyəni 3 dəfə ard-arda uduzanda, növbəti cəhddən əvvəl: "Reklama bax → +2 kartla başla"**
 - İmtina edilsə, növbəti 3 uduzmaya qədər soruşulmur.
@@ -376,9 +376,10 @@ Qiymətlər buraxılışdan əvvəl rəqiblərə baxılaraq təyin ediləcək (o
 2. **Xəritə** (əsas ekran): səviyyə yolu, sikkə, gündəlik tapmaca düyməsi, ayarlar, mağaza
 3. **Oyun:** yuxarıda canlar, səviyyə nömrəsi, fasilə. Onların altında bir sətirlik mesaj. Aşağıda masa: lövhə və alt sıra (masa kartı, koloda, kömək vasitələri).
    - Yuxarıda şəhərin mənzərəsi, aşağıda masa, aralarında 140 vahidlik yumşaq keçid.
-   - Lövhədəki kartlar, masa kartı və koloda **eyni ölçüdədir**, nisbəti həmişə **5:7**.
-   - Alt sıra lövhənin sütun xətlərindədir: masa kartı soldan 2-ci, koloda sağdan 2-ci sütunda. Kömək düymələri boş yerlərdədir: birinci sütun, orta, sonuncu sütun. Lövhə ilə alt sıra arasındakı boşluq kartlar arası boşluğun 1,5 qatıdır.
-   - Kartlar və düymələr masanın qızılı çərçivəsinə dəymir. Lövhə + alt sıra çərçivənin içində mərkəzdədir, kartlar ora sığan ən böyük ölçüdədir. iPhone SE-də 6×7 lövhədə kart eni ən azı 44 pt-dir.
+   - Bütün kartların nisbəti həmişə **5:7**-dir.
+   - **Alt sıra bütün səviyyələrdə eynidir** (yeri, ölçüsü, aralıqları): lövhənin ölçüsündən asılı deyil, yalnız ekrandan asılıdır. 5 yer bərabər aralıqla düzülür: İpucu, masa kartı, Joker, koloda (Çək), Geri al. Hər düymənin öz yeri var; hələ açılmayan düymənin yeri boş qalır.
+   - Masa kartı və koloda ən böyük lövhənin (6×7) kartı ölçüsündədir. Lövhə alt sıranın üstündə ona sığan ən böyük ölçüdədir, kiçik lövhələrin kartları daha böyük olur. Lövhə ilə alt sıra arasındakı boşluq ən azı kartlar arası boşluğun 1,5 qatıdır.
+   - Kartlar və düymələr masanın qızılı çərçivəsinə dəymir. 6×7 lövhə + alt sıra çərçivənin içində mərkəzdədir. iPhone SE-də kart eni ən azı 44 pt-dir.
    - Bütün düymələrin toxunma sahəsi ən azı 44×44 pt-dir. Elementlər ekran kənarından ən azı 8 pt aralıdır.
    - Bütün ekranlar və pop-up-lar təhlükəsiz zonanın (safe area: kəsik, home indicator) içindədir.
    - **Menyu / Yenidən başla** səviyyənin ortasında təsdiq soruşur: "Səviyyədən çıxırsan? İrəliləyiş itəcək." (Bəli / Xeyr). Hələ heç bir hərəkət edilməyibsə (kart götürülməyib, çəkilməyib, joker işlənməyib, can itməyib) soruşmadan çıxır.

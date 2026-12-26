@@ -1,5 +1,13 @@
 # PROGRESS
 
+## 26 dekabr: sahibin qərarları
+- **Canlar:** hər səviyyədə 3 can, hər səhv (yolu bağlı karta toxunmaq) 1 can aparır. Canlar bitəndə təklif artıq **+3 can** verir (əvvəl +1 idi), canlar yenidən dolur. Səbəb: +1 can çox kiçik kömək idi, sahib dolu canla davam istədi.
+- **Sarı işıqlandırma** yalnız 1–3-cü səviyyələrdə (əvvəl 1–10). Səbəb: 4–10-da oyunçunu darıxdırırdı, oyunun özünü öyrənməli olduğu yeri göstərirdi.
+- **Kolodanın ölçüsü dəyişmədi.** Səbəb: planlı həll onsuz da 4–8 çəkiş işlədir, ehtiyat cəmi 1–2 kartdır; 3 ulduz üçün 3–4 kart qalmalıdır.
+- **Aşağı sıra sabitdir:** İpucu, masa kartı, Joker, Çək, Geri al bütün səviyyələrdə eyni yerdə və eyni ölçüdədir. Ölçü 6×7 lövhənin kartıdır (iPhone SE-də ≥44 pt). Kiçik lövhələrin kartları indi aşağı sıradakılardan böyükdür; uçan kart yolda ölçüsünü masa kartına uyğunlaşdırır.
+- Testlər: EditMode 123/123, PlayMode 52/52. Şəkillər: `Logs/ScreenPreview/layout_*.png`.
+- Balans hesabatı (CardArrows → Balance report) yenidən işlədilməyib: bot sarı işıqlandırmaya baxmır, canlar dəyişməyib.
+
 ## Növbəti sessiya üçün (22 dekabr axşamı yazılıb)
 
 ### Nə bitdi

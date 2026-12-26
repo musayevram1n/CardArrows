@@ -27,11 +27,11 @@ namespace CardArrows.Generation
             return null;
         }
 
-        /// <summary>True if one more life is enough to win (the player ran out of lives).</summary>
+        /// <summary>True if full lives again make the level winnable (the player ran out of lives).</summary>
         public static bool LifeHelps(GameState g)
         {
             var test = g.Clone();
-            test.AddLife();
+            test.RefillLives();
             return Solver.IsSolvable(test) == SolveResult.Solvable;
         }
 

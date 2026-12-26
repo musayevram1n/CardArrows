@@ -139,9 +139,9 @@ namespace CardArrows.UI
 
         void BuildBoosters()
         {
-            int place = 0;
-            foreach (var t in Boosters.All)
+            for (int i = 0; i < Boosters.All.Length; i++)
             {
+                var t = Boosters.All[i];
                 if (!Boosters.IsUnlockedAt(t, _levelNumber)) continue;
                 var type = t;
                 var b = UiFactory.TextButton(_root, "Booster " + t, Vector2.zero, Vector2.zero, "", 30, Theme.ButtonBlue, Color.white);
@@ -150,7 +150,7 @@ namespace CardArrows.UI
                 label.rectTransform.anchorMax = new Vector2(0.95f, 0.96f);
                 label.verticalOverflow = VerticalWrapMode.Truncate;
                 label.resizeTextForBestFit = true; label.resizeTextMinSize = 18; label.resizeTextMaxSize = 34;
-                _layout.AddToBottomRow((RectTransform)b.transform, TableGeometry.BoosterColumn(_state.Board.Cols, place++), BoosterShare);
+                _layout.AddToBottomRow((RectTransform)b.transform, TableGeometry.BoosterSlot(i), BoosterShare);   // each booster keeps its own place
                 b.onClick.AddListener(() => OnBooster(type));
                 _boosterButtons[t] = b;
             }
@@ -158,10 +158,9 @@ namespace CardArrows.UI
 
         void BuildFoundationAndStock()
         {
-            int cols = _state.Board.Cols;
             _topCard = UiFactory.Rect(_root, "Top", Vector2.zero, Vector2.zero);
             _topFace = CardFace.Create(_topCard);
-            _layout.AddToBottomRow(_topCard, TableGeometry.TableCardColumn(cols));
+            _layout.AddToBottomRow(_topCard, TableGeometry.TableCardSlot);
             _suitGlow = UiFactory.IconImage(_topCard, "SuitGlow", CardFace.MiddleMin, CardFace.MiddleMax, Icon.Spade, Theme.Glow);
             _suitGlow.gameObject.AddComponent<Pulse>();
             _topSuit = UiFactory.IconImage(_topCard, "BigSuit", CardFace.MiddleMin + new Vector2(0.07f, 0.05f), CardFace.MiddleMax - new Vector2(0.07f, 0.05f), Icon.Spade, Theme.Ink);
@@ -178,7 +177,7 @@ namespace CardArrows.UI
             var label = UiFactory.Label(count.transform, "Label", new Vector2(0.05f, 0f), new Vector2(0.95f, 1f), "", 40, Color.white, TextAnchor.MiddleCenter);
             label.verticalOverflow = VerticalWrapMode.Truncate;
             label.resizeTextForBestFit = true; label.resizeTextMinSize = 16; label.resizeTextMaxSize = 40;
-            _layout.AddToBottomRow(stock, TableGeometry.StockColumn(cols));
+            _layout.AddToBottomRow(stock, TableGeometry.StockSlot);
             _stockButton.onClick.AddListener(OnStockClicked);
             // Levels 1-2: nothing to draw.
             stock.gameObject.SetActive(_level.Stock.Count > 0);
@@ -408,7 +407,7 @@ namespace CardArrows.UI
 
         void ShowLosePanel() { ShowEndPanel(false, Localization.T("lose.cards_left", _state.Board.Count)); }
 
-        /// <summary>"+3 cards" (or +1 life when the lives ran out). False if nothing can be offered: used up,
+        /// <summary>"+3 cards" (or +3 lives when the lives ran out). False if nothing can be offered: used up,
         /// not payable, or the level could not be won with it. Nothing useless is ever offered.</summary>
         bool OfferContinue()
         {
@@ -435,7 +434,7 @@ namespace CardArrows.UI
             return true;
         }
 
-        /// <param name="cards">Bonus cards, or null for one more life.</param>
+        /// <param name="cards">Bonus cards, or null for full lives again.</param>
         void Continue(List<FaceCard> cards)
         {
             _continues++;
@@ -443,10 +442,11 @@ namespace CardArrows.UI
             _activeHint = null;
             _app.Attempts.TakeBackLoss(_levelNumber);
             _app.Progress.Save.Flush();
-            if (cards != null) _state.AddStock(cards); else _state.AddLife();
+            if (cards != null) _state.AddStock(cards); else _state.RefillLives();
             SetMessage(DefaultMessage());
             Refresh();
-            _app.StartCoroutine(Anim.Pop(cards != null ? _stockButton.transform : _hearts[_state.Lives - 1].transform, 0.3f, 0.35f));
+            if (cards != null) _app.StartCoroutine(Anim.Pop(_stockButton.transform, 0.3f, 0.35f));
+            else foreach (var heart in _hearts) _app.StartCoroutine(Anim.Pop(heart.transform, 0.3f, 0.35f));
         }
 
         /// <summary>After 3 losses in a row on this level: start with +2 cards for an ad; free with "Remove ads".</summary>

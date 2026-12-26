@@ -42,6 +42,8 @@ namespace CardArrows.Tests
         }
 
         RenderTexture _screen;
+        /// <summary>The table card seen on the first level tested on each device; other levels must show it the same.</summary>
+        static readonly Dictionary<string, Rect> _rowOn = new Dictionary<string, Rect>();
 
         void EndEmulation(Camera cam)
         {
@@ -64,22 +66,34 @@ namespace CardArrows.Tests
             Rect top = LocalRect(root, (RectTransform)root.Find("Top")), stock = LocalRect(root, (RectTransform)root.Find("Stock"));
             float lowest = float.MaxValue;
             var all = new List<Rect> { top, stock };
-            foreach (var v in Game.TappableCards()) { var r = LocalRect(root, v.Rect); all.Add(r); lowest = Mathf.Min(lowest, r.yMin); }
-            foreach (var r in all)   // rules 1 and 4
+            var cards = new List<Rect>();
+            foreach (var v in Game.TappableCards()) { var r = LocalRect(root, v.Rect); cards.Add(r); lowest = Mathf.Min(lowest, r.yMin); }
+            Assert.AreEqual(top.width, stock.width, 0.1f);   // rule 1: table card and stock alike, board cards alike, all 5:7
+            Assert.AreEqual(top.height, stock.height, 0.1f);
+            foreach (var r in cards)
             {
-                Assert.AreEqual(top.width, r.width, 0.1f);
-                Assert.AreEqual(top.height, r.height, 0.1f);
+                Assert.AreEqual(cards[0].width, r.width, 0.1f);
+                Assert.AreEqual(5f / 7f, r.width / r.height, 0.01f);
             }
+            all.AddRange(cards);
             foreach (var b in root.GetComponentsInChildren<Button>()) if (b.name.StartsWith("Booster")) all.Add(LocalRect(root, (RectTransform)b.transform));
             Assert.AreEqual(level == 3, all.Count == 2 + Game.State.Board.Count, "boosters are in the bottom row");
             foreach (var r in all)
                 Assert.IsTrue(r.xMin >= g.Safe.xMin - 0.1f && r.xMax <= g.Safe.xMax + 0.1f && r.yMin >= g.Safe.yMin - 0.1f && r.yMax <= g.Safe.yMax + 0.1f, r + " is on the frame");
             for (int i = 0; i < all.Count; i++)
                 for (int j = i + 1; j < all.Count; j++) Assert.AreEqual(0f, HandPlacer.Overlap(all[i], all[j]), 0.5f, "two elements overlap");
-            Assert.AreEqual(g.Cell(1, 0).x, top.center.x, 0.1f);   // rule 2
-            Assert.AreEqual(g.Cell(g.Cols - 2, 0).x, stock.center.x, 0.1f);
-            Assert.AreEqual(TableGeometry.Gap * 1.5f, g.Cell(0, g.Rows - 1).y - g.Card.y / 2 - top.yMax, 0.1f);   // rule 3
-            Assert.GreaterOrEqual(lowest, top.yMax + TableGeometry.Gap * 1.5f - 0.1f);
+            // rule 2: the bottom row is the same on every level of this device
+            Assert.AreEqual(g.BottomCell(TableGeometry.TableCardSlot).x, top.center.x, 0.1f);
+            Assert.AreEqual(g.BottomCell(TableGeometry.StockSlot).x, stock.center.x, 0.1f);
+            Rect row;
+            if (_rowOn.TryGetValue(d.Name, out row))
+            {
+                Assert.AreEqual(row.center.x, top.center.x, 0.1f, "the table card moved");
+                Assert.AreEqual(row.center.y, top.center.y, 0.1f, "the table card moved");
+                Assert.AreEqual(row.width, top.width, 0.1f, "the table card changed its size");
+            }
+            else _rowOn[d.Name] = top;
+            Assert.GreaterOrEqual(lowest, top.yMax + TableGeometry.Gap * 1.5f - 0.1f);   // rule 3
 
             var panel = LocalRect(root, (RectTransform)root.Find("Message"));   // rule 5: nothing of the upper panel over the cards
             Assert.Greater(panel.yMin, g.Block.yMax);

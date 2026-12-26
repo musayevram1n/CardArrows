@@ -10,7 +10,7 @@ namespace CardArrows.UI
     [ExecuteAlways]   // the screen preview tool renders outside Play mode
     public sealed class BoardLayout : MonoBehaviour
     {
-        struct BottomItem { public RectTransform Rect; public float Column, Height; }
+        struct BottomItem { public RectTransform Rect; public int Slot; public float Height; }
 
         int _cols, _rows;
         float _top;
@@ -44,10 +44,11 @@ namespace CardArrows.UI
         }
 
         /// <summary>Keeps an element of the screen root in the bottom row.</summary>
+        /// <param name="slot">Place in the row (TableGeometry.Slots).</param>
         /// <param name="height">Share of the card height (the width is always one card).</param>
-        public void AddToBottomRow(RectTransform rt, float column, float height = 1f)
+        public void AddToBottomRow(RectTransform rt, int slot, float height = 1f)
         {
-            var item = new BottomItem { Rect = rt, Column = column, Height = height };
+            var item = new BottomItem { Rect = rt, Slot = slot, Height = height };
             _bottom.Add(item);
             Place(item);
         }
@@ -76,7 +77,7 @@ namespace CardArrows.UI
         {
             if (item.Rect == null) return;
             var middle = new Vector2(0.5f, 0.5f);
-            UiFactory.Place(item.Rect, middle, middle, Geometry.BottomCell(item.Column), new Vector2(Geometry.Card.x, Geometry.Card.y * item.Height));
+            UiFactory.Place(item.Rect, middle, middle, Geometry.BottomCell(item.Slot), new Vector2(Geometry.RowCard.x, Geometry.RowCard.y * item.Height));
         }
     }
 }

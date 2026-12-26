@@ -60,8 +60,14 @@ namespace CardArrows.Core
             UpdateStatus();
         }
 
-        /// <summary>One more life (an accepted offer). A game lost for lack of lives goes on.</summary>
+        /// <summary>Lives given back by an accepted "continue" offer (GDD 6.3).</summary>
+        public const int ContinueLives = 3;
+
+        /// <summary>One more life. A game lost for lack of lives goes on.</summary>
         public void AddLife() { Lives++; UpdateStatus(); }
+
+        /// <summary>Full lives again (an accepted offer). A game lost for lack of lives goes on.</summary>
+        public void RefillLives() { Lives = ContinueLives; UpdateStatus(); }
 
         /// <summary>Position as the solver and the balance bot see it.</summary>
         public BoardIndex Index { get { return _index; } }

@@ -42,7 +42,7 @@ namespace CardArrows.Tests
                 var stock = Game.Root.Find("Stock").gameObject;
                 Assert.AreEqual(level == 3, stock.activeSelf, "Level " + level);
                 float x = ((RectTransform)Game.Root.Find("Top")).anchoredPosition.x;
-                Assert.AreEqual(Game.Layout.Geometry.Cell(1, 0).x, x, 0.1f, "Level " + level + ": the table card is in the second column");
+                Assert.AreEqual(Game.Layout.Geometry.BottomCell(TableGeometry.TableCardSlot).x, x, 0.1f, "Level " + level + ": the table card keeps its place");
             }
         }
     }
