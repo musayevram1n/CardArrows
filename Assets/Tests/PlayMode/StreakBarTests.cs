@@ -35,10 +35,10 @@ namespace CardArrows.Tests
                     if (Game.State.CanTake(v.X, v.Y)) { Tap(v.X, v.Y); break; }
             }
             Assert.Greater(Game.Streak.Points, 0);
-            Assert.IsTrue(Game.Root.Find("Streak/Fill").gameObject.activeSelf);
+            Assert.IsTrue(Game.Root.Find("Streak/Track/Fill").gameObject.activeSelf);
             Click(Game.Root, "Stock");
             Assert.AreEqual(0, Game.Streak.Points);
-            Assert.IsFalse(Game.Root.Find("Streak/Fill").gameObject.activeSelf);
+            Assert.IsFalse(Game.Root.Find("Streak/Track/Fill").gameObject.activeSelf);
         }
 
         [UnityTest]

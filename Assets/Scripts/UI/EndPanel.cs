@@ -37,7 +37,8 @@ namespace CardArrows.UI
                 var starTransforms = new Transform[3];
                 for (int i = 0; i < 3; i++)
                 {
-                    var s = UiFactory.IconImage(box.transform, "Star" + i, Vector2.zero, Vector2.zero, Icon.Star, i < stars ? Theme.StarOn : Theme.StarOff);
+                    var s = UiFactory.ArtIcon(box.transform, "Star" + i, Vector2.zero, Vector2.zero, UiIcon.Star);
+                    s.color = i < stars ? Color.white : Theme.IconOff;
                     UiFactory.Place(s.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2((i - 1) * 170f, y - 5), new Vector2(140, 140));
                     starTransforms[i] = s.transform;
                 }

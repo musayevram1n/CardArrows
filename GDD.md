@@ -379,6 +379,9 @@ Qiymətlər buraxılışdan əvvəl rəqiblərə baxılaraq təyin ediləcək (o
    - Bütün kartların nisbəti həmişə **5:7**-dir.
    - **Alt sıra bütün səviyyələrdə eynidir** (yeri, ölçüsü, aralıqları): lövhənin ölçüsündən asılı deyil, yalnız ekrandan asılıdır. 5 yer bərabər aralıqla düzülür: İpucu, masa kartı, Joker, koloda (Çək), Geri al. Hər düymənin öz yeri var; hələ açılmayan düymənin yeri boş qalır.
    - Masa kartı və koloda ən böyük lövhənin (6×7) kartı ölçüsündədir. Lövhə alt sıranın üstündə ona sığan ən böyük ölçüdədir, kiçik lövhələrin kartları daha böyük olur. Lövhə ilə alt sıra arasındakı boşluq ən azı kartlar arası boşluğun 1,5 qatıdır.
+   - **Görünüş (şəkillər):** yuxarıda solda ev ikonlu kvadrat düymə (Menyu), ortada qızılı ornamentli lövhə üstündə "Səviyyə N" (serif şrift, açıq qızılı), sağda dairəvi ox ikonlu düymə (Yenidən başla). Onların altında solda ürəklər (itirilmiş can boz), sağda sikkə ikonu və sayı, ortada seriya zolağı: qızılı haşiyəli zolaq, sağında növbəti mükafat (sikkə "+15" və ya Joker "+1").
+   - Alt sıranın arxasında tünd panel var. İpucu (lampa), Joker (təlxək papağı), Geri al (geri ox) qızılı çərçivəli kvadrat düymələrdir, yazısızdır. Düymənin altında kiçik tünd-qırmızı nişan: say (məsələn "3"), bitibsə sikkə ikonu və qiymət. Koloda kartının sağ-yuxarı küncündə dairəvi nişanda qalan kart sayı.
+   - Qələbə pəncərəsində və səviyyə seçimində ulduzlar şəkildir; qazanılmamış ulduz boz görünür.
    - Kartlar və düymələr masanın qızılı çərçivəsinə dəymir. 6×7 lövhə + alt sıra çərçivənin içində mərkəzdədir. iPhone SE-də kart eni ən azı 44 pt-dir.
    - Bütün düymələrin toxunma sahəsi ən azı 44×44 pt-dir. Elementlər ekran kənarından ən azı 8 pt aralıdır.
    - Bütün ekranlar və pop-up-lar təhlükəsiz zonanın (safe area: kəsik, home indicator) içindədir.

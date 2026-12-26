@@ -97,8 +97,16 @@ namespace CardArrows.Tests
 
             var panel = LocalRect(root, (RectTransform)root.Find("Message"));   // rule 5: nothing of the upper panel over the cards
             Assert.Greater(panel.yMin, g.Block.yMax);
-            float w = PixelRect((RectTransform)root.Find("Top"), cam).width / d.Scale;
-            Assert.GreaterOrEqual(w, 44f, "cards are too small for a finger");
+            foreach (var v in Game.TappableCards())
+            {
+                float w = PixelRect(v.Rect, cam).width / d.Scale;
+                Assert.GreaterOrEqual(w, 44f, "cards are too small for a finger");
+                break;
+            }
+            var tray = LocalRect(root, (RectTransform)root.Find("Tray"));   // the panel of the bottom row: inside the frame, under the row
+            Assert.IsTrue(tray.xMin >= g.Safe.xMin - 0.1f && tray.xMax <= g.Safe.xMax + 0.1f && tray.yMin >= g.Safe.yMin - 0.1f, "the tray is on the frame");
+            Assert.IsTrue(tray.Contains(top.center) && tray.Contains(stock.center), "the tray is not under the row");
+            Assert.Less(tray.yMax, lowest, "the tray reaches the board");
 
             // The pictures cover the whole screen, the frame ends above the home indicator (rule 6).
             var back = App_.BackdropLayer.GetChild(App_.BackdropLayer.childCount - 1);

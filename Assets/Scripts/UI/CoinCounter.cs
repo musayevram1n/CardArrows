@@ -17,7 +17,8 @@ namespace CardArrows.UI
             _right = topRight.x;
             _text = UiFactory.Label(parent, "Coins", Vector2.zero, Vector2.zero, "", 44, Color.white, TextAnchor.MiddleRight);
             UiFactory.Place(_text.rectTransform, Vector2.one, Vector2.one, topRight, new Vector2(300, Height));
-            _icon = UiFactory.IconImage(parent, "CoinIcon", Vector2.zero, Vector2.zero, Icon.Coin, Theme.StarOn).rectTransform;
+            _text.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(2, -2);
+            _icon = UiFactory.ArtIcon(parent, "CoinIcon", Vector2.zero, Vector2.zero, UiIcon.Coin).rectTransform;
             UiFactory.Place(_icon, Vector2.one, Vector2.one, topRight, new Vector2(Height, Height));
         }
 

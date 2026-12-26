@@ -81,10 +81,14 @@ namespace CardArrows.UI
             return new Vector2(Block.xMin + Card.x / 2 + col * (Card.x + Gap), Block.yMax - Card.y / 2 - row * (Card.y + Gap));
         }
 
-        /// <summary>Centre of a place in the bottom row; the places are spread evenly over the row.</summary>
+        /// <summary>Margin inside the panel of the bottom row, share of the row's card width.</summary>
+        public const float RowPad = 0.08f;
+
+        /// <summary>Centre of a place in the bottom row; the places are spread evenly over the row, inside its panel.</summary>
         public Vector2 BottomCell(int slot)
         {
-            return new Vector2(Row.xMin + RowCard.x / 2 + slot * (Row.width - RowCard.x) / (Slots - 1), Row.center.y);
+            float pad = RowCard.x * RowPad;
+            return new Vector2(Row.xMin + pad + RowCard.x / 2 + slot * (Row.width - 2 * pad - RowCard.x) / (Slots - 1), Row.center.y);
         }
 
         /// <summary>The boosters use the places between and beside the cards: first, middle, last.</summary>

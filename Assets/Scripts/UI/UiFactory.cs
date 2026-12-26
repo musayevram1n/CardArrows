@@ -99,6 +99,50 @@ namespace CardArrows.UI
             return img;
         }
 
+        /// <summary>A painted 9-sliced picture (button, plate, tray); its corners keep their proportions at any size.</summary>
+        public static Image Sliced(Transform parent, string name, Sprite sprite)
+        {
+            var img = Box(parent, name, Vector2.zero, Vector2.zero, Color.white);
+            img.sprite = sprite;
+            img.type = Image.Type.Sliced;
+            img.raycastTarget = false;
+            img.gameObject.AddComponent<SliceScale>();
+            return img;
+        }
+
+        /// <summary>A painted icon, untinted.</summary>
+        public static Image ArtIcon(Transform parent, string name, Vector2 anchorMin, Vector2 anchorMax, UiIcon icon)
+        {
+            var img = Box(parent, name, anchorMin, anchorMax, Color.white);
+            img.sprite = Art.IconSprite(icon);
+            img.preserveAspect = true;
+            img.raycastTarget = false;
+            return img;
+        }
+
+        /// <summary>Square navy button with a gold frame and a painted icon; tappable area at least 44 x 44 pt.</summary>
+        public static Button IconButton(Transform parent, string name, UiIcon icon)
+        {
+            var img = Sliced(parent, name, Art.Button);
+            img.raycastTarget = true;
+            var btn = img.gameObject.AddComponent<Button>();
+            btn.targetGraphic = img;
+            img.gameObject.AddComponent<MinTouchArea>();
+            ArtIcon(img.transform, "Icon", new Vector2(0.2f, 0.2f), new Vector2(0.8f, 0.8f), icon);
+            return btn;
+        }
+
+        /// <summary>Serif font of the phone for titles (Georgia / Times on iOS and Windows); the default font if there is none.</summary>
+        public static Font TitleFont
+        {
+            get
+            {
+                if (_titleFont == null) _titleFont = Font.CreateDynamicFontFromOSFont(new[] { "Georgia", "Times New Roman", "Times", "Noto Serif", "serif" }, 48);
+                return _titleFont != null ? _titleFont : DefaultFont;
+            }
+        }
+        static Font _titleFont;
+
         public static void SetLabel(Button b, string text)
         {
             b.GetComponentInChildren<Text>().text = text;

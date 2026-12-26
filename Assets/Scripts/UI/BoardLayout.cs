@@ -10,7 +10,7 @@ namespace CardArrows.UI
     [ExecuteAlways]   // the screen preview tool renders outside Play mode
     public sealed class BoardLayout : MonoBehaviour
     {
-        struct BottomItem { public RectTransform Rect; public int Slot; public float Height; }
+        struct BottomItem { public RectTransform Rect; public int Slot; public Vector2 Size; public float Lift; }
 
         int _cols, _rows;
         float _top;
@@ -44,14 +44,18 @@ namespace CardArrows.UI
         }
 
         /// <summary>Keeps an element of the screen root in the bottom row.</summary>
-        /// <param name="slot">Place in the row (TableGeometry.Slots).</param>
-        /// <param name="height">Share of the card height (the width is always one card).</param>
-        public void AddToBottomRow(RectTransform rt, int slot, float height = 1f)
+        /// <param name="slot">Place in the row (TableGeometry.Slots), or Tray for the panel under the whole row.</param>
+        /// <param name="size">Size as shares of the row's card (width, height).</param>
+        /// <param name="lift">Moves it up by this share of the card height.</param>
+        public void AddToBottomRow(RectTransform rt, int slot, Vector2 size, float lift = 0f)
         {
-            var item = new BottomItem { Rect = rt, Slot = slot, Height = height };
+            var item = new BottomItem { Rect = rt, Slot = slot, Size = size, Lift = lift };
             _bottom.Add(item);
             Place(item);
         }
+
+        /// <summary>Slot value of the panel that lies under the whole bottom row.</summary>
+        public const int Tray = -1;
 
         void OnRectTransformDimensionsChange() { Apply(); }
 
@@ -77,7 +81,11 @@ namespace CardArrows.UI
         {
             if (item.Rect == null) return;
             var middle = new Vector2(0.5f, 0.5f);
-            UiFactory.Place(item.Rect, middle, middle, Geometry.BottomCell(item.Slot), new Vector2(Geometry.RowCard.x, Geometry.RowCard.y * item.Height));
+            var card = Geometry.RowCard;
+            if (item.Slot == Tray) UiFactory.Place(item.Rect, middle, middle, Geometry.Row.center, Geometry.Row.size);
+            else UiFactory.Place(item.Rect, middle, middle, Geometry.BottomCell(item.Slot) + new Vector2(0, card.y * item.Lift), Vector2.Scale(card, item.Size));
+            var slice = item.Rect.GetComponent<SliceScale>();   // corners follow the new size at once
+            if (slice != null) slice.Apply();
         }
     }
 }

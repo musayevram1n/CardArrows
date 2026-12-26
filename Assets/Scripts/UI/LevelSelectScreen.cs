@@ -94,8 +94,8 @@ namespace CardArrows.UI
 
             int stars = progress.GetStars(level);
             for (int s = 0; s < 3; s++)
-                UiFactory.IconImage(cell, "Star" + s, new Vector2(0.17f + s * 0.23f, 0.04f), new Vector2(0.37f + s * 0.23f, 0.26f),
-                    Icon.Star, s < stars ? Theme.StarOn : new Color(1, 1, 1, unlocked ? 0.25f : 0f));
+                UiFactory.ArtIcon(cell, "Star" + s, new Vector2(0.17f + s * 0.23f, 0.04f), new Vector2(0.37f + s * 0.23f, 0.26f), UiIcon.Star)
+                    .color = s < stars ? Color.white : unlocked ? Theme.IconOff : Color.clear;
         }
 
         int CityStars()

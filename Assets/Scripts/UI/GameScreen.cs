@@ -31,7 +31,7 @@ namespace CardArrows.UI
         const float BarHeight = 194f, MessageHeight = 68f;
         /// <summary>From the top of the safe area to the table; the message line reaches a little onto the rim of the table.</summary>
         public const float TopPanelHeight = 236f;
-        const float BoosterShare = 0.62f;   // height of a booster button in the bottom row, share of a card
+        const float TopButton = 100f;       // Menu and Restart: square, as high as the level plate
         CardView[] _views;
         Text _levelText, _messageText;
         CoinCounter _coins;
@@ -43,6 +43,7 @@ namespace CardArrows.UI
         RectTransform _topCard;
         Image[] _hearts;
         Button _stockButton;
+        Text _stockCount;
         CanvasGroup _stockGroup;
         readonly Dictionary<BoosterType, Button> _boosterButtons = new Dictionary<BoosterType, Button>();
         RectTransform _pointer;
@@ -109,27 +110,26 @@ namespace CardArrows.UI
 
         void BuildTopBar()
         {
-            var menu = UiFactory.TextButton(_root, "Menu", Vector2.zero, Vector2.zero,
-                Localization.T("ui.menu"), 36, Theme.BarDark, Color.white);
-            UiFactory.Place((RectTransform)menu.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(UiFactory.Edge, -UiFactory.Edge), new Vector2(220, 96));
+            var menu = UiFactory.IconButton(_root, "Menu", UiIcon.Home);
+            UiFactory.Place((RectTransform)menu.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(UiFactory.Edge, -UiFactory.Edge), new Vector2(TopButton, TopButton));
             menu.onClick.AddListener(() => LeaveWithConfirm("confirm.leave", () => _app.ShowHome()));
             _hearts = new Image[GameState.StartLives];
             for (int i = 0; i < _hearts.Length; i++)
             {
-                _hearts[i] = UiFactory.IconImage(_root, "Heart" + i, Vector2.zero, Vector2.zero, Icon.Heart, Theme.HeartOn);
-                UiFactory.Place(_hearts[i].rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(28 + i * 66, -134), new Vector2(56, 56));
+                _hearts[i] = UiFactory.ArtIcon(_root, "Heart" + i, Vector2.zero, Vector2.zero, UiIcon.Heart);
+                UiFactory.Place(_hearts[i].rectTransform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(28 + i * 66, -134), new Vector2(58, 58));
             }
-            var title = UiFactory.RoundBox(_root, "LevelBox", Vector2.zero, Vector2.zero, Theme.BarDark);
-            title.raycastTarget = false;
-            UiFactory.Place(title.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -UiFactory.Edge), new Vector2(440, 96));
-            _levelText = UiFactory.Label(_root, "Level", Vector2.zero, Vector2.zero, "", 48, Color.white, TextAnchor.MiddleCenter);
-            UiFactory.Place(_levelText.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -UiFactory.Edge), new Vector2(400, 96));
+            var plate = UiFactory.Sliced(_root, "LevelBox", Art.Plate);
+            UiFactory.Place(plate.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -UiFactory.Edge), new Vector2(460, TopButton));
+            _levelText = UiFactory.Label(_root, "Level", Vector2.zero, Vector2.zero, "", 48, Theme.LightGold, TextAnchor.MiddleCenter);
+            UiFactory.Place(_levelText.rectTransform, new Vector2(0.5f, 1), new Vector2(0.5f, 1), new Vector2(0, -UiFactory.Edge), new Vector2(330, TopButton));
+            _levelText.font = UiFactory.TitleFont;
+            _levelText.gameObject.AddComponent<Shadow>().effectDistance = new Vector2(2, -2);
             _levelText.resizeTextForBestFit = true;
             _levelText.resizeTextMinSize = 24;
             _levelText.resizeTextMaxSize = 48;
-            var restart = UiFactory.TextButton(_root, "Restart", Vector2.zero, Vector2.zero,
-                Localization.T("ui.restart"), 36, Theme.BarDark, Color.white);
-            UiFactory.Place((RectTransform)restart.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-UiFactory.Edge, -UiFactory.Edge), new Vector2(220, 96));
+            var restart = UiFactory.IconButton(_root, "Restart", UiIcon.Restart);
+            UiFactory.Place((RectTransform)restart.transform, new Vector2(1, 1), new Vector2(1, 1), new Vector2(-UiFactory.Edge, -UiFactory.Edge), new Vector2(TopButton, TopButton));
             restart.onClick.AddListener(() => LeaveWithConfirm("confirm.restart", () => _app.ShowGame(_levelNumber)));
             _coins = new CoinCounter(_root, new Vector2(-UiFactory.Edge - 4, -132));
             bool rewardsLeft = Streak.IsActiveAt(_levelNumber) && StreakPaid < Streak.MaxFills;
@@ -144,23 +144,63 @@ namespace CardArrows.UI
                 var t = Boosters.All[i];
                 if (!Boosters.IsUnlockedAt(t, _levelNumber)) continue;
                 var type = t;
-                var b = UiFactory.TextButton(_root, "Booster " + t, Vector2.zero, Vector2.zero, "", 30, Theme.ButtonBlue, Color.white);
-                var label = b.GetComponentInChildren<Text>();
-                label.rectTransform.anchorMin = new Vector2(0.05f, 0.04f);
-                label.rectTransform.anchorMax = new Vector2(0.95f, 0.96f);
-                label.verticalOverflow = VerticalWrapMode.Truncate;
-                label.resizeTextForBestFit = true; label.resizeTextMinSize = 18; label.resizeTextMaxSize = 34;
-                _layout.AddToBottomRow((RectTransform)b.transform, TableGeometry.BoosterSlot(i), BoosterShare);   // each booster keeps its own place
+                var b = UiFactory.IconButton(_root, "Booster " + t, BoosterIcons[i]);
+                // a square button, a little above the middle of the row so that its badge fits under it
+                _layout.AddToBottomRow((RectTransform)b.transform, TableGeometry.BoosterSlot(i), new Vector2(BoosterSide, BoosterSide * TableGeometry.Aspect), 0.06f);
                 b.onClick.AddListener(() => OnBooster(type));
                 _boosterButtons[t] = b;
+                _boosterBadges[t] = new Badge(b.transform);
             }
         }
 
+        static readonly UiIcon[] BoosterIcons = { UiIcon.Hint, UiIcon.Joker, UiIcon.Undo };   // same order as Boosters.All
+        const float BoosterSide = 0.84f;    // booster button side, share of the row card's width
+        const float RowCardShare = 0.88f;   // table card and stock inside the panel, share of the row's card
+
+        /// <summary>Small dark red badge under a booster: how many the player has, or the price (coin + number).</summary>
+        sealed class Badge
+        {
+            readonly Text _text;
+            readonly RectTransform _coin;
+
+            public Badge(Transform button)
+            {
+                var box = UiFactory.RoundBox(button, "Badge", new Vector2(0.1f, -0.2f), new Vector2(0.9f, 0.16f), Theme.BadgeRed);
+                box.raycastTarget = false;
+                box.gameObject.AddComponent<Outline>().effectColor = Theme.BadgeRim;
+                // the badge is about 2.2 times as wide as high: the coin is a square at its left end
+                _coin = UiFactory.ArtIcon(box.transform, "Coin", new Vector2(0.06f, 0.12f), new Vector2(0.38f, 0.88f), UiIcon.Coin).rectTransform;
+                _text = UiFactory.Label(box.transform, "Label", new Vector2(0.06f, 0.04f), new Vector2(0.94f, 0.96f), "", 30, Color.white, TextAnchor.MiddleCenter);
+                _text.fontStyle = FontStyle.Bold;
+                _text.verticalOverflow = VerticalWrapMode.Truncate;
+                _text.resizeTextForBestFit = true; _text.resizeTextMinSize = 14; _text.resizeTextMaxSize = 30;
+            }
+
+            public string Text { get { return _text.text; } }
+
+            /// <param name="price">Shown with a coin when the player has none left.</param>
+            public void Show(int count, int price)
+            {
+                bool coin = count <= 0;
+                _text.text = coin ? price.ToString() : count.ToString();
+                _coin.gameObject.SetActive(coin);
+                _text.rectTransform.anchorMin = new Vector2(coin ? 0.38f : 0.06f, 0.04f);
+            }
+        }
+
+        readonly Dictionary<BoosterType, Badge> _boosterBadges = new Dictionary<BoosterType, Badge>();
+
+        /// <summary>The number on a booster's badge (for tests).</summary>
+        public string BoosterBadge(BoosterType t) { return _boosterBadges[t].Text; }
+
         void BuildFoundationAndStock()
         {
+            var tray = UiFactory.Sliced(_root, "Tray", Art.Tray);
+            _layout.AddToBottomRow(tray.rectTransform, BoardLayout.Tray, Vector2.one);
+            var cardSize = new Vector2(RowCardShare, RowCardShare);
             _topCard = UiFactory.Rect(_root, "Top", Vector2.zero, Vector2.zero);
             _topFace = CardFace.Create(_topCard);
-            _layout.AddToBottomRow(_topCard, TableGeometry.TableCardSlot);
+            _layout.AddToBottomRow(_topCard, TableGeometry.TableCardSlot, cardSize);
             _suitGlow = UiFactory.IconImage(_topCard, "SuitGlow", CardFace.MiddleMin, CardFace.MiddleMax, Icon.Spade, Theme.Glow);
             _suitGlow.gameObject.AddComponent<Pulse>();
             _topSuit = UiFactory.IconImage(_topCard, "BigSuit", CardFace.MiddleMin + new Vector2(0.07f, 0.05f), CardFace.MiddleMax - new Vector2(0.07f, 0.05f), Icon.Spade, Theme.Ink);
@@ -172,12 +212,15 @@ namespace CardArrows.UI
             _stockButton.transition = Selectable.Transition.None;
             stock.gameObject.AddComponent<MinTouchArea>();
             _stockGroup = stock.gameObject.AddComponent<CanvasGroup>();
-            var count = UiFactory.RoundBox(stock, "Count", new Vector2(0.1f, 0.07f), new Vector2(0.9f, 0.29f), Theme.StockLabel);
-            count.raycastTarget = false;
-            var label = UiFactory.Label(count.transform, "Label", new Vector2(0.05f, 0f), new Vector2(0.95f, 1f), "", 40, Color.white, TextAnchor.MiddleCenter);
-            label.verticalOverflow = VerticalWrapMode.Truncate;
-            label.resizeTextForBestFit = true; label.resizeTextMinSize = 16; label.resizeTextMaxSize = 40;
-            _layout.AddToBottomRow(stock, TableGeometry.StockSlot);
+            // round badge in the top right corner: cards left in the stock
+            // a circle 0.4 card wide: on a 5:7 card that is 0.4 * 5 / 7 of its height
+            var rim = UiFactory.IconImage(stock, "Count", new Vector2(0.56f, 0.684f), new Vector2(0.96f, 0.97f), Icon.Circle, Theme.BadgeRim);
+            var count = UiFactory.IconImage(rim.transform, "Fill", new Vector2(0.08f, 0.08f), new Vector2(0.92f, 0.92f), Icon.Circle, Theme.BadgeRed);
+            _stockCount = UiFactory.Label(count.transform, "Label", new Vector2(0.1f, 0.1f), new Vector2(0.9f, 0.9f), "", 40, Color.white, TextAnchor.MiddleCenter);
+            _stockCount.fontStyle = FontStyle.Bold;
+            _stockCount.verticalOverflow = VerticalWrapMode.Truncate;
+            _stockCount.resizeTextForBestFit = true; _stockCount.resizeTextMinSize = 14; _stockCount.resizeTextMaxSize = 40;
+            _layout.AddToBottomRow(stock, TableGeometry.StockSlot, cardSize);
             _stockButton.onClick.AddListener(OnStockClicked);
             // Levels 1-2: nothing to draw.
             stock.gameObject.SetActive(_level.Stock.Count > 0);
@@ -513,19 +556,17 @@ namespace CardArrows.UI
                 v.Glow.enabled = highlight && _state.Status == GameStatus.Playing && _state.CanTake(v.X, v.Y);
             }
 
-            for (int i = 0; i < _hearts.Length; i++) _hearts[i].color = i < _state.Lives ? Theme.HeartOn : Theme.HeartOff;
+            for (int i = 0; i < _hearts.Length; i++) _hearts[i].color = i < _state.Lives ? Color.white : Theme.IconOff;
 
             _levelText.text = Localization.T("ui.level", _levelNumber);
 
-            UiFactory.SetLabel(_stockButton, Localization.T("ui.draw", _state.StockCount));
+            _stockCount.text = _state.StockCount.ToString();
             _stockButton.interactable = _state.CanDraw;
             _stockGroup.alpha = _state.StockCount > 0 ? 1f : 0.35f;
 
             foreach (var kv in _boosterButtons)
             {
-                int count = _app.Boosters.Count(kv.Key);
-                string second = count > 0 ? count.ToString() : Localization.T("booster.price", Boosters.Price(kv.Key));
-                UiFactory.SetLabel(kv.Value, BoosterName(kv.Key) + "\n" + second);
+                _boosterBadges[kv.Key].Show(_app.Boosters.Count(kv.Key), Boosters.Price(kv.Key));
                 kv.Value.interactable = _state.Status == GameStatus.Playing;
             }
             if (_streak != null) _streakBar.Show(_streak, StreakPaid);

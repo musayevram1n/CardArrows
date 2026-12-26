@@ -1,5 +1,15 @@
 # PROGRESS
 
+## 26 dekabr axşam: UI şəkilləri oyunda
+- `Art/Incoming`-dəki `button_v1`, `plate_v1`, `tray_v1` və 8 ikon **CardArrows > Import art** ilə `Assets/Art/Resources`-a hazırlanır: `ui_button`, `ui_plate`, `ui_tray` (parıltı və artıq piksellər kəsilir, 9-slice kənarları importer qoyur), `icon_*` (192×192 şəffaf kvadrat). `icons_v1.png` (8 ikonun birgə vərəqi) istifadə olunmur, yalnız mənbə kimi saxlanılır.
+- Yeni `SliceScale`: 9-slice şəklin küncləri elementin hündürlüyünə görə miqyaslanır, kiçik düymədə də, böyük paneldə də qızılı çərçivə eyni nisbətdə görünür.
+- Yuxarı sıra: ev və restart ikonlu kvadrat düymələr (100×100, toxunma sahəsi `MinTouchArea` ilə ≥ 44 pt), ortada lövhə üstündə serif başlıq (telefonun Georgia / Times şrifti; yoxdursa adi şrift). Ürəklər və sikkə şəkildir.
+- **"Rəqəmsiz ikinci sikkə"** seriya zolağının mükafat ikonu idi: zolağın tünd fonu şəhər şəklinin üstündə görünmürdü, sikkə tək qalırdı. İndi zolaq qızılı haşiyəlidir, mükafatın yanında miqdarı yazılır ("+15", Joker üçün "+1").
+- Alt sıra: arxada `ui_tray`; masa kartı və koloda panelin içində (sıra kartının 88%-i); kömək düymələri kvadrat, altında tünd-qırmızı nişan; koloda sayı kartın küncündə dairəvi nişandadır ("Çək (N)" yazısı yoxdur).
+- Ulduzlar (qələbə pəncərəsi, səviyyə seçimi) `icon_star` şəklidir.
+- Testlər: EditMode 123/123, PlayMode 57/57 (yeni `UiArtTests`). Unity redaktoru açıq olduğu üçün testlər layihənin surətində işlədildi, yaranan şəkillər və `.meta` faylları geri köçürüldü.
+- Ekran şəkilləri `Logs/ScreenPreview`: `se_*`, `12pro_*`, `15pro_*`, `15promax_*` və `layout_*`.
+
 ## 26 dekabr: sahibin qərarları
 - **Canlar:** hər səviyyədə 3 can, hər səhv (yolu bağlı karta toxunmaq) 1 can aparır. Canlar bitəndə təklif artıq **+3 can** verir (əvvəl +1 idi), canlar yenidən dolur. Səbəb: +1 can çox kiçik kömək idi, sahib dolu canla davam istədi.
 - **Sarı işıqlandırma** yalnız 1–3-cü səviyyələrdə (əvvəl 1–10). Səbəb: 4–10-da oyunçunu darıxdırırdı, oyunun özünü öyrənməli olduğu yeri göstərirdi.
