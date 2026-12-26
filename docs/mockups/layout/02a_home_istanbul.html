@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="az">
+<head>
+<meta charset="utf-8">
+<title>Ev: oyun açılanda</title>
+</head>
+<body>
+<!-- LAYOUT REFERENCE, 390x844 pt. asset:<name> = file in Art/Incoming -->
+
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@400;600;700;800&amp;family=Noto+Serif:ital,wght@0,600;0,800;1,800&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.scr{width:390px;height:844px;position:relative;overflow:hidden;background:#0B1A33;font-family:'Noto Sans',sans-serif;color:#F7F1E3}
+.ser{font-family:'Noto Serif',serif}
+.a{position:absolute}
+.c{display:flex;align-items:center;justify-content:center;box-sizing:border-box}
+.b{border:0;padding:0;margin:0;cursor:pointer;background-color:transparent;background-repeat:no-repeat;background-position:center;background-size:100% 100%}
+.t{margin:0;text-align:center;text-wrap:balance}
+.sh{text-shadow:0 1px 3px rgba(0,0,0,.9)}
+</style>
+
+<div class="scr">
+  <img src="asset:bg_istanbul_v1" alt="İstanbul gecə mənzərəsi" style="position:absolute;left:0;top:0;width:390px;height:844px;display:block">
+  <div class="a" style="inset:0;background:linear-gradient(rgba(11,26,51,.45),rgba(11,26,51,0) 24%,rgba(11,26,51,.1) 50%,rgba(11,26,51,.85) 84%)"></div>
+  <button class="a b" aria-label="Sikkə al" style="left:16px;top:58px;width:148px;height:44px;padding:2px 0;font:inherit"><span style="position:absolute;left:0;top:2px;width:148px;height:40px">
+    <img src="asset:pill_v1" alt="" aria-hidden="true" style="position:absolute;left:16px;top:0;width:132px;height:40px">
+    <img src="asset:icon_coin_v2" alt="Sikkə" style="position:absolute;left:0;top:-2px;width:44px;height:44px">
+    <span class="a c" style="left:44px;top:0;width:68px;height:40px;font:800 18px 'Noto Sans',sans-serif;color:#fff;white-space:nowrap">2 340</span>
+    <span class="a b c" style="left:113px;top:5px;width:30px;height:30px;background-image:url(asset:btn_round_v1)"><img src="asset:icon_plus_v2" alt="" aria-hidden="true" style="display:block;width:14px;height:14px;"></span>
+  </span></button>
+  <button class="a b c" aria-label="Ayarlar" style="left:322px;top:54px;width:52px;height:52px;background-image:url(asset:btn_square_v1)"><img src="asset:icon_settings_v2" alt="" aria-hidden="true" style="display:block;width:27px;height:27px;"></button>
+  <div class="a c" style="left:70px;top:122px;width:250px;height:58px;background:url(asset:title_plate_v2) center/100% 100% no-repeat;padding-bottom:2px">
+    <h1 class="ser" style="margin:0;font-size:22px;line-height:1;font-weight:800;color:#F3D48A;white-space:nowrap">İstanbul</h1>
+  </div>
+  <div class="a" role="progressbar" aria-valuenow="65" aria-valuemin="0" aria-valuemax="100" aria-label="Şəhərdə keçilmiş səviyyələr" style="left:80px;top:188px;width:230px;height:20px;background:url(asset:progress_bar_v1) center/100% 100% no-repeat">
+    <div class="a" style="left:5.4px;top:5.4px;width:142.5px;height:9.2px;border-radius:99px;background:linear-gradient(#FBE7A6,#E0B455 50%,#B9862B)"></div>
+  </div>
+  <div class="a c" style="left:0px;top:213px;width:390px;height:24px"><div class="c" style="height:24px;padding:0 12px;border-radius:12px;background:rgba(5,12,28,.72);gap:6px;font:600 13px/24px 'Noto Sans',sans-serif;color:#F7F1E3;white-space:nowrap">13 / 20 səviyyə</div></div>
+  <button class="a b c" aria-label="Gündəlik tapmaca" style="left:16px;top:296px;width:62px;height:62px;background-image:url(asset:btn_square_v1)"><img src="asset:icon_calendar_v2" alt="" aria-hidden="true" style="display:block;width:32px;height:32px;"><span class="a c" style="right:-8px;top:-8px;width:26px;height:26px;background:url(asset:badge_v1) center/100% 100%;font:800 14px/1 'Noto Sans',sans-serif;color:#fff;padding-bottom:1px">!</span></button>
+  <span class="a sh" style="left:2px;top:362px;width:90px;text-align:center;font:800 13px/16px 'Noto Sans',sans-serif;color:#F3D48A">Gündəlik</span>
+  <button class="a b c" aria-label="Şəhər xəritəsi" style="left:312px;top:296px;width:62px;height:62px;background-image:url(asset:btn_square_v1)"><img src="asset:icon_map_v2" alt="" aria-hidden="true" style="display:block;width:32px;height:32px;"></button>
+  <span class="a sh" style="left:298px;top:362px;width:90px;text-align:center;font:800 13px/16px 'Noto Sans',sans-serif;color:#F3D48A">Xəritə</span>
+  <button class="a b c" aria-label="Səyahət albomu" style="left:312px;top:398px;width:62px;height:62px;background-image:url(asset:btn_square_v1)"><img src="asset:icon_album_v2" alt="" aria-hidden="true" style="display:block;width:32px;height:32px;"></button>
+  <span class="a sh" style="left:298px;top:464px;width:90px;text-align:center;font:800 13px/16px 'Noto Sans',sans-serif;color:#F3D48A">Albom</span>
+  <div class="a" style="left:55px;top:316px;width:280px;height:280px;background:radial-gradient(closest-side,rgba(243,212,138,.38),rgba(243,212,138,0))"></div>
+      <button class="a b" aria-label="Səviyyə 34, oyna" style="left:115px;top:376px;width:160px;height:160px;background-image:url(asset:btn_square_v1)">
+        <span class="a ser" style="left:0;top:36px;width:160px;text-align:center;font-size:18px;line-height:24px;font-weight:600;color:#F3D48A">Səviyyə</span>
+        <span class="a" style="left:0;top:62px;width:160px;text-align:center;font:800 56px/62px 'Noto Sans',sans-serif;color:#F7F1E3;text-shadow:0 3px 0 #050B18">34</span>
+      </button>
+      <button class="a b c" style="left:60px;top:668px;width:270px;height:62px;background-image:url(asset:btn_gold_v1);font:800 24px 'Noto Sans',sans-serif;color:#2A1D05;padding-bottom:2px;box-sizing:border-box">Oyna</button>
+  <nav class="a" style="left:0;top:744px;width:390px;height:100px">
+    <img src="asset:tabbar_bg" alt="" aria-hidden="true" style="position:absolute;left:-6px;top:0;width:402px;height:112px;max-width:none">
+    <button class="a b" aria-label="Mağaza" style="left:24px;top:16px;width:114px;height:64px">
+      <img src="asset:icon_shop_v2" alt="" aria-hidden="true" style="position:absolute;left:42px;top:8px;width:30px;height:30px;filter:saturate(.35) brightness(.78)">
+      <span class="a" style="left:0;top:42px;width:114px;text-align:center;font:600 12px/16px 'Noto Sans',sans-serif;color:#A9B4CE">Mağaza</span></button>
+    <button class="a b" aria-label="Ev" aria-current="page" style="left:138px;top:16px;width:114px;height:64px"><span class="a" style="left:7px;top:0;width:100px;height:64px;background:radial-gradient(closest-side,rgba(243,212,138,.42),rgba(243,212,138,0))"></span>
+      <img src="asset:icon_home_v2" alt="" aria-hidden="true" style="position:absolute;left:42px;top:8px;width:30px;height:30px">
+      <span class="a" style="left:0;top:42px;width:114px;text-align:center;font:800 12px/16px 'Noto Sans',sans-serif;color:#F3D48A">Ev</span></button>
+    <button class="a b" aria-label="Albom" style="left:252px;top:16px;width:114px;height:64px">
+      <img src="asset:icon_album_v2" alt="" aria-hidden="true" style="position:absolute;left:42px;top:8px;width:30px;height:30px;filter:saturate(.35) brightness(.78)">
+      <span class="a" style="left:0;top:42px;width:114px;text-align:center;font:600 12px/16px 'Noto Sans',sans-serif;color:#A9B4CE">Albom</span></button>
+  </nav>
+
+</div>
+
+</body>
+</html>
