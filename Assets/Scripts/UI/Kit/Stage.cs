@@ -19,6 +19,10 @@ namespace CardArrows.UI
         public RectTransform Shades { get; private set; }
         public RectTransform Screens { get; private set; }
         public RectTransform Popups { get; private set; }
+        /// <summary>The table picture of the game screen over the city, or null.</summary>
+        public CanvasGroup Table;
+        /// <summary>A popup that stands in front of the city without the table.</summary>
+        public RectTransform WithoutTable;
 
         /// <summary>
         /// Normalised safe area (0..1 of the screen) to use instead of Screen.safeArea.
@@ -73,8 +77,14 @@ namespace CardArrows.UI
         /// </summary>
         public void HideBehindPopups()
         {
-            float target = Popups.childCount > 0 ? 0 : 1;
-            _behind.alpha = Application.isPlaying ? Mathf.MoveTowards(_behind.alpha, target, Time.unscaledDeltaTime / 0.15f) : target;
+            Fade(_behind, Popups.childCount == 0);
+            if (Table != null) Fade(Table, WithoutTable == null || WithoutTable.parent != Popups);
+        }
+
+        static void Fade(CanvasGroup group, bool visible)
+        {
+            float target = visible ? 1 : 0;
+            group.alpha = Application.isPlaying ? Mathf.MoveTowards(group.alpha, target, Time.unscaledDeltaTime / 0.15f) : target;
         }
 
         static Rect CurrentSafeArea()

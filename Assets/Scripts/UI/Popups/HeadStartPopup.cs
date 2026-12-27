@@ -12,6 +12,7 @@ namespace CardArrows.UI
         public static Popup Show(App app, string title, int cards, bool free, Action onYes, Action onNo)
         {
             var p = Popup.Open(app.Stage, Name, title);
+            app.Stage.WithoutTable = p.Root;
             var box = p.Content.Box("Picture", 170, 118);
             Back(box, 24, 8);
             Back(box, 74, -8);

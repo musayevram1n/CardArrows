@@ -41,7 +41,9 @@ namespace CardArrows.UI
             var layer = Kit.Fill(stage.Backdrops, "City");
             layer.offsetMin = new Vector2(0, size.y - height);
             CoverPicture.Create(layer, Art.Background(city));
-            CoverPicture.Create(Kit.Fill(layer, "Table"), Art.Table(city), TableFrom, TableTo, phone);
+            var table = Kit.Fill(layer, "Table");
+            stage.Table = table.gameObject.AddComponent<CanvasGroup>();
+            CoverPicture.Create(table, Art.Table(city), TableFrom, TableTo, phone);
             var top = Kit.Rect(stage.Shades, "TopShade", 0, 0, 10, 200);   // behind the title and the lives
             top.anchorMin = new Vector2(0, 1); top.anchorMax = Vector2.one;
             top.sizeDelta = new Vector2(0, 200);

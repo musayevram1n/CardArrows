@@ -1,9 +1,7 @@
 using System;
-using System.Collections.Generic;
 using CardArrows.Core;
 using CardArrows.Meta;
 using UnityEngine;
-using UnityEngine.UI;
 
 namespace CardArrows.UI
 {
@@ -27,7 +25,7 @@ namespace CardArrows.UI
             public string Note;
         }
 
-        /// <param name="animate">The first time stars and confetti come one after another.</param>
+        /// <param name="animate">The first time the stars come one after another and several bursts of confetti at once.</param>
         public static Popup Show(App app, Data d, bool animate, Action onDouble, Action onNext)
         {
             var p = Popup.Open(app.Stage, Name, Localization.T("win.title"));
@@ -51,11 +49,10 @@ namespace CardArrows.UI
                               r => Parts.Half(r, "Next", Parts.Look.Gold, Localization.T("ui.next"), 0, 0, onNext));
             else p.Add(r => Parts.Wide(r, "Next", Parts.Look.Gold, Localization.T("ui.next"), 0, 0, onNext), 20);
             p.Fit();
-            var pieces = AddConfetti(p);
+            AddConfetti(app, p, animate);
             if (!animate) return p;
             app.Play(Anim.ScaleIn(p.Frame));
             app.Play(Anim.StarsOneByOne(stars, d.Stars));
-            app.Play(Confetti.Play(pieces));
             return p;
         }
 
@@ -72,17 +69,25 @@ namespace CardArrows.UI
             if (note != null) p.Content.Text("Note", note, FontKind.Sans, 13, 18.2f, Theme.Sand, 8);
         }
 
-        /// <summary>About 40 pieces above the popup and 16 below it, none behind it.</summary>
-        static List<Image> AddConfetti(Popup p)
+        /// <summary>Fireworks around the popup, never over it. The preview shows pieces that stand still, as in the mockup.</summary>
+        static void AddConfetti(App app, Popup p, bool volley)
         {
             var layer = Kit.Rect(p.Area, "Confetti", 0, 0, ScreenFit.Width, ScreenFit.Height);
             layer.SetSiblingIndex(0);
             var frame = p.Frame;
             float top = -frame.anchoredPosition.y - frame.sizeDelta.y / 2 - Popup.PlateOverlap, bottom = -frame.anchoredPosition.y + frame.sizeDelta.y / 2;
             var none = new Rect[0];
-            var list = Confetti.Scatter(layer, new Rect(8, top - 163, 374, 155), none, 33, 7, 5);
-            list.AddRange(Confetti.Scatter(layer, new Rect(8, bottom + 6, 374, 160), none, 13, 3, 17));
-            return list;
+            if (Application.isPlaying)
+            {
+                float edge = (ScreenFit.Height - app.Stage.Fit.Size.y) / 2 + 40, high = Mathf.Max(edge, top - 130);
+                var left = new Rect(80, high, 90, 60);
+                var right = new Rect(220, high, 90, 60);
+                var below = new Rect(90, bottom + 30, 210, 50);
+                Fireworks.Start(app, layer, new[] { left, right, below }, none, volley);
+                return;
+            }
+            Confetti.Scatter(layer, new Rect(8, top - 163, 374, 155), none, 33, 7, 5);
+            Confetti.Scatter(layer, new Rect(8, bottom + 6, 374, 160), none, 13, 3, 17);
         }
     }
 }

@@ -124,7 +124,6 @@ namespace CardArrows.EditorTools
             finally
             {
                 Stage.SafeAreaOverride = null;
-                WebLinks.Current = null;
                 UnityEngine.Object.DestroyImmediate(go);
                 UnityEngine.Object.DestroyImmediate(camGo);
                 rt.Release();

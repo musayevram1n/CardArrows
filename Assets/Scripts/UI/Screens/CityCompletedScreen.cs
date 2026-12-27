@@ -19,15 +19,18 @@ namespace CardArrows.UI
             RectTransform top = page.Top, m = page.Middle;
             string name = Localization.City(_city);
 
-            var pieces = Confetti.Scatter(m, new Rect(8, 16, 374, 404), new[] { new Rect(0, 54, 390, 74), new Rect(92, 146, 206, 242), new Rect(256, 258, 82, 82) }, 32, 8, (uint)(_city + 1));
-            if (Application.isPlaying) _app.StartCoroutine(Confetti.Play(pieces));
+            // Fireworks beside the postcard; the preview shows pieces that stand still, as in the mockup.
+            var layer = Kit.Rect(m, "Confetti", 0, 0, ScreenFit.Width, ScreenFit.Height);
+            Rect words = new Rect(0, 54, 390, 74), postcard = new Rect(92, 146, 206, 242), badge = new Rect(256, 258, 82, 82);
+            if (Application.isPlaying) Fireworks.Start(_app, layer, new[] { new Rect(40, 170, 60, 150), new Rect(295, 170, 55, 70), new Rect(120, 0, 150, 30) }, new[] { words }, true);
+            else Confetti.Scatter(layer, new Rect(8, 16, 374, 404), new[] { words, postcard, badge }, 32, 8, (uint)(_city + 1));
 
             Kit.Line(m, "Count", Localization.T("city.count_caps", _city + 1, Cities.Count), FontKind.SansBold, 14, Theme.Sand, 0, 62, 390, 20).Spaced(3);
             Kit.Line(m, "Title", Localization.T("city.completed", name), FontKind.Serif, 27, Theme.GoldLight, 24, 86, 342, 38).HardShadow(2, Theme.GoldDark);
             Postcard.Create(m, "Postcard", Art.Postcard(_city), name, 95, 150, 200, 19);
             Kit.Shadow(m, 33, 4, 6, new Color(0, 0, 0, 0.5f), 264, 266, 66, 66);
-            var badge = Kit.Pic(m, "Badge", Art.Ui("badge_v1"), 264, 266, 66, 66);
-            Kit.Icon(badge.transform, "Icon", UiIcon.Album, 15, 15, 36, 36);
+            var album = Kit.Pic(m, "Badge", Art.Ui("badge_v1"), 264, 266, 66, 66);
+            Kit.Icon(album.transform, "Icon", UiIcon.Album, 15, 15, 36, 36);
 
             var bonus = Parts.InfoBox(m, "Bonus", 16, 432, 174, 78);
             string coins = "+" + Economy.CityCompleteBonus;

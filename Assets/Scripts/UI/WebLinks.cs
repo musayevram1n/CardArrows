@@ -4,7 +4,7 @@ using UnityEngine;
 namespace CardArrows.UI
 {
     /// <summary>
-    /// The web pages of the game. Both addresses are in Assets/Resources/Config/links.json; while one is empty its link is hidden.
+    /// The web pages of the game. Both addresses are in Assets/Resources/Config/links.json. They must be filled in before the release.
     /// </summary>
     [Serializable]
     public sealed class WebLinks
@@ -27,6 +27,6 @@ namespace CardArrows.UI
         /// <summary>The page is asked for in the language of the game.</summary>
         public static string InLanguage(string address, string language) { return address + (address.Contains("?") ? "&" : "?") + "lang=" + language; }
 
-        public static void Open(string address) { Application.OpenURL(InLanguage(address, Localization.Current)); }
+        public static void Open(string address) { if (!string.IsNullOrEmpty(address)) Application.OpenURL(InLanguage(address, Localization.Current)); }
     }
 }

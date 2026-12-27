@@ -21,6 +21,13 @@ namespace CardArrows.Tests
             Assert.IsNotNull(Popup(WinPopup.Name));
             int paid = App_.Progress.Coins - coins;
             Assert.Greater(paid, 0);
+            var confetti = FindIn(Popup(WinPopup.Name), "Confetti");
+            yield return new WaitForSecondsRealtime(0.3f);
+            Assert.Greater(confetti.childCount, Fireworks.PerBurst, "it bursts when the popup opens");
+            var piece = confetti.GetChild(5);
+            Vector3 before = piece.localPosition;
+            yield return new WaitForSecondsRealtime(0.1f);
+            Assert.AreNotEqual(before, piece.localPosition, "it does not stand still");
             PressIn(WinPopup.Name, "Double");
             yield return null;
             Assert.AreEqual(coins + 2 * paid, App_.Progress.Coins);

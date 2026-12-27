@@ -61,10 +61,10 @@ namespace CardArrows.EditorTools
 
         static Shot Small(Shot s) { s.Device = "se"; return s; }
 
-        /// <summary>Over Home, with example addresses for the two links of Settings.</summary>
+        /// <summary>Over Home.</summary>
         static Shot Over(Action<App> open)
         {
-            return new Shot { Show = app => { WebLinks.Current = new WebLinks { privacyPolicy = "https://example.com", termsOfUse = "https://example.com" }; app.ShowHome(); open(app); } };
+            return new Shot { Show = app => { app.ShowHome(); open(app); } };
         }
 
         /// <summary>Row and column as two digits, like "24" = row 2, column 4.</summary>

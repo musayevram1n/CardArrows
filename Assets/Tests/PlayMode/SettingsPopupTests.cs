@@ -28,7 +28,7 @@ namespace CardArrows.Tests
         }
 
         [UnityTest]
-        public IEnumerator AdChoicesAndLinksAppearOnlyWhenTheyWork()
+        public IEnumerator AdChoicesAppearOnlyWhereTheyAreNeededAndLinksAlways()
         {
             App_.ShowHome();
             App_.Consent = new MockConsentService { PrivacyOptionsRequired = false };
@@ -36,14 +36,14 @@ namespace CardArrows.Tests
             App_.ShowSettings();
             yield return null;
             Assert.IsNull(FindIn(Settings_, "AdChoices"));
-            Assert.IsNull(FindIn(Settings_, "Links"), "a link without an address");
+            Assert.IsNotNull(FindIn(Settings_, "Privacy"), "shown before it has an address");
+            Assert.IsNotNull(FindIn(Settings_, "Terms"));
+            PressIn(SettingsPopup.Name, "Privacy");   // opens nothing yet
+            Assert.IsNotNull(Settings_);
             PressIn(SettingsPopup.Name, "Close");
             App_.Consent = new MockConsentService { PrivacyOptionsRequired = true };
-            WebLinks.Current = new WebLinks { privacyPolicy = "https://example.com/privacy" };
             App_.ShowSettings();
             Assert.IsNotNull(FindIn(Settings_, "AdChoices"));
-            Assert.IsNotNull(FindIn(Settings_, "Privacy"));
-            Assert.IsNull(FindIn(Settings_, "Terms"));
             WebLinks.Current = null;
             Assert.AreEqual("https://a.b/c?lang=pt-BR", WebLinks.InLanguage("https://a.b/c", "pt-BR"));
         }

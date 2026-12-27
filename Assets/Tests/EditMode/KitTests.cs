@@ -223,6 +223,24 @@ namespace CardArrows.Tests
         }
 
         [Test]
+        public void TheOfferOfTwoCardsStandsInFrontOfTheCityWithoutTheTable()
+        {
+            Make(390, 844, 47, 34);
+            CityBackdrop.Game(Stage, 0);
+            var pause = Kit.Fill(Stage.Popups, "Pause");
+            Stage.HideBehindPopups();
+            Assert.AreEqual(1f, Stage.Table.alpha, "other popups show the table");
+            Stage.Remove(pause.gameObject);
+            var offer = Kit.Fill(Stage.Popups, HeadStartPopup.Name);
+            Stage.WithoutTable = offer;
+            Stage.HideBehindPopups();
+            Assert.AreEqual(0f, Stage.Table.alpha);
+            Stage.Remove(offer.gameObject);
+            Stage.HideBehindPopups();
+            Assert.AreEqual(1f, Stage.Table.alpha);
+        }
+
+        [Test]
         public void TheCoinNumberIsSmallerFromTenThousandOn()
         {
             Make(390, 844, 47, 34);

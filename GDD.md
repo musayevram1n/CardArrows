@@ -392,7 +392,7 @@ Qiymətlər buraxılışdan əvvəl rəqiblərə baxılaraq təyin ediləcək (o
 
 ## 13. Ayarlar, gizlilik, Apple tələbləri
 - **Ayarlar ekranı:** musiqi, səslər, vibrasiya, dil, alışları bərpa et, gizlilik siyasəti, istifadə şərtləri, versiya nömrəsi. Bu, ayrıca ekran yox, pəncərədir. "Reklam seçimləri" sətri yalnız Google bunu tələb edən ölkələrdə görünür və Google-un formasını açır.
-- **Linklər:** gizlilik siyasəti və istifadə şərtlərinin ünvanı `Assets/Resources/Config/links.json` faylındadır, sonuna `?lang=<dil>` əlavə olunur. Ünvan boşdursa, link görünmür.
+- **Linklər:** gizlilik siyasəti və istifadə şərtlərinin ünvanı `Assets/Resources/Config/links.json` faylındadır, sonuna `?lang=<dil>` əlavə olunur. Hər iki link həmişə görünür. Ünvan boş olanda toxunuş heç nə açmır. **Buraxılışdan əvvəl hər iki ünvan mütləq yazılmalıdır.**
 - **Gizlilik siyasəti:** GitHub Pages-də (pulsuz), App Store Connect-də linki göstərilir.
 - **ATT (izləmə icazəsi):** ilk reklamdan əvvəl, təxminən 8-ci səviyyədən sonra. Əvvəlcə öz izah ekranımız göstərilir, sonra Apple-ın sistem sorğusu. İzah ekranı deyir: seçim iPhone Ayarlarında dəyişir, reklamların sayı dəyişmir. "Məcburi reklam yoxdur" yazılmır, çünki 11-ci səviyyədən səviyyələr arası reklam var.
 - **Yaş reytinqi:** hədəf 4+. Reklam şəbəkəsinin tələbinə görə dəyişə bilər.
@@ -416,7 +416,7 @@ Qiymətlər buraxılışdan əvvəl rəqiblərə baxılaraq təyin ediləcək (o
    - Təhlükəsiz zonası 700 pt-dən qısa olan telefonlarda (375×667) düymələr və alt sıra kiçilir ki, kartlar böyük qalsın.
    - Ev düyməsi Fasiləni açır. **Xəritəyə qayıt / Yenidən başla** səviyyənin ortasında təsdiq soruşur. Hələ heç bir hərəkət edilməyibsə soruşmadan keçir.
 5. **Fasilə:** davam et, yenidən başla, ayarlar, xəritəyə qayıt
-6. **Qələbə:** ulduzlar, kolodada qalan kart və 3 ulduz üçün lazım olan say, sikkə, "ikiqat al" (reklam), "Növbəti"
+6. **Qələbə:** ulduzlar, kolodada qalan kart və 3 ulduz üçün lazım olan say, sikkə, "ikiqat al" (reklam), "Növbəti". Pəncərə açılanda ətrafında konfeti fişəng kimi partlayır, parçalar süzülüb sönür, pəncərə açıq qaldıqca yeniləri partlayır; yerləri hər dəfə başqadır. "Şəhər tamamlandı" ekranında da belədir. Konfeti yazının arxasına və pəncərənin üstünə düşmür
 7. **Uduzma:** qalan kartlar, "+3 kart ilə davam et" (reklam / sikkə), eyni ölçüdə "Xeyr", "Səhvimi göstər" (bax: 6.3)
 8. **Çətin / Çox çətin lenti:** səviyyə başlayanda təxminən 2 saniyə görünür, toxunanda bağlanır
 9. **Yeni kömək və ya yeni kart növü** (pəncərə)

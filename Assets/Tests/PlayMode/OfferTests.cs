@@ -102,8 +102,11 @@ namespace CardArrows.Tests
             Assert.IsNotNull(Popup(HeadStartPopup.Name));
             Assert.AreEqual(removeAds, FindIn(Popup(HeadStartPopup.Name), "No") == null);
             int stock = Game.State.StockCount;
+            yield return new WaitForSecondsRealtime(0.4f);
+            Assert.AreEqual(0f, App_.Stage.Table.alpha, "only the city behind the offer");
             PressIn(HeadStartPopup.Name, answer);
-            yield return null;
+            yield return new WaitForSecondsRealtime(0.4f);
+            Assert.AreEqual(1f, App_.Stage.Table.alpha);
             Assert.AreEqual(stock + (answer == "Yes" ? 2 : 0), Game.State.StockCount);
             Assert.AreEqual(answer == "Yes" && !removeAds ? 1 : 0, ads.Shown);
             yield return OpenLevel(Level);

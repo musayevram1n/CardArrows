@@ -105,18 +105,16 @@ namespace CardArrows.UI
 
         // ---------- links ----------
 
-        /// <summary>Privacy policy | Terms of use. A link without an address is not shown.</summary>
+        /// <summary>Privacy policy | Terms of use. Both are always shown; without an address a tap does nothing.</summary>
         void Links(Popup p)
         {
             var links = WebLinks.Current;
-            bool privacy = !string.IsNullOrEmpty(links.privacyPolicy), terms = !string.IsNullOrEmpty(links.termsOfUse);
-            if (!privacy && !terms) { p.Content.Gap(12); return; }
             var row = p.Content.Box("Links", Width, 44, 6);
-            float w1 = privacy ? WidthOf("settings.privacy") : 0, w2 = terms ? WidthOf("settings.terms") : 0;
+            float w1 = WidthOf("settings.privacy"), w2 = WidthOf("settings.terms");
             float k = Mathf.Min(1, (Width - 1) / (w1 + w2)), x = (Width - (w1 + w2) * k - 1) / 2;
-            if (privacy) Link(row, "Privacy", "settings.privacy", x, w1 * k, links.privacyPolicy);
-            if (privacy && terms) Kit.Pic(row, "Divider", null, x + w1 * k, 15, 1, 14).color = new Color(212 / 255f, 168 / 255f, 75 / 255f, 0.45f);
-            if (terms) Link(row, "Terms", "settings.terms", x + w1 * k + (privacy ? 1 : 0), w2 * k, links.termsOfUse);
+            Link(row, "Privacy", "settings.privacy", x, w1 * k, links.privacyPolicy);
+            Kit.Pic(row, "Divider", null, x + w1 * k, 15, 1, 14).color = new Color(212 / 255f, 168 / 255f, 75 / 255f, 0.45f);
+            Link(row, "Terms", "settings.terms", x + w1 * k + 1, w2 * k, links.termsOfUse);
         }
 
         const float LinkPad = 10;

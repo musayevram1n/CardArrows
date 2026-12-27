@@ -38,7 +38,7 @@
 - **Yeni kartlar:** üzü aşağı (41-ci səviyyədən) və buzlu (101-dən). Saylar GDD 4.3-dədir. İlk dəfə çıxanda qısa izah pəncərəsi açılır (maketdə yoxdur, "Yeni kömək" üslubundadır).
 - **"Səhvimi göstər"** işləyir: axtarış arxa planda gedir, cavab hazır olanda link görünür.
 - İşıqlandırma və əl 1–5-ci səviyyələrdədir. "Az qaldı!" 3 və ya daha az kartdadır.
-- Gizlilik və istifadə şərtləri linkləri `Assets/Resources/Config/links.json` faylındadır. Boş olduqları üçün Ayarlarda görünmürlər.
+- Gizlilik və istifadə şərtləri linkləri `Assets/Resources/Config/links.json` faylındadır. Ünvanlar hələ boşdur: linklər görünür, amma toxunanda heç nə açılmır.
 - Unity menyusu **CardArrows > Mock**: "Reklam seçimləri" sətrini və mağazanın əlçatmaz olduğu halı sınamaq üçün.
 - Testlər: EditMode 239/239, PlayMode 98/98 (hər ekran iPhone SE, 12 Pro, 15 Pro, Pro Max və iPad ölçüsündə, 4 dildə). 03–11 və 16 ekranları maketlə yan-yana müqayisə olunub.
 
@@ -66,12 +66,17 @@ Hər şəklin və yazının yeri maketin ölçü faylı ilə rəqəmlə, 32 ekra
 - Kartın nazik qızılı xətti və əyilmiş kartın kənarı daha hamardır, Jokerin küncləri qalan kartlar kimidir.
 - Pəncərə açıq olanda arxada yalnız şəhər görünür, ekranın özü yox olur, bağlananda qayıdır (`Stage.HideBehindPopups`).
 - Xəritə yolunun nöqtələri, linklərin altxətti, boş kolodanın qırıq xətti, əlin kölgəsi, oyundakı sikkə rəqəmi, "Səhvimi göstər" cümləsindəki işarələr, reklam izahının sətirləri, versiya nömrəsi.
-- **Qəsdən fərqli qalan:** 11-ci səviyyədən masa kartının işarəsi arxasındakı yumşaq işıq maketdə yoxdur, amma GDD 2.8 onu istəyir. "+2 kart" pəncərəsinin arxasında masa da görünür (maketdə yalnız şəhər). Konfetinin yeri maketdəki kimi deyil.
-- Testlər: EditMode 246/246, PlayMode 108/108.
+- **Qəsdən fərqli qalan:** 11-ci səviyyədən masa kartının işarəsi arxasındakı yumşaq işıq maketdə yoxdur, amma GDD 2.8 onu istəyir. Sahibi təsdiqlədi: qalır.
+
+### Sahibinin 27 dekabr qərarları (hazırdır)
+- **"+2 kart" pəncərəsi:** arxada masa yox, maketdəki kimi yalnız şəhər görünür (`Stage.WithoutTable`).
+- **Konfeti fişəng kimidir** (`Fireworks`): Qələbə pəncərəsi və "Şəhər tamamlandı" açılanda partlayır, parçalar süzülüb sönür, sonra tək-tək yeniləri partlayır. Heç nə yerində donub qalmır. Maketdəki kimi sabit parçalar (`Confetti`) yalnız yoxlama şəkillərindədir.
+- **Gizlilik və istifadə şərtləri** sətri Ayarlarda həmişə görünür.
+- Testlər: EditMode 251/251, PlayMode 108/108.
 
 ### Nə qalıb
 - Real iPhone-da yoxlama: GitHub → Actions → "iOS test build". Açılış ekranı, ikon, vibrasiya və sürət yalnız telefonda görünür.
-- Gizlilik və istifadə şərtləri ünvanları (`Assets/Resources/Config/links.json`), əsl qiymətlər.
+- Gizlilik və istifadə şərtləri ünvanları (`Assets/Resources/Config/links.json`): buraxılışdan əvvəl mütləq yazılmalıdır, indi toxunanda heç nə açılmır. Əsl qiymətlər.
 - M6: real reklam, alış, razılıq və statistika SDK-ları, səviyyələr arası reklam.
 - 11 dilin mətnlərini ana dili danışanların oxuması.
 
