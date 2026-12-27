@@ -9,62 +9,32 @@ using UnityEngine.UI;
 namespace CardArrows.Tests
 {
     /// <summary>The hand must not cover the rank, suit or arrow of any card, and must stay on screen.</summary>
-    public class PointerTests
+    public class PointerTests : PlayTestBase
     {
-        App _app;
-
-        [UnitySetUp]
-        public IEnumerator SetUp()
+        void CheckPointer(string where, bool strict)
         {
-            App.AutoStart = false;
-            foreach (var a in Object.FindObjectsByType<App>(FindObjectsSortMode.None)) Object.Destroy(a.gameObject);
-            yield return null;
-            _app = new GameObject("TestApp").AddComponent<App>();
-            var save = new MemorySaveService();
-            _app.Init(save, false);
-        }
-
-        [UnityTearDown]
-        public IEnumerator TearDown()
-        {
-            if (_app != null) Object.Destroy(_app.gameObject);
-            App.AutoStart = true;
-            yield return null;
-        }
-
-        static Rect WorldRect(RectTransform rt)
-        {
-            var c = new Vector3[4];
-            rt.GetWorldCorners(c);
-            return Rect.MinMaxRect(Mathf.Min(c[0].x, c[2].x), Mathf.Min(c[0].y, c[2].y), Mathf.Max(c[0].x, c[2].x), Mathf.Max(c[0].y, c[2].y));
-        }
-
-        static void CheckPointer(GameScreen s, string where, bool strict)
-        {
-            Assert.IsNotNull(s.PointerTarget, where + ": no pointer");
-            var hand = WorldRect(s.Pointer);
-            var root = WorldRect(s.Root);
-            Assert.GreaterOrEqual(hand.xMin, root.xMin - 1, where + ": hand leaves the screen on the left");
-            Assert.LessOrEqual(hand.xMax, root.xMax + 1, where + ": hand leaves the screen on the right");
-            Assert.GreaterOrEqual(hand.yMin, root.yMin - 1, where + ": hand leaves the screen at the bottom");
-            if (!strict) return;
+            var p = Game.Pointer;
+            Assert.IsNotNull(p.Target, where + ": no pointer");
+            var screen = new Rect(0, 0, Game.Layout.Width, Game.Layout.Height);
             foreach (float back in new[] { 0f, HandPlacer.Bob })
-                foreach (var part in HandPlacer.Parts(s.HandPlace, back))
-                    foreach (var info in s.CardInfoRects())
+                foreach (var part in HandPlacer.Parts(p.Place, back))
+                {
+                    Assert.AreEqual(part.width * part.height, HandPlacer.Overlap(part, screen), 1f, where + ": the hand leaves the screen");
+                    if (!strict) continue;
+                    foreach (var info in Game.CardInfoRects())
                         Assert.AreEqual(0f, HandPlacer.Overlap(part, info), 0.5f, where + ": the hand covers a rank, suit or arrow");
+                }
         }
 
         [UnityTest]
         public IEnumerator TutorialHandOnLevel1PointsBesideTheArrow()
         {
-            _app.ShowGame(1);
-            yield return null;
-            var s = (GameScreen)_app.Current;
+            yield return OpenLevel(1);
             // follow the hand through the whole level
-            for (int i = 0; i < 12 && s.PointerTarget != null; i++)
+            for (int i = 0; i < 12 && Game.Pointer.Target != null; i++)
             {
-                CheckPointer(s, "Level 1 step " + i, true);
-                s.PointerTarget.GetComponent<Button>().onClick.Invoke();
+                CheckPointer("Level 1 step " + i, true);
+                Game.Pointer.Target.GetComponent<Button>().onClick.Invoke();
                 yield return new WaitForSecondsRealtime(0.35f);
             }
         }
@@ -74,16 +44,35 @@ namespace CardArrows.Tests
         {
             for (int level = 5; level <= 20; level++)
             {
-                _app.Progress.AddCoins(100);   // free hints run out by level 8; the test must not run out of coins
-                _app.ShowGame(level);
+                App_.Progress.AddCoins(100);   // free hints run out by level 8; the test must not run out of coins
+                yield return OpenLevel(level);
+                Press("Helper Hint");
                 yield return null;
-                var s = (GameScreen)_app.Current;
-                var hint = s.Root.Find("Booster Hint");
-                Assert.IsNotNull(hint, "Level " + level + ": no hint button");
-                hint.GetComponent<Button>().onClick.Invoke();
-                yield return null;
-                CheckPointer(s, "Level " + level, false);
+                CheckPointer("Level " + level, false);
             }
+        }
+
+        [UnityTest]
+        public IEnumerator PressingHintAgainCostsNothingUntilAMoveIsMade()
+        {
+            yield return OpenLevel(12);
+            Assert.AreEqual(3, App_.Boosters.Count(BoosterType.Hint));
+            Press("Helper Hint");
+            int afterFirst = App_.Boosters.Count(BoosterType.Hint);
+            var target = Game.Pointer.Target;
+            Assert.IsNotNull(target);
+            for (int i = 0; i < 3; i++) Press("Helper Hint");
+            Assert.AreEqual(afterFirst, App_.Boosters.Count(BoosterType.Hint), "a repeated press used another hint");
+            Assert.AreSame(target, Game.Pointer.Target);
+
+            // The same without any hints left: the shown hint must not cost coins either.
+            while (App_.Boosters.Count(BoosterType.Hint) > 0) App_.Boosters.TryConsume(BoosterType.Hint);
+            int coins = App_.Progress.Coins;
+            Press("Helper Hint");
+            Assert.AreEqual(coins, App_.Progress.Coins, "a repeated press cost coins");
+
+            target.GetComponent<Button>().onClick.Invoke();   // make the hinted move
+            Assert.IsNull(Game.Pointer.Target);
         }
     }
 }

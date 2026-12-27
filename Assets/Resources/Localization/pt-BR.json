@@ -1,0 +1,860 @@
+{
+  "entries": [
+    {
+      "key": "app.title",
+      "value": "Card Arrows"
+    },
+    {
+      "key": "app.kind",
+      "value": "SOLITAIRE · PUZZLE"
+    },
+    {
+      "key": "loading.begins",
+      "value": "A viagem começa · {0}"
+    },
+    {
+      "key": "loading.continues",
+      "value": "A viagem continua · {0}"
+    },
+    {
+      "key": "city.newyork",
+      "value": "Nova York"
+    },
+    {
+      "key": "city.istanbul",
+      "value": "Istambul"
+    },
+    {
+      "key": "city.baku",
+      "value": "Baku"
+    },
+    {
+      "key": "city.rome",
+      "value": "Roma"
+    },
+    {
+      "key": "city.paris",
+      "value": "Paris"
+    },
+    {
+      "key": "city.london",
+      "value": "Londres"
+    },
+    {
+      "key": "city.amsterdam",
+      "value": "Amsterdã"
+    },
+    {
+      "key": "city.barcelona",
+      "value": "Barcelona"
+    },
+    {
+      "key": "city.cairo",
+      "value": "Cairo"
+    },
+    {
+      "key": "city.dubai",
+      "value": "Dubai"
+    },
+    {
+      "key": "city.mumbai",
+      "value": "Mumbai"
+    },
+    {
+      "key": "city.bangkok",
+      "value": "Bangkok"
+    },
+    {
+      "key": "city.tokyo",
+      "value": "Tóquio"
+    },
+    {
+      "key": "city.sydney",
+      "value": "Sydney"
+    },
+    {
+      "key": "city.rio",
+      "value": "Rio de Janeiro"
+    },
+    {
+      "key": "city.count",
+      "value": "Cidade {0} / {1}"
+    },
+    {
+      "key": "city.count_caps",
+      "value": "CIDADE {0} / {1}"
+    },
+    {
+      "key": "city.completed",
+      "value": "{0} concluída!"
+    },
+    {
+      "key": "city.bonus",
+      "value": "bônus da cidade"
+    },
+    {
+      "key": "city.stars",
+      "value": "estrelas obtidas"
+    },
+    {
+      "key": "city.next",
+      "value": "Próxima cidade"
+    },
+    {
+      "key": "city.soon",
+      "value": "Novas cidades em breve"
+    },
+    {
+      "key": "city.go_on",
+      "value": "Seguir viagem"
+    },
+    {
+      "key": "home.daily",
+      "value": "Diário"
+    },
+    {
+      "key": "home.map",
+      "value": "Mapa"
+    },
+    {
+      "key": "home.levels",
+      "value": "{0} / {1} níveis"
+    },
+    {
+      "key": "home.level",
+      "value": "Nível"
+    },
+    {
+      "key": "ui.play",
+      "value": "Jogar"
+    },
+    {
+      "key": "map.play",
+      "value": "Jogar · {0}"
+    },
+    {
+      "key": "tab.shop",
+      "value": "Loja"
+    },
+    {
+      "key": "tab.home",
+      "value": "Início"
+    },
+    {
+      "key": "tab.album",
+      "value": "Álbum"
+    },
+    {
+      "key": "tag.hard",
+      "value": "Difícil"
+    },
+    {
+      "key": "tag.extreme",
+      "value": "Muito difícil"
+    },
+    {
+      "key": "ui.level",
+      "value": "Nível {0}"
+    },
+    {
+      "key": "ui.level_caps",
+      "value": "NÍVEL {0}"
+    },
+    {
+      "key": "ui.level_city",
+      "value": "Nível {0} · {1}"
+    },
+    {
+      "key": "tutorial.1",
+      "value": "Pegue uma carta se o caminho da seta estiver livre."
+    },
+    {
+      "key": "tutorial.2",
+      "value": "Pegue uma carta um valor acima ou abaixo da mesa."
+    },
+    {
+      "key": "tutorial.3",
+      "value": "Sem jogadas? Compre uma carta do baralho."
+    },
+    {
+      "key": "msg.hint",
+      "value": "Pegue uma carta livre, um valor acima ou abaixo."
+    },
+    {
+      "key": "msg.blocked",
+      "value": "O caminho está bloqueado. Você perdeu uma vida."
+    },
+    {
+      "key": "msg.blocked_tutorial",
+      "value": "A carta vermelha bloqueia o caminho. Pegue-a antes."
+    },
+    {
+      "key": "msg.wrong_rank",
+      "value": "{0} não é vizinho de {1}. Você perdeu uma vida."
+    },
+    {
+      "key": "msg.wrong_rank_tutorial",
+      "value": "{0} não é vizinho de {1}."
+    },
+    {
+      "key": "msg.no_coins",
+      "value": "Moedas insuficientes (precisa de {0})."
+    },
+    {
+      "key": "msg.nothing_to_undo",
+      "value": "Nada para desfazer."
+    },
+    {
+      "key": "msg.joker",
+      "value": "O Curinga serve para qualquer carta."
+    },
+    {
+      "key": "msg.no_winning_move_restart",
+      "value": "Não dá mais para vencer. Recomece."
+    },
+    {
+      "key": "msg.no_winning_move_joker",
+      "value": "Não dá mais para vencer. Um Curinga ajuda."
+    },
+    {
+      "key": "msg.no_winning_move_undo",
+      "value": "Não dá mais para vencer. Desfazer ajuda."
+    },
+    {
+      "key": "msg.no_winning_move_both",
+      "value": "Não dá mais para vencer. Use Curinga ou Desfazer."
+    },
+    {
+      "key": "msg.opens_at",
+      "value": "Abre no nível {0}."
+    },
+    {
+      "key": "streak.intro",
+      "value": "Jogue sem comprar e encha a barra: mesmo naipe ×2."
+    },
+    {
+      "key": "streak.x2",
+      "value": "×2"
+    },
+    {
+      "key": "streak.x15",
+      "value": "×1,5"
+    },
+    {
+      "key": "streak.coins",
+      "value": "Sequência! +{0} moedas"
+    },
+    {
+      "key": "streak.joker",
+      "value": "Sequência! 1 Curinga grátis"
+    },
+    {
+      "key": "pause.title",
+      "value": "Pausa"
+    },
+    {
+      "key": "ui.continue",
+      "value": "Continuar"
+    },
+    {
+      "key": "ui.restart",
+      "value": "Recomeçar"
+    },
+    {
+      "key": "ui.settings",
+      "value": "Ajustes"
+    },
+    {
+      "key": "ui.to_map",
+      "value": "Voltar ao mapa"
+    },
+    {
+      "key": "win.title",
+      "value": "Ótimo!"
+    },
+    {
+      "key": "win.stock_left",
+      "value": "Cartas restantes no baralho: {0}"
+    },
+    {
+      "key": "win.three_stars.one",
+      "value": "3 estrelas pediam {0} carta"
+    },
+    {
+      "key": "win.three_stars.other",
+      "value": "3 estrelas pediam {0} cartas"
+    },
+    {
+      "key": "win.factor_hard",
+      "value": "Nível difícil: moedas ×{0}"
+    },
+    {
+      "key": "win.factor_extreme",
+      "value": "Nível muito difícil: moedas ×{0}"
+    },
+    {
+      "key": "win.double",
+      "value": "Dobrar"
+    },
+    {
+      "key": "ui.next",
+      "value": "Próximo"
+    },
+    {
+      "key": "lose.almost",
+      "value": "Quase lá!"
+    },
+    {
+      "key": "lose.moves",
+      "value": "Sem jogadas"
+    },
+    {
+      "key": "lose.lives",
+      "value": "Sem vidas"
+    },
+    {
+      "key": "lose.cards_left.one",
+      "value": "Resta {0} carta no tabuleiro"
+    },
+    {
+      "key": "lose.cards_left.other",
+      "value": "Restam {0} cartas no tabuleiro"
+    },
+    {
+      "key": "offer.more_cards",
+      "value": "Continuar com +{0} cartas"
+    },
+    {
+      "key": "offer.more_lives",
+      "value": "Continuar com +{0} vidas"
+    },
+    {
+      "key": "offer.cards_win",
+      "value": "Com estas cartas você pode vencer"
+    },
+    {
+      "key": "offer.lives_win",
+      "value": "Você ainda pode vencer"
+    },
+    {
+      "key": "ui.no",
+      "value": "Não"
+    },
+    {
+      "key": "ui.watch_ad",
+      "value": "Ver anúncio"
+    },
+    {
+      "key": "offer.pay",
+      "value": "Continuar por {0}"
+    },
+    {
+      "key": "mistake.link",
+      "value": "Ver meu erro"
+    },
+    {
+      "key": "ui.play_again",
+      "value": "De novo"
+    },
+    {
+      "key": "leave.title",
+      "value": "Sair"
+    },
+    {
+      "key": "leave.question",
+      "value": "Sair do nível?"
+    },
+    {
+      "key": "leave.info",
+      "value": "Seu progresso será perdido."
+    },
+    {
+      "key": "leave.yes",
+      "value": "Sim, sair"
+    },
+    {
+      "key": "leave.no",
+      "value": "Não, ficar"
+    },
+    {
+      "key": "restart.question",
+      "value": "Recomeçar o nível?"
+    },
+    {
+      "key": "restart.yes",
+      "value": "Sim, recomeçar"
+    },
+    {
+      "key": "restart.no",
+      "value": "Não, continuar"
+    },
+    {
+      "key": "start.title",
+      "value": "Comece com {0} cartas extras"
+    },
+    {
+      "key": "start.info",
+      "value": "Este nível é complicado.\nAjuda única: o tabuleiro não muda."
+    },
+    {
+      "key": "start.free_note",
+      "value": "Grátis com “Sem anúncios”."
+    },
+    {
+      "key": "start.free",
+      "value": "Começar com +{0} cartas"
+    },
+    {
+      "key": "booster.hint",
+      "value": "Dica"
+    },
+    {
+      "key": "booster.joker",
+      "value": "Curinga"
+    },
+    {
+      "key": "booster.undo",
+      "value": "Desfazer"
+    },
+    {
+      "key": "helper.title",
+      "value": "Nova ajuda liberada"
+    },
+    {
+      "key": "helper.hint",
+      "value": "A dica mostra a próxima jogada para vencer."
+    },
+    {
+      "key": "helper.joker",
+      "value": "O Curinga serve para qualquer valor. Pegue qualquer carta com caminho livre."
+    },
+    {
+      "key": "helper.undo",
+      "value": "Desfazer anula sua última jogada. Vidas perdidas não voltam."
+    },
+    {
+      "key": "helper.gift_hint",
+      "value": "Presente: {0} dicas grátis"
+    },
+    {
+      "key": "helper.gift_joker",
+      "value": "Presente: {0} Curingas grátis"
+    },
+    {
+      "key": "helper.gift_undo",
+      "value": "Presente: {0} Desfazer grátis"
+    },
+    {
+      "key": "ui.try",
+      "value": "Testar"
+    },
+    {
+      "key": "kind.title",
+      "value": "Carta nova"
+    },
+    {
+      "key": "kind.closed",
+      "value": "Carta fechada"
+    },
+    {
+      "key": "kind.closed_info",
+      "value": "Só a seta aparece. A carta abre quando o caminho fica livre."
+    },
+    {
+      "key": "kind.ice",
+      "value": "Carta de gelo"
+    },
+    {
+      "key": "kind.ice_info",
+      "value": "O primeiro toque quebra o gelo, o segundo pega a carta. O caminho deve estar livre."
+    },
+    {
+      "key": "ui.got_it",
+      "value": "Entendi"
+    },
+    {
+      "key": "mistake.title",
+      "value": "Revisão"
+    },
+    {
+      "key": "mistake.when.one",
+      "value": "{0} · {1} jogada antes"
+    },
+    {
+      "key": "mistake.when.other",
+      "value": "{0} · {1} jogadas antes"
+    },
+    {
+      "key": "mistake.took",
+      "value": "você pegou"
+    },
+    {
+      "key": "mistake.right",
+      "value": "carta certa"
+    },
+    {
+      "key": "mistake.drew",
+      "value": "você comprou"
+    },
+    {
+      "key": "mistake.draw",
+      "value": "comprar"
+    },
+    {
+      "key": "mistake.lost_here",
+      "value": "Aqui a vitória se perdeu"
+    },
+    {
+      "key": "mistake.table",
+      "value": "Carta da mesa"
+    },
+    {
+      "key": "mistake.take_take",
+      "value": "Com {0} em vez de {1}, você ainda podia vencer."
+    },
+    {
+      "key": "mistake.take_draw",
+      "value": "Pegando {0} em vez de comprar, você ainda podia vencer."
+    },
+    {
+      "key": "mistake.draw_take",
+      "value": "Comprando em vez de pegar {0}, você ainda podia vencer."
+    },
+    {
+      "key": "ui.coins_title",
+      "value": "Moedas"
+    },
+    {
+      "key": "track.title",
+      "value": "Jogo sempre grátis"
+    },
+    {
+      "key": "track.text",
+      "value": "Os anúncios mantêm o jogo grátis. Se você permitir, combinarão mais com você. Se não, o jogo funciona igual."
+    },
+    {
+      "key": "track.same",
+      "value": "O número de anúncios não muda"
+    },
+    {
+      "key": "track.change",
+      "value": "Você pode mudar nos Ajustes do iPhone"
+    },
+    {
+      "key": "track.next",
+      "value": "Em seguida, a Apple vai perguntar."
+    },
+    {
+      "key": "daily.title",
+      "value": "Desafio diário"
+    },
+    {
+      "key": "daily.streak.one",
+      "value": "{0} dia seguido"
+    },
+    {
+      "key": "daily.streak.other",
+      "value": "{0} dias seguidos"
+    },
+    {
+      "key": "daily.same",
+      "value": "Todo dia o mesmo desafio para todos"
+    },
+    {
+      "key": "daily.today",
+      "value": "Prêmio de hoje: <b>{0} moedas</b>"
+    },
+    {
+      "key": "daily.next_coins",
+      "value": "{0} dias seguidos: +{1} moedas"
+    },
+    {
+      "key": "daily.next_helper",
+      "value": "{0} dias seguidos: +{1} moedas e uma ajuda"
+    },
+    {
+      "key": "daily.play",
+      "value": "Desafio de hoje · {0}"
+    },
+    {
+      "key": "daily.play_old",
+      "value": "Desafio · {0}"
+    },
+    {
+      "key": "daily.done",
+      "value": "Resolvido · {0}"
+    },
+    {
+      "key": "daily.name",
+      "value": "Desafio · {0}"
+    },
+    {
+      "key": "month.1",
+      "value": "Janeiro"
+    },
+    {
+      "key": "month.2",
+      "value": "Fevereiro"
+    },
+    {
+      "key": "month.3",
+      "value": "Março"
+    },
+    {
+      "key": "month.4",
+      "value": "Abril"
+    },
+    {
+      "key": "month.5",
+      "value": "Maio"
+    },
+    {
+      "key": "month.6",
+      "value": "Junho"
+    },
+    {
+      "key": "month.7",
+      "value": "Julho"
+    },
+    {
+      "key": "month.8",
+      "value": "Agosto"
+    },
+    {
+      "key": "month.9",
+      "value": "Setembro"
+    },
+    {
+      "key": "month.10",
+      "value": "Outubro"
+    },
+    {
+      "key": "month.11",
+      "value": "Novembro"
+    },
+    {
+      "key": "month.12",
+      "value": "Dezembro"
+    },
+    {
+      "key": "month.year",
+      "value": "{0} {1}"
+    },
+    {
+      "key": "day.1",
+      "value": "Seg"
+    },
+    {
+      "key": "day.2",
+      "value": "Ter"
+    },
+    {
+      "key": "day.3",
+      "value": "Qua"
+    },
+    {
+      "key": "day.4",
+      "value": "Qui"
+    },
+    {
+      "key": "day.5",
+      "value": "Sex"
+    },
+    {
+      "key": "day.6",
+      "value": "Sáb"
+    },
+    {
+      "key": "day.7",
+      "value": "Dom"
+    },
+    {
+      "key": "album.title",
+      "value": "Álbum de viagem"
+    },
+    {
+      "key": "album.count",
+      "value": "{0} / {1} cartões · um por cidade"
+    },
+    {
+      "key": "shop.no_ads",
+      "value": "Sem anúncios"
+    },
+    {
+      "key": "shop.no_ads_info",
+      "value": "Sem anúncios entre níveis. “+2 cartas” grátis."
+    },
+    {
+      "key": "shop.starter",
+      "value": "Pacote inicial"
+    },
+    {
+      "key": "shop.coins",
+      "value": "{0} moedas"
+    },
+    {
+      "key": "shop.helpers",
+      "value": "{0} dicas · {1} Curingas"
+    },
+    {
+      "key": "shop.once",
+      "value": "Uma vez"
+    },
+    {
+      "key": "shop.coins_title",
+      "value": "Moedas"
+    },
+    {
+      "key": "shop.popular",
+      "value": "Popular"
+    },
+    {
+      "key": "shop.best",
+      "value": "Melhor preço"
+    },
+    {
+      "key": "shop.owned",
+      "value": "Comprado"
+    },
+    {
+      "key": "starter.forever",
+      "value": "para sempre"
+    },
+    {
+      "key": "starter.coins",
+      "value": "moedas"
+    },
+    {
+      "key": "starter.hints",
+      "value": "Dicas"
+    },
+    {
+      "key": "starter.jokers",
+      "value": "Curingas"
+    },
+    {
+      "key": "starter.info",
+      "value": "Uma compra por jogador. Depois você também encontra na Loja."
+    },
+    {
+      "key": "settings.music",
+      "value": "Música"
+    },
+    {
+      "key": "settings.sound",
+      "value": "Sons"
+    },
+    {
+      "key": "settings.vibration",
+      "value": "Vibração"
+    },
+    {
+      "key": "settings.language",
+      "value": "Idioma"
+    },
+    {
+      "key": "settings.restore",
+      "value": "Restaurar compras"
+    },
+    {
+      "key": "settings.privacy",
+      "value": "Privacidade"
+    },
+    {
+      "key": "settings.terms",
+      "value": "Termos de uso"
+    },
+    {
+      "key": "settings.version",
+      "value": "Versão {0}"
+    },
+    {
+      "key": "settings.ads",
+      "value": "Opções de anúncios"
+    },
+    {
+      "key": "lang.en",
+      "value": "English"
+    },
+    {
+      "key": "lang.de",
+      "value": "Deutsch"
+    },
+    {
+      "key": "lang.fr",
+      "value": "Français"
+    },
+    {
+      "key": "lang.es",
+      "value": "Español"
+    },
+    {
+      "key": "lang.pt-BR",
+      "value": "Português (BR)"
+    },
+    {
+      "key": "lang.it",
+      "value": "Italiano"
+    },
+    {
+      "key": "lang.ru",
+      "value": "Русский"
+    },
+    {
+      "key": "lang.tr",
+      "value": "Türkçe"
+    },
+    {
+      "key": "lang.ja",
+      "value": "日本語"
+    },
+    {
+      "key": "lang.ko",
+      "value": "한국어"
+    },
+    {
+      "key": "lang.az",
+      "value": "Azərbaycan"
+    },
+    {
+      "key": "restore.title",
+      "value": "Compras"
+    },
+    {
+      "key": "restore.ok",
+      "value": "Restaurado"
+    },
+    {
+      "key": "restore.ok_info",
+      "value": "“Sem anúncios” está ativo de novo."
+    },
+    {
+      "key": "ui.ok",
+      "value": "OK"
+    },
+    {
+      "key": "restore.none",
+      "value": "Nada para restaurar"
+    },
+    {
+      "key": "restore.none_info",
+      "value": "Não há compras para restaurar nesta conta Apple."
+    },
+    {
+      "key": "restore.offline",
+      "value": "Sem conexão"
+    },
+    {
+      "key": "restore.offline_info",
+      "value": "Verifique a internet e tente de novo."
+    },
+    {
+      "key": "ui.close",
+      "value": "Fechar"
+    },
+    {
+      "key": "ui.try_again",
+      "value": "Tentar de novo"
+    }
+  ]
+}

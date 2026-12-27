@@ -39,14 +39,29 @@ namespace CardArrows.Tests
         }
 
         [Test]
-        public void WrongRankWithClearPathKeepsLives()
+        public void WrongRankWithClearPathLosesALifeAndTheCardStays()
         {
             var b = new Board(3, 3);
             b.Set(1, 1, new Card(9, 0, Direction.Up));
             var g = Make(b, 5, 3);
             Assert.AreEqual(MoveResult.WrongRank, g.TryTake(1, 1));
-            Assert.AreEqual(3, g.Lives);
+            Assert.AreEqual(2, g.Lives);
             Assert.AreEqual(5, g.Top.Rank);
+            Assert.IsTrue(g.Board.Has(1, 1));
+            Assert.IsFalse(g.CanUndo, "a wrong tap is no move");
+        }
+
+        [Test]
+        public void ThreeWrongRanksLose()
+        {
+            var b = new Board(3, 3);
+            b.Set(1, 1, new Card(9, 0, Direction.Up));
+            var g = Make(b, 5, 3);
+            g.TryTake(1, 1); g.TryTake(1, 1);
+            Assert.AreEqual(GameStatus.Playing, g.Status);
+            Assert.AreEqual(MoveResult.WrongRank, g.TryTake(1, 1));
+            Assert.AreEqual(GameStatus.Lost, g.Status);
+            Assert.AreEqual(LoseReason.NoLives, g.LoseReason);
         }
 
         [Test]

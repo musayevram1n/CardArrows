@@ -1,0 +1,860 @@
+{
+  "entries": [
+    {
+      "key": "app.title",
+      "value": "Card Arrows"
+    },
+    {
+      "key": "app.kind",
+      "value": "SOLITAIRE · PUZZLE"
+    },
+    {
+      "key": "loading.begins",
+      "value": "Die Reise beginnt · {0}"
+    },
+    {
+      "key": "loading.continues",
+      "value": "Die Reise geht weiter · {0}"
+    },
+    {
+      "key": "city.newyork",
+      "value": "New York"
+    },
+    {
+      "key": "city.istanbul",
+      "value": "Istanbul"
+    },
+    {
+      "key": "city.baku",
+      "value": "Baku"
+    },
+    {
+      "key": "city.rome",
+      "value": "Rom"
+    },
+    {
+      "key": "city.paris",
+      "value": "Paris"
+    },
+    {
+      "key": "city.london",
+      "value": "London"
+    },
+    {
+      "key": "city.amsterdam",
+      "value": "Amsterdam"
+    },
+    {
+      "key": "city.barcelona",
+      "value": "Barcelona"
+    },
+    {
+      "key": "city.cairo",
+      "value": "Kairo"
+    },
+    {
+      "key": "city.dubai",
+      "value": "Dubai"
+    },
+    {
+      "key": "city.mumbai",
+      "value": "Mumbai"
+    },
+    {
+      "key": "city.bangkok",
+      "value": "Bangkok"
+    },
+    {
+      "key": "city.tokyo",
+      "value": "Tokio"
+    },
+    {
+      "key": "city.sydney",
+      "value": "Sydney"
+    },
+    {
+      "key": "city.rio",
+      "value": "Rio de Janeiro"
+    },
+    {
+      "key": "city.count",
+      "value": "Stadt {0} / {1}"
+    },
+    {
+      "key": "city.count_caps",
+      "value": "STADT {0} / {1}"
+    },
+    {
+      "key": "city.completed",
+      "value": "{0} geschafft!"
+    },
+    {
+      "key": "city.bonus",
+      "value": "Stadtbonus"
+    },
+    {
+      "key": "city.stars",
+      "value": "Sterne gesammelt"
+    },
+    {
+      "key": "city.next",
+      "value": "Nächste Stadt"
+    },
+    {
+      "key": "city.soon",
+      "value": "Neue Städte folgen bald"
+    },
+    {
+      "key": "city.go_on",
+      "value": "Weiterreisen"
+    },
+    {
+      "key": "home.daily",
+      "value": "Täglich"
+    },
+    {
+      "key": "home.map",
+      "value": "Karte"
+    },
+    {
+      "key": "home.levels",
+      "value": "{0} / {1} Level"
+    },
+    {
+      "key": "home.level",
+      "value": "Level"
+    },
+    {
+      "key": "ui.play",
+      "value": "Spielen"
+    },
+    {
+      "key": "map.play",
+      "value": "Spielen · {0}"
+    },
+    {
+      "key": "tab.shop",
+      "value": "Shop"
+    },
+    {
+      "key": "tab.home",
+      "value": "Start"
+    },
+    {
+      "key": "tab.album",
+      "value": "Album"
+    },
+    {
+      "key": "tag.hard",
+      "value": "Schwer"
+    },
+    {
+      "key": "tag.extreme",
+      "value": "Sehr schwer"
+    },
+    {
+      "key": "ui.level",
+      "value": "Level {0}"
+    },
+    {
+      "key": "ui.level_caps",
+      "value": "LEVEL {0}"
+    },
+    {
+      "key": "ui.level_city",
+      "value": "Level {0} · {1}"
+    },
+    {
+      "key": "tutorial.1",
+      "value": "Nimm eine Karte, wenn ihr Pfeilweg frei ist."
+    },
+    {
+      "key": "tutorial.2",
+      "value": "Nimm eine Karte: ein Wert höher oder tiefer."
+    },
+    {
+      "key": "tutorial.3",
+      "value": "Kein Zug? Zieh eine Karte vom Stapel."
+    },
+    {
+      "key": "msg.hint",
+      "value": "Nimm eine freie Karte: ein Wert höher oder tiefer."
+    },
+    {
+      "key": "msg.blocked",
+      "value": "Der Weg ist versperrt. Ein Leben weg."
+    },
+    {
+      "key": "msg.blocked_tutorial",
+      "value": "Die rote Karte versperrt den Weg. Nimm sie zuerst."
+    },
+    {
+      "key": "msg.wrong_rank",
+      "value": "{0} passt nicht zu {1}. Ein Leben weg."
+    },
+    {
+      "key": "msg.wrong_rank_tutorial",
+      "value": "{0} passt nicht zu {1}."
+    },
+    {
+      "key": "msg.no_coins",
+      "value": "Zu wenig Münzen ({0} nötig)."
+    },
+    {
+      "key": "msg.nothing_to_undo",
+      "value": "Nichts rückgängig zu machen."
+    },
+    {
+      "key": "msg.joker",
+      "value": "Der Joker passt zu jeder Karte."
+    },
+    {
+      "key": "msg.no_winning_move_restart",
+      "value": "Kein Weg zum Sieg. Starte neu."
+    },
+    {
+      "key": "msg.no_winning_move_joker",
+      "value": "Kein Weg zum Sieg. Ein Joker kann helfen."
+    },
+    {
+      "key": "msg.no_winning_move_undo",
+      "value": "Kein Weg zum Sieg. „Zurück“ kann helfen."
+    },
+    {
+      "key": "msg.no_winning_move_both",
+      "value": "Kein Weg zum Sieg. Nutze Joker oder „Zurück“."
+    },
+    {
+      "key": "msg.opens_at",
+      "value": "Ab Level {0} verfügbar."
+    },
+    {
+      "key": "streak.intro",
+      "value": "Ohne Ziehen füllt sich der Balken: gleiche Farbe ×2."
+    },
+    {
+      "key": "streak.x2",
+      "value": "×2"
+    },
+    {
+      "key": "streak.x15",
+      "value": "×1,5"
+    },
+    {
+      "key": "streak.coins",
+      "value": "Serie! +{0} Münzen"
+    },
+    {
+      "key": "streak.joker",
+      "value": "Serie! 1 Joker gratis"
+    },
+    {
+      "key": "pause.title",
+      "value": "Pause"
+    },
+    {
+      "key": "ui.continue",
+      "value": "Weiter"
+    },
+    {
+      "key": "ui.restart",
+      "value": "Neu starten"
+    },
+    {
+      "key": "ui.settings",
+      "value": "Einstellungen"
+    },
+    {
+      "key": "ui.to_map",
+      "value": "Zurück zur Karte"
+    },
+    {
+      "key": "win.title",
+      "value": "Super!"
+    },
+    {
+      "key": "win.stock_left",
+      "value": "Karten im Stapel übrig: {0}"
+    },
+    {
+      "key": "win.three_stars.one",
+      "value": "Für 3 Sterne war {0} Karte nötig"
+    },
+    {
+      "key": "win.three_stars.other",
+      "value": "Für 3 Sterne waren {0} Karten nötig"
+    },
+    {
+      "key": "win.factor_hard",
+      "value": "Schweres Level: Münzen ×{0}"
+    },
+    {
+      "key": "win.factor_extreme",
+      "value": "Sehr schweres Level: Münzen ×{0}"
+    },
+    {
+      "key": "win.double",
+      "value": "Verdoppeln"
+    },
+    {
+      "key": "ui.next",
+      "value": "Weiter"
+    },
+    {
+      "key": "lose.almost",
+      "value": "Fast geschafft!"
+    },
+    {
+      "key": "lose.moves",
+      "value": "Keine Züge mehr"
+    },
+    {
+      "key": "lose.lives",
+      "value": "Keine Leben mehr"
+    },
+    {
+      "key": "lose.cards_left.one",
+      "value": "Noch {0} Karte auf dem Tisch"
+    },
+    {
+      "key": "lose.cards_left.other",
+      "value": "Noch {0} Karten auf dem Tisch"
+    },
+    {
+      "key": "offer.more_cards",
+      "value": "Mit +{0} Karten weiterspielen"
+    },
+    {
+      "key": "offer.more_lives",
+      "value": "Mit +{0} Leben weiterspielen"
+    },
+    {
+      "key": "offer.cards_win",
+      "value": "Mit diesen Karten kannst du gewinnen"
+    },
+    {
+      "key": "offer.lives_win",
+      "value": "Du kannst dieses Level noch gewinnen"
+    },
+    {
+      "key": "ui.no",
+      "value": "Nein"
+    },
+    {
+      "key": "ui.watch_ad",
+      "value": "Video ansehen"
+    },
+    {
+      "key": "offer.pay",
+      "value": "Weiter für {0}"
+    },
+    {
+      "key": "mistake.link",
+      "value": "Fehler anzeigen"
+    },
+    {
+      "key": "ui.play_again",
+      "value": "Noch einmal"
+    },
+    {
+      "key": "leave.title",
+      "value": "Verlassen"
+    },
+    {
+      "key": "leave.question",
+      "value": "Level verlassen?"
+    },
+    {
+      "key": "leave.info",
+      "value": "Dein Fortschritt geht verloren."
+    },
+    {
+      "key": "leave.yes",
+      "value": "Ja, verlassen"
+    },
+    {
+      "key": "leave.no",
+      "value": "Nein, bleiben"
+    },
+    {
+      "key": "restart.question",
+      "value": "Level neu starten?"
+    },
+    {
+      "key": "restart.yes",
+      "value": "Ja, neu starten"
+    },
+    {
+      "key": "restart.no",
+      "value": "Nein, weiter"
+    },
+    {
+      "key": "start.title",
+      "value": "Mit {0} Extrakarten starten"
+    },
+    {
+      "key": "start.info",
+      "value": "Dieses Level ist knifflig.\nEinmalige Hilfe: Das Brett bleibt gleich."
+    },
+    {
+      "key": "start.free_note",
+      "value": "Mit „Keine Werbung“ kostenlos."
+    },
+    {
+      "key": "start.free",
+      "value": "Mit +{0} Karten starten"
+    },
+    {
+      "key": "booster.hint",
+      "value": "Tipp"
+    },
+    {
+      "key": "booster.joker",
+      "value": "Joker"
+    },
+    {
+      "key": "booster.undo",
+      "value": "Zurück"
+    },
+    {
+      "key": "helper.title",
+      "value": "Neue Hilfe freigeschaltet"
+    },
+    {
+      "key": "helper.hint",
+      "value": "Der Tipp zeigt den nächsten Zug auf dem Weg zum Sieg."
+    },
+    {
+      "key": "helper.joker",
+      "value": "Der Joker passt zu jedem Wert. Nimm eine beliebige Karte mit freiem Weg."
+    },
+    {
+      "key": "helper.undo",
+      "value": "„Zurück“ macht deinen letzten Zug rückgängig. Verlorene Leben bleiben verloren."
+    },
+    {
+      "key": "helper.gift_hint",
+      "value": "Geschenk: {0} Tipps gratis"
+    },
+    {
+      "key": "helper.gift_joker",
+      "value": "Geschenk: {0} Joker gratis"
+    },
+    {
+      "key": "helper.gift_undo",
+      "value": "Geschenk: {0}× „Zurück“ gratis"
+    },
+    {
+      "key": "ui.try",
+      "value": "Ausprobieren"
+    },
+    {
+      "key": "kind.title",
+      "value": "Neue Karte"
+    },
+    {
+      "key": "kind.closed",
+      "value": "Verdeckte Karte"
+    },
+    {
+      "key": "kind.closed_info",
+      "value": "Du siehst nur den Pfeil. Die Karte öffnet sich, wenn ihr Weg frei ist."
+    },
+    {
+      "key": "kind.ice",
+      "value": "Eiskarte"
+    },
+    {
+      "key": "kind.ice_info",
+      "value": "Der erste Tipp bricht das Eis, der zweite nimmt die Karte. Der Weg muss frei sein."
+    },
+    {
+      "key": "ui.got_it",
+      "value": "Verstanden"
+    },
+    {
+      "key": "mistake.title",
+      "value": "Rückblick"
+    },
+    {
+      "key": "mistake.when.one",
+      "value": "{0} · {1} Zug vorher"
+    },
+    {
+      "key": "mistake.when.other",
+      "value": "{0} · {1} Züge vorher"
+    },
+    {
+      "key": "mistake.took",
+      "value": "genommen"
+    },
+    {
+      "key": "mistake.right",
+      "value": "richtig"
+    },
+    {
+      "key": "mistake.drew",
+      "value": "gezogen"
+    },
+    {
+      "key": "mistake.draw",
+      "value": "ziehen"
+    },
+    {
+      "key": "mistake.lost_here",
+      "value": "Hier ging der Sieg verloren"
+    },
+    {
+      "key": "mistake.table",
+      "value": "Tischkarte"
+    },
+    {
+      "key": "mistake.take_take",
+      "value": "Mit {0} statt {1} hättest du noch gewinnen können."
+    },
+    {
+      "key": "mistake.take_draw",
+      "value": "Mit {0} statt Ziehen hättest du noch gewinnen können."
+    },
+    {
+      "key": "mistake.draw_take",
+      "value": "Mit Ziehen statt {0} hättest du noch gewinnen können."
+    },
+    {
+      "key": "ui.coins_title",
+      "value": "Münzen"
+    },
+    {
+      "key": "track.title",
+      "value": "Spiel gratis halten"
+    },
+    {
+      "key": "track.text",
+      "value": "Werbung hält das Spiel kostenlos. Wenn du zustimmst, passt sie besser zu dir. Wenn nicht, läuft das Spiel genauso."
+    },
+    {
+      "key": "track.same",
+      "value": "Die Zahl der Anzeigen bleibt gleich"
+    },
+    {
+      "key": "track.change",
+      "value": "In den iPhone-Einstellungen änderbar"
+    },
+    {
+      "key": "track.next",
+      "value": "Danach fragt dich Apple selbst."
+    },
+    {
+      "key": "daily.title",
+      "value": "Tagesrätsel"
+    },
+    {
+      "key": "daily.streak.one",
+      "value": "{0} Tag in Folge"
+    },
+    {
+      "key": "daily.streak.other",
+      "value": "{0} Tage in Folge"
+    },
+    {
+      "key": "daily.same",
+      "value": "Jeden Tag dasselbe Rätsel für alle"
+    },
+    {
+      "key": "daily.today",
+      "value": "Heutige Belohnung: <b>{0} Münzen</b>"
+    },
+    {
+      "key": "daily.next_coins",
+      "value": "{0} Tage in Folge: +{1} Münzen"
+    },
+    {
+      "key": "daily.next_helper",
+      "value": "{0} Tage in Folge: +{1} Münzen und eine Hilfe"
+    },
+    {
+      "key": "daily.play",
+      "value": "Heutiges Rätsel · {0}"
+    },
+    {
+      "key": "daily.play_old",
+      "value": "Rätsel · {0}"
+    },
+    {
+      "key": "daily.done",
+      "value": "Gelöst · {0}"
+    },
+    {
+      "key": "daily.name",
+      "value": "Rätsel · {0}"
+    },
+    {
+      "key": "month.1",
+      "value": "Januar"
+    },
+    {
+      "key": "month.2",
+      "value": "Februar"
+    },
+    {
+      "key": "month.3",
+      "value": "März"
+    },
+    {
+      "key": "month.4",
+      "value": "April"
+    },
+    {
+      "key": "month.5",
+      "value": "Mai"
+    },
+    {
+      "key": "month.6",
+      "value": "Juni"
+    },
+    {
+      "key": "month.7",
+      "value": "Juli"
+    },
+    {
+      "key": "month.8",
+      "value": "August"
+    },
+    {
+      "key": "month.9",
+      "value": "September"
+    },
+    {
+      "key": "month.10",
+      "value": "Oktober"
+    },
+    {
+      "key": "month.11",
+      "value": "November"
+    },
+    {
+      "key": "month.12",
+      "value": "Dezember"
+    },
+    {
+      "key": "month.year",
+      "value": "{0} {1}"
+    },
+    {
+      "key": "day.1",
+      "value": "Mo"
+    },
+    {
+      "key": "day.2",
+      "value": "Di"
+    },
+    {
+      "key": "day.3",
+      "value": "Mi"
+    },
+    {
+      "key": "day.4",
+      "value": "Do"
+    },
+    {
+      "key": "day.5",
+      "value": "Fr"
+    },
+    {
+      "key": "day.6",
+      "value": "Sa"
+    },
+    {
+      "key": "day.7",
+      "value": "So"
+    },
+    {
+      "key": "album.title",
+      "value": "Reisealbum"
+    },
+    {
+      "key": "album.count",
+      "value": "{0} / {1} Postkarten · eine pro Stadt"
+    },
+    {
+      "key": "shop.no_ads",
+      "value": "Keine Werbung"
+    },
+    {
+      "key": "shop.no_ads_info",
+      "value": "Keine Werbung zwischen den Leveln. „+2 Karten“ gratis."
+    },
+    {
+      "key": "shop.starter",
+      "value": "Starterpaket"
+    },
+    {
+      "key": "shop.coins",
+      "value": "{0} Münzen"
+    },
+    {
+      "key": "shop.helpers",
+      "value": "{0} Tipps · {1} Joker"
+    },
+    {
+      "key": "shop.once",
+      "value": "Einmalig"
+    },
+    {
+      "key": "shop.coins_title",
+      "value": "Münzen"
+    },
+    {
+      "key": "shop.popular",
+      "value": "Beliebt"
+    },
+    {
+      "key": "shop.best",
+      "value": "Bestpreis"
+    },
+    {
+      "key": "shop.owned",
+      "value": "Gekauft"
+    },
+    {
+      "key": "starter.forever",
+      "value": "für immer"
+    },
+    {
+      "key": "starter.coins",
+      "value": "Münzen"
+    },
+    {
+      "key": "starter.hints",
+      "value": "Tipps"
+    },
+    {
+      "key": "starter.jokers",
+      "value": "Joker"
+    },
+    {
+      "key": "starter.info",
+      "value": "Einmal pro Spieler. Du findest es später auch im Shop."
+    },
+    {
+      "key": "settings.music",
+      "value": "Musik"
+    },
+    {
+      "key": "settings.sound",
+      "value": "Sounds"
+    },
+    {
+      "key": "settings.vibration",
+      "value": "Vibration"
+    },
+    {
+      "key": "settings.language",
+      "value": "Sprache"
+    },
+    {
+      "key": "settings.restore",
+      "value": "Käufe wiederherstellen"
+    },
+    {
+      "key": "settings.privacy",
+      "value": "Datenschutz"
+    },
+    {
+      "key": "settings.terms",
+      "value": "Nutzungsbedingungen"
+    },
+    {
+      "key": "settings.version",
+      "value": "Version {0}"
+    },
+    {
+      "key": "settings.ads",
+      "value": "Werbeeinstellungen"
+    },
+    {
+      "key": "lang.en",
+      "value": "English"
+    },
+    {
+      "key": "lang.de",
+      "value": "Deutsch"
+    },
+    {
+      "key": "lang.fr",
+      "value": "Français"
+    },
+    {
+      "key": "lang.es",
+      "value": "Español"
+    },
+    {
+      "key": "lang.pt-BR",
+      "value": "Português (BR)"
+    },
+    {
+      "key": "lang.it",
+      "value": "Italiano"
+    },
+    {
+      "key": "lang.ru",
+      "value": "Русский"
+    },
+    {
+      "key": "lang.tr",
+      "value": "Türkçe"
+    },
+    {
+      "key": "lang.ja",
+      "value": "日本語"
+    },
+    {
+      "key": "lang.ko",
+      "value": "한국어"
+    },
+    {
+      "key": "lang.az",
+      "value": "Azərbaycan"
+    },
+    {
+      "key": "restore.title",
+      "value": "Käufe"
+    },
+    {
+      "key": "restore.ok",
+      "value": "Wiederhergestellt"
+    },
+    {
+      "key": "restore.ok_info",
+      "value": "„Keine Werbung“ ist wieder aktiv."
+    },
+    {
+      "key": "ui.ok",
+      "value": "OK"
+    },
+    {
+      "key": "restore.none",
+      "value": "Nichts gefunden"
+    },
+    {
+      "key": "restore.none_info",
+      "value": "Für diesen Apple Account gibt es nichts wiederherzustellen."
+    },
+    {
+      "key": "restore.offline",
+      "value": "Keine Verbindung"
+    },
+    {
+      "key": "restore.offline_info",
+      "value": "Prüfe dein Internet und versuche es erneut."
+    },
+    {
+      "key": "ui.close",
+      "value": "Schließen"
+    },
+    {
+      "key": "ui.try_again",
+      "value": "Nochmal"
+    }
+  ]
+}

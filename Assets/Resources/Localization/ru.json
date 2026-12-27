@@ -1,0 +1,892 @@
+{
+  "entries": [
+    {
+      "key": "app.title",
+      "value": "Card Arrows"
+    },
+    {
+      "key": "app.kind",
+      "value": "SOLITAIRE · PUZZLE"
+    },
+    {
+      "key": "loading.begins",
+      "value": "Путешествие начинается · {0}"
+    },
+    {
+      "key": "loading.continues",
+      "value": "Путешествие продолжается · {0}"
+    },
+    {
+      "key": "city.newyork",
+      "value": "Нью-Йорк"
+    },
+    {
+      "key": "city.istanbul",
+      "value": "Стамбул"
+    },
+    {
+      "key": "city.baku",
+      "value": "Баку"
+    },
+    {
+      "key": "city.rome",
+      "value": "Рим"
+    },
+    {
+      "key": "city.paris",
+      "value": "Париж"
+    },
+    {
+      "key": "city.london",
+      "value": "Лондон"
+    },
+    {
+      "key": "city.amsterdam",
+      "value": "Амстердам"
+    },
+    {
+      "key": "city.barcelona",
+      "value": "Барселона"
+    },
+    {
+      "key": "city.cairo",
+      "value": "Каир"
+    },
+    {
+      "key": "city.dubai",
+      "value": "Дубай"
+    },
+    {
+      "key": "city.mumbai",
+      "value": "Мумбаи"
+    },
+    {
+      "key": "city.bangkok",
+      "value": "Бангкок"
+    },
+    {
+      "key": "city.tokyo",
+      "value": "Токио"
+    },
+    {
+      "key": "city.sydney",
+      "value": "Сидней"
+    },
+    {
+      "key": "city.rio",
+      "value": "Рио-де-Жанейро"
+    },
+    {
+      "key": "city.count",
+      "value": "Город {0} / {1}"
+    },
+    {
+      "key": "city.count_caps",
+      "value": "ГОРОД {0} / {1}"
+    },
+    {
+      "key": "city.completed",
+      "value": "{0} пройден!"
+    },
+    {
+      "key": "city.bonus",
+      "value": "бонус за город"
+    },
+    {
+      "key": "city.stars",
+      "value": "звёзд собрано"
+    },
+    {
+      "key": "city.next",
+      "value": "Следующий город"
+    },
+    {
+      "key": "city.soon",
+      "value": "Скоро новые города"
+    },
+    {
+      "key": "city.go_on",
+      "value": "Продолжить путь"
+    },
+    {
+      "key": "home.daily",
+      "value": "Дневная"
+    },
+    {
+      "key": "home.map",
+      "value": "Карта"
+    },
+    {
+      "key": "home.levels",
+      "value": "{0} / {1} уровней"
+    },
+    {
+      "key": "home.level",
+      "value": "Уровень"
+    },
+    {
+      "key": "ui.play",
+      "value": "Играть"
+    },
+    {
+      "key": "map.play",
+      "value": "Играть · {0}"
+    },
+    {
+      "key": "tab.shop",
+      "value": "Магазин"
+    },
+    {
+      "key": "tab.home",
+      "value": "Главная"
+    },
+    {
+      "key": "tab.album",
+      "value": "Альбом"
+    },
+    {
+      "key": "tag.hard",
+      "value": "Сложно"
+    },
+    {
+      "key": "tag.extreme",
+      "value": "Очень сложно"
+    },
+    {
+      "key": "ui.level",
+      "value": "Уровень {0}"
+    },
+    {
+      "key": "ui.level_caps",
+      "value": "УРОВЕНЬ {0}"
+    },
+    {
+      "key": "ui.level_city",
+      "value": "Уровень {0} · {1}"
+    },
+    {
+      "key": "tutorial.1",
+      "value": "Берите карту, если путь её стрелки свободен."
+    },
+    {
+      "key": "tutorial.2",
+      "value": "Берите карту на один ранг выше или ниже."
+    },
+    {
+      "key": "tutorial.3",
+      "value": "Нет ходов? Возьмите карту из колоды."
+    },
+    {
+      "key": "msg.hint",
+      "value": "Берите свободную карту на один ранг выше или ниже."
+    },
+    {
+      "key": "msg.blocked",
+      "value": "Путь закрыт. Вы потеряли жизнь."
+    },
+    {
+      "key": "msg.blocked_tutorial",
+      "value": "Путь закрывает красная карта. Сначала возьмите её."
+    },
+    {
+      "key": "msg.wrong_rank",
+      "value": "{0} не соседствует с {1}. Вы потеряли жизнь."
+    },
+    {
+      "key": "msg.wrong_rank_tutorial",
+      "value": "{0} не соседствует с {1}."
+    },
+    {
+      "key": "msg.no_coins",
+      "value": "Не хватает монет (нужно {0})."
+    },
+    {
+      "key": "msg.nothing_to_undo",
+      "value": "Нечего отменять."
+    },
+    {
+      "key": "msg.joker",
+      "value": "Джокер подходит к любой карте."
+    },
+    {
+      "key": "msg.no_winning_move_restart",
+      "value": "Отсюда не победить. Начните заново."
+    },
+    {
+      "key": "msg.no_winning_move_joker",
+      "value": "Отсюда не победить. Поможет джокер."
+    },
+    {
+      "key": "msg.no_winning_move_undo",
+      "value": "Отсюда не победить. Поможет отмена хода."
+    },
+    {
+      "key": "msg.no_winning_move_both",
+      "value": "Отсюда не победить. Поможет джокер или отмена."
+    },
+    {
+      "key": "msg.opens_at",
+      "value": "Откроется на уровне {0}."
+    },
+    {
+      "key": "streak.intro",
+      "value": "Берите подряд без добора: та же масть ×2."
+    },
+    {
+      "key": "streak.x2",
+      "value": "×2"
+    },
+    {
+      "key": "streak.x15",
+      "value": "×1,5"
+    },
+    {
+      "key": "streak.coins",
+      "value": "Серия! +{0} монет"
+    },
+    {
+      "key": "streak.joker",
+      "value": "Серия! 1 джокер в подарок"
+    },
+    {
+      "key": "pause.title",
+      "value": "Пауза"
+    },
+    {
+      "key": "ui.continue",
+      "value": "Продолжить"
+    },
+    {
+      "key": "ui.restart",
+      "value": "Начать заново"
+    },
+    {
+      "key": "ui.settings",
+      "value": "Настройки"
+    },
+    {
+      "key": "ui.to_map",
+      "value": "Вернуться на карту"
+    },
+    {
+      "key": "win.title",
+      "value": "Отлично!"
+    },
+    {
+      "key": "win.stock_left",
+      "value": "Осталось карт в колоде: {0}"
+    },
+    {
+      "key": "win.three_stars.one",
+      "value": "Для 3 звёзд нужна {0} карта"
+    },
+    {
+      "key": "win.three_stars.few",
+      "value": "Для 3 звёзд нужно {0} карты"
+    },
+    {
+      "key": "win.three_stars.many",
+      "value": "Для 3 звёзд нужно {0} карт"
+    },
+    {
+      "key": "win.three_stars.other",
+      "value": "Для 3 звёзд нужно {0} карты"
+    },
+    {
+      "key": "win.factor_hard",
+      "value": "Сложный уровень: монеты ×{0}"
+    },
+    {
+      "key": "win.factor_extreme",
+      "value": "Очень сложный уровень: монеты ×{0}"
+    },
+    {
+      "key": "win.double",
+      "value": "Удвоить"
+    },
+    {
+      "key": "ui.next",
+      "value": "Дальше"
+    },
+    {
+      "key": "lose.almost",
+      "value": "Почти!"
+    },
+    {
+      "key": "lose.moves",
+      "value": "Ходов больше нет"
+    },
+    {
+      "key": "lose.lives",
+      "value": "Жизни кончились"
+    },
+    {
+      "key": "lose.cards_left.one",
+      "value": "На столе осталась {0} карта"
+    },
+    {
+      "key": "lose.cards_left.few",
+      "value": "На столе осталось {0} карты"
+    },
+    {
+      "key": "lose.cards_left.many",
+      "value": "На столе осталось {0} карт"
+    },
+    {
+      "key": "lose.cards_left.other",
+      "value": "На столе осталось {0} карты"
+    },
+    {
+      "key": "offer.more_cards",
+      "value": "Продолжить с +{0} картами"
+    },
+    {
+      "key": "offer.more_lives",
+      "value": "Продолжить с +{0} жизнями"
+    },
+    {
+      "key": "offer.cards_win",
+      "value": "С этими картами можно победить"
+    },
+    {
+      "key": "offer.lives_win",
+      "value": "Уровень ещё можно пройти"
+    },
+    {
+      "key": "ui.no",
+      "value": "Нет"
+    },
+    {
+      "key": "ui.watch_ad",
+      "value": "За рекламу"
+    },
+    {
+      "key": "offer.pay",
+      "value": "Продолжить за {0}"
+    },
+    {
+      "key": "mistake.link",
+      "value": "Показать мою ошибку"
+    },
+    {
+      "key": "ui.play_again",
+      "value": "Ещё раз"
+    },
+    {
+      "key": "leave.title",
+      "value": "Выход"
+    },
+    {
+      "key": "leave.question",
+      "value": "Выйти из уровня?"
+    },
+    {
+      "key": "leave.info",
+      "value": "Прогресс будет потерян."
+    },
+    {
+      "key": "leave.yes",
+      "value": "Да, выйти"
+    },
+    {
+      "key": "leave.no",
+      "value": "Нет, остаться"
+    },
+    {
+      "key": "restart.question",
+      "value": "Начать уровень заново?"
+    },
+    {
+      "key": "restart.yes",
+      "value": "Да, заново"
+    },
+    {
+      "key": "restart.no",
+      "value": "Нет, дальше"
+    },
+    {
+      "key": "start.title",
+      "value": "Начать с {0} картами в запасе"
+    },
+    {
+      "key": "start.info",
+      "value": "Этот уровень непростой.\nРазовая помощь: поле не меняется."
+    },
+    {
+      "key": "start.free_note",
+      "value": "Бесплатно с покупкой «Без рекламы»."
+    },
+    {
+      "key": "start.free",
+      "value": "Начать с +{0} картами"
+    },
+    {
+      "key": "booster.hint",
+      "value": "Подсказка"
+    },
+    {
+      "key": "booster.joker",
+      "value": "Джокер"
+    },
+    {
+      "key": "booster.undo",
+      "value": "Отмена хода"
+    },
+    {
+      "key": "helper.title",
+      "value": "Новый помощник"
+    },
+    {
+      "key": "helper.hint",
+      "value": "Подсказка показывает следующий ход к победе."
+    },
+    {
+      "key": "helper.joker",
+      "value": "Джокер подходит к любой карте. Возьмите любую карту со свободным путём."
+    },
+    {
+      "key": "helper.undo",
+      "value": "Отмена возвращает последний ход. Потерянные жизни не возвращаются."
+    },
+    {
+      "key": "helper.gift_hint",
+      "value": "Подарок: {0} подсказки"
+    },
+    {
+      "key": "helper.gift_joker",
+      "value": "Подарок: {0} джокера"
+    },
+    {
+      "key": "helper.gift_undo",
+      "value": "Подарок: {0} отмены"
+    },
+    {
+      "key": "ui.try",
+      "value": "Попробовать"
+    },
+    {
+      "key": "kind.title",
+      "value": "Новая карта"
+    },
+    {
+      "key": "kind.closed",
+      "value": "Закрытая карта"
+    },
+    {
+      "key": "kind.closed_info",
+      "value": "Видна только стрелка. Карта откроется, когда её путь освободится."
+    },
+    {
+      "key": "kind.ice",
+      "value": "Ледяная карта"
+    },
+    {
+      "key": "kind.ice_info",
+      "value": "Первое касание разбивает лёд, второе берёт карту. Путь должен быть свободен."
+    },
+    {
+      "key": "ui.got_it",
+      "value": "Понятно"
+    },
+    {
+      "key": "mistake.title",
+      "value": "Разбор хода"
+    },
+    {
+      "key": "mistake.when.one",
+      "value": "{0} · {1} ход назад"
+    },
+    {
+      "key": "mistake.when.few",
+      "value": "{0} · {1} хода назад"
+    },
+    {
+      "key": "mistake.when.many",
+      "value": "{0} · {1} ходов назад"
+    },
+    {
+      "key": "mistake.when.other",
+      "value": "{0} · {1} хода назад"
+    },
+    {
+      "key": "mistake.took",
+      "value": "взято"
+    },
+    {
+      "key": "mistake.right",
+      "value": "верная карта"
+    },
+    {
+      "key": "mistake.drew",
+      "value": "добор"
+    },
+    {
+      "key": "mistake.draw",
+      "value": "добрать"
+    },
+    {
+      "key": "mistake.lost_here",
+      "value": "Здесь победа ушла"
+    },
+    {
+      "key": "mistake.table",
+      "value": "На столе"
+    },
+    {
+      "key": "mistake.take_take",
+      "value": "Если бы вы взяли {0} вместо {1}, победа была бы ещё возможна."
+    },
+    {
+      "key": "mistake.take_draw",
+      "value": "Если бы вы взяли {0} вместо добора, победа была бы ещё возможна."
+    },
+    {
+      "key": "mistake.draw_take",
+      "value": "Если бы вы взяли карту из колоды вместо {0}, победа была бы ещё возможна."
+    },
+    {
+      "key": "ui.coins_title",
+      "value": "Монеты"
+    },
+    {
+      "key": "track.title",
+      "value": "Игра бесплатна"
+    },
+    {
+      "key": "track.text",
+      "value": "Реклама сохраняет игру бесплатной. С вашим разрешением она будет интереснее вам. Без него игра работает так же."
+    },
+    {
+      "key": "track.same",
+      "value": "Количество рекламы не изменится"
+    },
+    {
+      "key": "track.change",
+      "value": "Можно изменить в Настройках iPhone"
+    },
+    {
+      "key": "track.next",
+      "value": "Затем появится запрос Apple."
+    },
+    {
+      "key": "daily.title",
+      "value": "Загадка дня"
+    },
+    {
+      "key": "daily.streak.one",
+      "value": "{0} день подряд"
+    },
+    {
+      "key": "daily.streak.few",
+      "value": "{0} дня подряд"
+    },
+    {
+      "key": "daily.streak.many",
+      "value": "{0} дней подряд"
+    },
+    {
+      "key": "daily.streak.other",
+      "value": "{0} дня подряд"
+    },
+    {
+      "key": "daily.same",
+      "value": "Каждый день одна загадка для всех"
+    },
+    {
+      "key": "daily.today",
+      "value": "Награда сегодня: <b>{0} монет</b>"
+    },
+    {
+      "key": "daily.next_coins",
+      "value": "{0} дня подряд: +{1} монет"
+    },
+    {
+      "key": "daily.next_helper",
+      "value": "{0} дней подряд: +{1} монет и помощник"
+    },
+    {
+      "key": "daily.play",
+      "value": "Загадка дня · {0}"
+    },
+    {
+      "key": "daily.play_old",
+      "value": "Загадка · {0}"
+    },
+    {
+      "key": "daily.done",
+      "value": "Решено · {0}"
+    },
+    {
+      "key": "daily.name",
+      "value": "Загадка · {0}"
+    },
+    {
+      "key": "month.1",
+      "value": "Январь"
+    },
+    {
+      "key": "month.2",
+      "value": "Февраль"
+    },
+    {
+      "key": "month.3",
+      "value": "Март"
+    },
+    {
+      "key": "month.4",
+      "value": "Апрель"
+    },
+    {
+      "key": "month.5",
+      "value": "Май"
+    },
+    {
+      "key": "month.6",
+      "value": "Июнь"
+    },
+    {
+      "key": "month.7",
+      "value": "Июль"
+    },
+    {
+      "key": "month.8",
+      "value": "Август"
+    },
+    {
+      "key": "month.9",
+      "value": "Сентябрь"
+    },
+    {
+      "key": "month.10",
+      "value": "Октябрь"
+    },
+    {
+      "key": "month.11",
+      "value": "Ноябрь"
+    },
+    {
+      "key": "month.12",
+      "value": "Декабрь"
+    },
+    {
+      "key": "month.year",
+      "value": "{0} {1}"
+    },
+    {
+      "key": "day.1",
+      "value": "Пн"
+    },
+    {
+      "key": "day.2",
+      "value": "Вт"
+    },
+    {
+      "key": "day.3",
+      "value": "Ср"
+    },
+    {
+      "key": "day.4",
+      "value": "Чт"
+    },
+    {
+      "key": "day.5",
+      "value": "Пт"
+    },
+    {
+      "key": "day.6",
+      "value": "Сб"
+    },
+    {
+      "key": "day.7",
+      "value": "Вс"
+    },
+    {
+      "key": "album.title",
+      "value": "Альбом путешествий"
+    },
+    {
+      "key": "album.count",
+      "value": "{0} / {1} открыток · по одной за город"
+    },
+    {
+      "key": "shop.no_ads",
+      "value": "Без рекламы"
+    },
+    {
+      "key": "shop.no_ads_info",
+      "value": "Нет рекламы между уровнями. «+2 карты» бесплатно."
+    },
+    {
+      "key": "shop.starter",
+      "value": "Стартовый набор"
+    },
+    {
+      "key": "shop.coins",
+      "value": "{0} монет"
+    },
+    {
+      "key": "shop.helpers",
+      "value": "{0} подсказки, {1} джокера"
+    },
+    {
+      "key": "shop.once",
+      "value": "Один раз"
+    },
+    {
+      "key": "shop.coins_title",
+      "value": "Монеты"
+    },
+    {
+      "key": "shop.popular",
+      "value": "Хит"
+    },
+    {
+      "key": "shop.best",
+      "value": "Выгодно"
+    },
+    {
+      "key": "shop.owned",
+      "value": "Куплено"
+    },
+    {
+      "key": "starter.forever",
+      "value": "навсегда"
+    },
+    {
+      "key": "starter.coins",
+      "value": "монет"
+    },
+    {
+      "key": "starter.hints",
+      "value": "Подсказки"
+    },
+    {
+      "key": "starter.jokers",
+      "value": "Джокеры"
+    },
+    {
+      "key": "starter.info",
+      "value": "Одна покупка на игрока. Позже набор будет в Магазине."
+    },
+    {
+      "key": "settings.music",
+      "value": "Музыка"
+    },
+    {
+      "key": "settings.sound",
+      "value": "Звуки"
+    },
+    {
+      "key": "settings.vibration",
+      "value": "Вибрация"
+    },
+    {
+      "key": "settings.language",
+      "value": "Язык"
+    },
+    {
+      "key": "settings.restore",
+      "value": "Восстановить покупки"
+    },
+    {
+      "key": "settings.privacy",
+      "value": "Конфиденциальность"
+    },
+    {
+      "key": "settings.terms",
+      "value": "Условия"
+    },
+    {
+      "key": "settings.version",
+      "value": "Версия {0}"
+    },
+    {
+      "key": "settings.ads",
+      "value": "Настройки рекламы"
+    },
+    {
+      "key": "lang.en",
+      "value": "English"
+    },
+    {
+      "key": "lang.de",
+      "value": "Deutsch"
+    },
+    {
+      "key": "lang.fr",
+      "value": "Français"
+    },
+    {
+      "key": "lang.es",
+      "value": "Español"
+    },
+    {
+      "key": "lang.pt-BR",
+      "value": "Português (BR)"
+    },
+    {
+      "key": "lang.it",
+      "value": "Italiano"
+    },
+    {
+      "key": "lang.ru",
+      "value": "Русский"
+    },
+    {
+      "key": "lang.tr",
+      "value": "Türkçe"
+    },
+    {
+      "key": "lang.ja",
+      "value": "日本語"
+    },
+    {
+      "key": "lang.ko",
+      "value": "한국어"
+    },
+    {
+      "key": "lang.az",
+      "value": "Azərbaycan"
+    },
+    {
+      "key": "restore.title",
+      "value": "Покупки"
+    },
+    {
+      "key": "restore.ok",
+      "value": "Восстановлено"
+    },
+    {
+      "key": "restore.ok_info",
+      "value": "«Без рекламы» снова активно."
+    },
+    {
+      "key": "ui.ok",
+      "value": "ОК"
+    },
+    {
+      "key": "restore.none",
+      "value": "Покупки не найдены"
+    },
+    {
+      "key": "restore.none_info",
+      "value": "В этом аккаунте Apple нет покупок для восстановления."
+    },
+    {
+      "key": "restore.offline",
+      "value": "Нет соединения"
+    },
+    {
+      "key": "restore.offline_info",
+      "value": "Проверьте интернет и попробуйте снова."
+    },
+    {
+      "key": "ui.close",
+      "value": "Закрыть"
+    },
+    {
+      "key": "ui.try_again",
+      "value": "Повторить"
+    }
+  ]
+}

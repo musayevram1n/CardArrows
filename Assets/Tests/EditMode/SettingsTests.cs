@@ -1,5 +1,6 @@
 using CardArrows.Meta;
 using NUnit.Framework;
+using UnityEngine;
 
 namespace CardArrows.Tests
 {
@@ -33,6 +34,17 @@ namespace CardArrows.Tests
             Assert.IsFalse(again.Music);
             Assert.IsTrue(again.Sound);
             Assert.AreEqual("az", again.Language);
+        }
+
+        [Test]
+        public void ThePhoneDecidesTheLanguageAndEnglishIsTheRest()
+        {
+            Assert.AreEqual("de", UI.Localization.LanguageOf(SystemLanguage.German, "de"));
+            Assert.AreEqual("pt-BR", UI.Localization.LanguageOf(SystemLanguage.Portuguese, "pt"));
+            Assert.AreEqual("az", UI.Localization.LanguageOf(SystemLanguage.Unknown, "az"));
+            Assert.AreEqual("en", UI.Localization.LanguageOf(SystemLanguage.Polish, "pl"));
+            Assert.AreEqual(11, Settings.Languages.Length);
+            foreach (var lang in Settings.Languages) Assert.IsNotNull(Resources.Load<TextAsset>("Localization/" + lang), lang);
         }
     }
 }

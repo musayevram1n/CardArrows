@@ -27,6 +27,35 @@ namespace CardArrows.Meta
         /// <summary>Highest level the player may play (1 at first start).</summary>
         public int HighestUnlocked { get { return Math.Max(1, _save.GetInt(KeyUnlocked, 1)); } }
 
+        /// <summary>The level the player is at: the highest unlocked one, or the last level when everything is won.</summary>
+        public int CurrentLevel { get { return Math.Min(HighestUnlocked, Cities.TotalLevels); } }
+
+        /// <summary>The city of the menus: the one of the current level.</summary>
+        public int CurrentCity { get { return Cities.IndexOf(CurrentLevel); } }
+
+        /// <summary>Stars collected in a city, at most 60.</summary>
+        public int StarsInCity(int cityIndex)
+        {
+            int sum = 0;
+            for (int level = Cities.FirstLevel(cityIndex); level <= Cities.LastLevel(cityIndex); level++) sum += GetStars(level);
+            return sum;
+        }
+
+        /// <summary>Levels won in a city, 0 to 20.</summary>
+        public int WonInCity(int cityIndex)
+        {
+            return Math.Max(0, Math.Min(Economy.LevelsPerCity, HighestUnlocked - Cities.FirstLevel(cityIndex)));
+        }
+
+        /// <summary>True only the first time it is asked for this thing, for explanations that are shown once.</summary>
+        public bool IsFirstTime(string thing)
+        {
+            if (_save.GetInt("seen." + thing, 0) != 0) return false;
+            _save.SetInt("seen." + thing, 1);
+            _save.Flush();
+            return true;
+        }
+
         public bool IsUnlocked(int level) { return level >= 1 && level <= HighestUnlocked; }
 
         public int Coins { get { return _save.GetInt(KeyCoins, Economy.StartCoins); } }

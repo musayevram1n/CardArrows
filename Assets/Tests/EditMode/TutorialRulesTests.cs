@@ -16,6 +16,16 @@ namespace CardArrows.Tests
             return false;
         }
 
+        /// <summary>Finds a card with a clear path whose rank does not fit the table card, or returns false.</summary>
+        static bool FindWrongRank(GameState g, out int wx, out int wy)
+        {
+            for (int y = 0; y < g.Board.Rows; y++)
+                for (int x = 0; x < g.Board.Cols; x++)
+                    if (g.IsClear(x, y) && !g.CanTake(x, y)) { wx = x; wy = y; return true; }
+            wx = wy = -1;
+            return false;
+        }
+
         [Test]
         public void TutorialLevelsForgiveBlockedTaps()
         {
@@ -28,6 +38,23 @@ namespace CardArrows.Tests
                 Assert.AreEqual(GameState.StartLives, g.Lives, "Level " + n);
                 Assert.AreEqual(GameStatus.Playing, g.Status);
             }
+        }
+
+        [Test]
+        public void TutorialLevelsForgiveWrongRanks()
+        {
+            int found = 0;
+            foreach (int n in new[] { 1, 2, 3 })
+            {
+                var g = LevelGenerator.Generate(n).CreateState();
+                int x, y;
+                if (!FindWrongRank(g, out x, out y)) continue;
+                found++;
+                for (int i = 0; i < 5; i++) Assert.AreEqual(MoveResult.WrongRank, g.TryTake(x, y), "Level " + n);
+                Assert.AreEqual(GameState.StartLives, g.Lives, "Level " + n);
+                Assert.IsFalse(g.HasProgress, "Level " + n);
+            }
+            Assert.Greater(found, 0, "no example");
         }
 
         [Test]
@@ -50,6 +77,9 @@ namespace CardArrows.Tests
             Assert.IsTrue(FindBlocked(g, out x, out y));
             g.TryTake(x, y);
             Assert.AreEqual(GameState.StartLives - 1, g.Lives);
+            Assert.IsTrue(FindWrongRank(g, out x, out y));
+            g.TryTake(x, y);
+            Assert.AreEqual(GameState.StartLives - 2, g.Lives);
         }
     }
 }

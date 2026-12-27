@@ -1,5 +1,87 @@
 # PROGRESS
 
+## 27 dekabr: yekun vizual (branch `visual-v2`, tapşırıq: `docs/visual_integration_task.md`)
+
+### 1-ci bölmə: şəkillərin köçürülməsi (hazırdır)
+- `ASSETS_FINAL.md`-dəki bütün FINAL şəkillər `Assets/Art/Resources/<qovluq>`-dadır: Backgrounds, Tables, Postcards, Cards, UI, Icons, Digits, Shop, FX, Branding. Kod şəkilləri adla yüklədiyi üçün qovluq `Resources` içindədir. App Store ikonu `Assets/Art/Branding`-dədir (oyunun içinə düşmür).
+- Köhnə şəkillər silindi. Test yoxlayır ki, `Assets/Art`-da siyahıdan artıq və ya köhnəlmiş fayl olmasın.
+- İdxal: sprite, mipmap yoxdur, ASTC 6×6, 9-slice kənarları cədvəldəki kimi. Ölçü həddi 1024 (fon və masa 2048). Kiçik şəkillərə (ikon, rəqəm, işarə) daha kiçik hədd qoyulub, çünki mipmap olmadan 4–5 dəfə kiçildilən şəkil kobud görünür.
+- Kartların, `arrow_v1`-in, ikonların, konfeti və parıltıların boş kənarları kəsilir. Qalanları olduğu kimi köçürülür.
+- Yeni `CardArrows.Editor.asmdef`: testlər redaktor alətlərini də yoxlaya bilsin deyə.
+- Testlər: EditMode 126/126, PlayMode 57/57 (layihənin müvəqqəti surətində, batchmode).
+
+### 2-ci bölmə: ortaq hissələr (hazırdır)
+- Yeni `Assets/Scripts/UI/Kit`: bütün ekranların yığıldığı hissələr. `Stage` və `ScreenFit` maketin ölçüsü ilə (390 pt en) işləyir, ona görə koddakı rəqəmlər maketdəki rəqəmlərdir. Yuxarı və aşağı hissələr telefonun təhlükəsiz sahəsinə yapışır, iPad-də oyun ortada 390-lıq sütundur.
+- Hissələr: ikonlu və yazılı düymələr, başlıq lövhəsi, lent, sikkə sayğacı, tab sətri, zolaq, pəncərə (uzunu sürüşür), açıqca, kart şəkli, rəqəm şəkilləri.
+- Mətn artıq TextMeshPro ilədir: sığmayan yazı 12 pt-ə qədər kiçilir, düymədə sətrə bölünmür. TMP-nin yalnız lazım olan faylları layihədədir.
+- `FontBaker` (**CardArrows > Bake fonts**): dil fayllarında işlənən hərfləri şrift faylına yazır.
+- Bu bölmədə bütün yazılar müvəqqəti Noto Sans Regular ilə idi; əsl şriftlər 3-cü bölmədə gəldi.
+- Köhnə ekranlar hələ köhnə görünüşlə işləyir, yeni hissələrə 3–6-cı bölmələrdə keçir.
+- Testlər: EditMode 141/141, PlayMode 57/57.
+
+### 3-cü bölmə: fon və şəhər (hazırdır)
+- Şəhər yalnız səviyyənin nömrəsindən gəlir (`Cities.IndexOf`). Sıra: Nyu-York, İstanbul, Bakı, Roma … Rio-de-Janeyro.
+- Yeni ekranlar (`Scripts/UI/Screens`): Yükləmə, Ev, Xəritə, Albom, Şəhər tamamlandı. Köhnə səviyyə seçimi silindi, onun yerinə Xəritə var: yol aşağı sürüşür, keçilmiş hər səviyyə yenidən oynana bilir.
+- Mağaza və Gündəlik hələ yalnız başlıq və fondur, içi 6-cı bölmədə gəlir. Oyun və Ayarlar hələ köhnə görünüşdədir.
+- Gündəlik tapmacanın qaydaları (`Meta/Daily`, `Generation/DailyPuzzle`) yazılıb və testlərlə yoxlanıb.
+- Əsl şriftlər yükləndi (sahibin icazəsi ilə, `notofonts` GitHub səhifəsi, OFL): Noto Sans, Noto Serif, onların yapon və koreya variantları. Mənbələr `Assets/Editor/Fonts`-dadır, oyuna yalnız işlənən hərflər düşür.
+- 11 dilin mətnləri yazılıb (`Assets/Resources/Localization`), dil seçimi 5–6-cı bölmədə açılır.
+- Layihənin rəng rejimi Linear-dan **Gamma**-ya keçdi: yarımşəffaf qatlar və parıltılar maketdəki kimi görünür. Oyunda işıq effekti yoxdur, ona görə başqa təsiri olmur.
+- iPhone açılış ekranı: göy fon və loqo. Tətbiq ikonu `app_icon_v1`. Unity-nin öz loqo ekranı söndürülüb.
+- Xəritədə kilidli səviyyəyə toxunanda yalnız kilid titrəyir, "Əvvəlcə N-i keç" yazısı maketdə yoxdur.
+- **CardArrows > Export screen previews**: ekranları maketdəki rəqəmlərlə çəkir, yan-yana müqayisə üçün.
+- Testlər: EditMode 215/215, PlayMode 63/63. Yükləmə, Ev, Xəritə, Albom və Şəhər tamamlandı maketlə yan-yana müqayisə olunub.
+
+### 4-cü bölmə: kartlar və oyun ekranı (hazırdır)
+- Oyun ekranı tam yenidən yazılıb (`Scripts/UI/Game`): başlıq, canlar, seriya zolağı, sikkə, lövhə, alt sıra, mesaj sətri, əl. Ölçülər maketdəki kimidir; kiçik telefon (375×667) üçün ayrıca ölçülər var.
+- Pəncərələr (`Scripts/UI/Popups`): Fasilə, Çıxış sualı, Qələbə, Uduzma, +2 kart, Yeni kömək, Yeni kart növü, Çətinlik lenti, Ayarlar (dil, bərpa, reklam seçimləri ilə birlikdə).
+- **Yeni kartlar:** üzü aşağı (41-ci səviyyədən) və buzlu (101-dən). Saylar GDD 4.3-dədir. İlk dəfə çıxanda qısa izah pəncərəsi açılır (maketdə yoxdur, "Yeni kömək" üslubundadır).
+- **"Səhvimi göstər"** işləyir: axtarış arxa planda gedir, cavab hazır olanda link görünür.
+- İşıqlandırma 1–5-ci səviyyələrdədir. Əl özü yalnız 1-ci səviyyədə (hər addımda) və 3-cü səviyyədə (kart qalmayanda kolodanı) göstərir; başqa vaxt yalnız İpucu basılanda çıxır. "Az qaldı!" 3 və ya daha az kartdadır.
+- Gizlilik və istifadə şərtləri linkləri `Assets/Resources/Config/links.json` faylındadır. Ünvanlar hələ boşdur: linklər görünür, amma toxunanda heç nə açılmır.
+- Unity menyusu **CardArrows > Mock**: "Reklam seçimləri" sətrini və mağazanın əlçatmaz olduğu halı sınamaq üçün.
+- Testlər: EditMode 239/239, PlayMode 98/98 (hər ekran iPhone SE, 12 Pro, 15 Pro, Pro Max və iPad ölçüsündə, 4 dildə). 03–11 və 16 ekranları maketlə yan-yana müqayisə olunub.
+
+### 5–7-ci bölmə: mətnlər, yeni davranışlar, GDD (hazırdır)
+- **Gündəlik tapmaca:** təqvim, ardıcıl günlər, keçmiş 7 gün reklamla (günə toxunanda seçilir, düymə yaşıl olur), 6 sətirli aylar üçün daha sıx düzülüş.
+- **Mağaza:** Reklamsız, Başlanğıc paketi (15-ci səviyyədən), üç sikkə paketi. Qiymətlər `IIapService`-dən gəlir, indi nümunədir (`MockIapService`). Başlanğıc paketi 15-ci səviyyə udulandan sonra bir dəfə pəncərə kimi açılır.
+- **Reklam izahı (12):** hazırdır, amma oyunda özü açılmır, çünki Apple-ın əsl sorğusu M6-da gəlir. Görmək üçün: menyu **CardArrows > Mock > Tracking question before the next ad**, sonra hər hansı reklam düyməsi.
+- M6 üçün razılıq qaydaları (Google UMP → izah → Apple sorğusu) `IConsentService` faylında və GDD 7.3-də yazılıb.
+- Rəqəmlərdə minlik boşluğu maketdəki enliyə gətirildi (1 268).
+- Testlər: EditMode 239/239, PlayMode 104/104. 12, 13, 15, 15a, 15b maketlə yan-yana müqayisə olunub.
+- GDD yeniləndi: 2.7, 4.3, 6.2, 6.3, 7.2, 7.3, 8, 12, 13, 14.
+
+### 8-ci bölmə: yekun yoxlama (hazırdır)
+- **32 ekran** maketlə yan-yana müqayisə olundu (390×844, 03c 375×667). Şəkillər: `docs/screenshots/visual_v2` (solda oyun, sağda maket).
+- **Dillər:** alman və yapon dilində bütün ekranlara, qalan dillərdə uzun yazılı ekranlara baxılıb. Yapon mətnlərində sətir yalnız işarələnmiş yerdə (`\u200b`), koreya dilində yalnız boşluqda bölünür; test bunu yoxlayır.
+- **Ölçülər:** 375×667, 375×812, 430×932 və iPad. Tapılıb düzəldilən: iPhone SE-də Gündəlik ekranında təqvim mükafat yazısının üstünə düşürdü, "Şəhər tamamlandı" başlığı yuxarıdan kəsilirdi (`ScreenFit.FreeBottomShift`).
+- **15 şəhər:** Yükləmə, Ev, Xəritə, Oyun, Fasilə, Albom və Şəhər tamamlandı ekranlarında ad, şəkil və masa düzgündür.
+- **1, 6, 41 və 101-ci səviyyələr** Ev ekranından qələbəyə və növbəti səviyyəyə qədər avtomatik oynanılır (`PlayThroughTests`).
+- Köhnəlmiş (DEPRECATED) şəkil layihədə yoxdur; toxunma sahələri ən azı 44 pt-dir (`DeviceTests`).
+- Testlər: EditMode 241/241, PlayMode 108/108 (layihənin müvəqqəti surətlərində, batchmode).
+
+### Maketlə ikinci, daha sərt tutuşdurma (hazırdır)
+Hər şəklin və yazının yeri maketin ölçü faylı ilə rəqəmlə, 32 ekranın hamısı böyüdülmüş şəkildə gözlə tutuşduruldu. Çatışmayan heç nə tapılmadı. Düzəldilən fərqlər:
+- İkonlar, konfeti və parıltılar təxminən 5% kiçik idi: `Art/Incoming`-dəki fayllarda boş kənar var. İndi köçürülərkən kəsilir (`ArtImporter`), `Art/` qovluğu dəyişməyib.
+- Kartın nazik qızılı xətti və əyilmiş kartın kənarı daha hamardır, Jokerin küncləri qalan kartlar kimidir.
+- Pəncərə açıq olanda arxada yalnız şəhər görünür, ekranın özü yox olur, bağlananda qayıdır (`Stage.HideBehindPopups`).
+- Xəritə yolunun nöqtələri, linklərin altxətti, boş kolodanın qırıq xətti, əlin kölgəsi, oyundakı sikkə rəqəmi, "Səhvimi göstər" cümləsindəki işarələr, reklam izahının sətirləri, versiya nömrəsi.
+- **Qəsdən fərqli qalan:** 11-ci səviyyədən masa kartının işarəsi arxasındakı yumşaq işıq maketdə yoxdur, amma GDD 2.8 onu istəyir. Sahibi təsdiqlədi: qalır.
+
+### Sahibinin 27 dekabr qərarları (hazırdır)
+- **"+2 kart" pəncərəsi:** arxada masa yox, maketdəki kimi yalnız şəhər görünür (`Stage.WithoutTable`).
+- **Konfeti fişəng kimidir** (`Fireworks`): Qələbə pəncərəsi və "Şəhər tamamlandı" açılanda partlayır, parçalar süzülüb sönür, sonra tək-tək yeniləri partlayır. Heç nə yerində donub qalmır. Maketdəki kimi sabit parçalar (`Confetti`) yalnız yoxlama şəkillərindədir.
+- **Gizlilik və istifadə şərtləri** sətri Ayarlarda həmişə görünür.
+- Testlər: EditMode 253/253, PlayMode 110/110.
+- **Əl işarəsi** indiki kimi qalır: özü yalnız 1-ci və 3-cü səviyyədə çıxır, 2, 4 və 5-ci səviyyədə kartlar yalnız işıqlanır.
+- **Hər səhv kart 1 can aparır:** yolu bağlı kart da, yolu açıq olub rəqəmi uyğun gəlməyən kart da (əvvəl ikincisi pulsuz idi). 1–3-cü səviyyələrdə can yenə getmir.
+
+### Nə qalıb
+- Real iPhone-da yoxlama: GitHub → Actions → "iOS test build". Açılış ekranı, ikon, vibrasiya və sürət yalnız telefonda görünür.
+- Gizlilik və istifadə şərtləri ünvanları (`Assets/Resources/Config/links.json`): buraxılışdan əvvəl mütləq yazılmalıdır, indi toxunanda heç nə açılmır. Əsl qiymətlər.
+- M6: real reklam, alış, razılıq və statistika SDK-ları, səviyyələr arası reklam.
+- 11 dilin mətnlərini ana dili danışanların oxuması.
+
 ## 26 dekabr axşam: UI şəkilləri oyunda
 - `Art/Incoming`-dəki `button_v1`, `plate_v1`, `tray_v1` və 8 ikon **CardArrows > Import art** ilə `Assets/Art/Resources`-a hazırlanır: `ui_button`, `ui_plate`, `ui_tray` (parıltı və artıq piksellər kəsilir, 9-slice kənarları importer qoyur), `icon_*` (192×192 şəffaf kvadrat). `icons_v1.png` (8 ikonun birgə vərəqi) istifadə olunmur, yalnız mənbə kimi saxlanılır.
 - Yeni `SliceScale`: 9-slice şəklin küncləri elementin hündürlüyünə görə miqyaslanır, kiçik düymədə də, böyük paneldə də qızılı çərçivə eyni nisbətdə görünür.
@@ -11,7 +93,7 @@
 - Ekran şəkilləri `Logs/ScreenPreview`: `se_*`, `12pro_*`, `15pro_*`, `15promax_*` və `layout_*`.
 
 ## 26 dekabr: sahibin qərarları
-- **Canlar:** hər səviyyədə 3 can, hər səhv (yolu bağlı karta toxunmaq) 1 can aparır. Canlar bitəndə təklif artıq **+3 can** verir (əvvəl +1 idi), canlar yenidən dolur. Səbəb: +1 can çox kiçik kömək idi, sahib dolu canla davam istədi.
+- **Canlar:** hər səviyyədə 3 can, hər səhv (yolu bağlı karta toxunmaq; 27 dekabrdan rəqəmi uyğun gəlməyən kart da) 1 can aparır. Canlar bitəndə təklif artıq **+3 can** verir (əvvəl +1 idi), canlar yenidən dolur. Səbəb: +1 can çox kiçik kömək idi, sahib dolu canla davam istədi.
 - **Sarı işıqlandırma** yalnız 1–3-cü səviyyələrdə (əvvəl 1–10). Səbəb: 4–10-da oyunçunu darıxdırırdı, oyunun özünü öyrənməli olduğu yeri göstərirdi.
 - **Kolodanın ölçüsü dəyişmədi.** Səbəb: planlı həll onsuz da 4–8 çəkiş işlədir, ehtiyat cəmi 1–2 kartdır; 3 ulduz üçün 3–4 kart qalmalıdır.
 - **Aşağı sıra sabitdir:** İpucu, masa kartı, Joker, Çək, Geri al bütün səviyyələrdə eyni yerdə və eyni ölçüdədir. Ölçü 6×7 lövhənin kartıdır (iPhone SE-də ≥44 pt). Kiçik lövhələrin kartları indi aşağı sıradakılardan böyükdür; uçan kart yolda ölçüsünü masa kartına uyğunlaşdırır.

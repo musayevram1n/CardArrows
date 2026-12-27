@@ -5,7 +5,7 @@ namespace CardArrows.Meta
     {
         public const int MaxPerAttempt = 2;
         /// <summary>With this many cards left or fewer the offer says "So close!".</summary>
-        public const int AlmostCards = 5;
+        public const int AlmostCards = 3;
 
         /// <param name="used">Continues already used in this attempt.</param>
         public static bool IsAllowed(int used) { return used < MaxPerAttempt; }

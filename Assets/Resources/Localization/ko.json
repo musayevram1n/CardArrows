@@ -1,0 +1,844 @@
+{
+  "entries": [
+    {
+      "key": "app.title",
+      "value": "Card Arrows"
+    },
+    {
+      "key": "app.kind",
+      "value": "SOLITAIRE · PUZZLE"
+    },
+    {
+      "key": "loading.begins",
+      "value": "여행의 시작 · {0}"
+    },
+    {
+      "key": "loading.continues",
+      "value": "여행은 계속 · {0}"
+    },
+    {
+      "key": "city.newyork",
+      "value": "뉴욕"
+    },
+    {
+      "key": "city.istanbul",
+      "value": "이스탄불"
+    },
+    {
+      "key": "city.baku",
+      "value": "바쿠"
+    },
+    {
+      "key": "city.rome",
+      "value": "로마"
+    },
+    {
+      "key": "city.paris",
+      "value": "파리"
+    },
+    {
+      "key": "city.london",
+      "value": "런던"
+    },
+    {
+      "key": "city.amsterdam",
+      "value": "암스테르담"
+    },
+    {
+      "key": "city.barcelona",
+      "value": "바르셀로나"
+    },
+    {
+      "key": "city.cairo",
+      "value": "카이로"
+    },
+    {
+      "key": "city.dubai",
+      "value": "두바이"
+    },
+    {
+      "key": "city.mumbai",
+      "value": "뭄바이"
+    },
+    {
+      "key": "city.bangkok",
+      "value": "방콕"
+    },
+    {
+      "key": "city.tokyo",
+      "value": "도쿄"
+    },
+    {
+      "key": "city.sydney",
+      "value": "시드니"
+    },
+    {
+      "key": "city.rio",
+      "value": "리우데자네이루"
+    },
+    {
+      "key": "city.count",
+      "value": "도시 {0} / {1}"
+    },
+    {
+      "key": "city.count_caps",
+      "value": "도시 {0} / {1}"
+    },
+    {
+      "key": "city.completed",
+      "value": "{0} 완료!"
+    },
+    {
+      "key": "city.bonus",
+      "value": "도시 보너스"
+    },
+    {
+      "key": "city.stars",
+      "value": "모은 별"
+    },
+    {
+      "key": "city.next",
+      "value": "다음 도시"
+    },
+    {
+      "key": "city.soon",
+      "value": "새로운 도시가 곧 공개"
+    },
+    {
+      "key": "city.go_on",
+      "value": "여행 계속하기"
+    },
+    {
+      "key": "home.daily",
+      "value": "데일리"
+    },
+    {
+      "key": "home.map",
+      "value": "지도"
+    },
+    {
+      "key": "home.levels",
+      "value": "{0} / {1} 레벨"
+    },
+    {
+      "key": "home.level",
+      "value": "레벨"
+    },
+    {
+      "key": "ui.play",
+      "value": "플레이"
+    },
+    {
+      "key": "map.play",
+      "value": "플레이 · {0}"
+    },
+    {
+      "key": "tab.shop",
+      "value": "상점"
+    },
+    {
+      "key": "tab.home",
+      "value": "홈"
+    },
+    {
+      "key": "tab.album",
+      "value": "앨범"
+    },
+    {
+      "key": "tag.hard",
+      "value": "어려움"
+    },
+    {
+      "key": "tag.extreme",
+      "value": "매우 어려움"
+    },
+    {
+      "key": "ui.level",
+      "value": "레벨 {0}"
+    },
+    {
+      "key": "ui.level_caps",
+      "value": "레벨 {0}"
+    },
+    {
+      "key": "ui.level_city",
+      "value": "레벨 {0} · {1}"
+    },
+    {
+      "key": "tutorial.1",
+      "value": "화살표 길이 열린 카드를 가져올 수 있어요."
+    },
+    {
+      "key": "tutorial.2",
+      "value": "바닥 카드보다 1 크거나 작은 카드를 가져오세요."
+    },
+    {
+      "key": "tutorial.3",
+      "value": "둘 곳이 없나요? 카드 더미에서 뽑으세요."
+    },
+    {
+      "key": "msg.hint",
+      "value": "길이 열린, 숫자가 1 차이 나는 카드를 가져오세요."
+    },
+    {
+      "key": "msg.blocked",
+      "value": "길이 막혔어요. 목숨 -1"
+    },
+    {
+      "key": "msg.blocked_tutorial",
+      "value": "빨간 카드가 길을 막고 있어요. 먼저 가져오세요."
+    },
+    {
+      "key": "msg.wrong_rank",
+      "value": "{0}은(는) {1}과(와) 이어지지 않아요. 목숨 -1"
+    },
+    {
+      "key": "msg.wrong_rank_tutorial",
+      "value": "{0}은(는) {1}과(와) 이어지지 않아요."
+    },
+    {
+      "key": "msg.no_coins",
+      "value": "코인이 부족해요 ({0} 필요)."
+    },
+    {
+      "key": "msg.nothing_to_undo",
+      "value": "되돌릴 수가 없어요."
+    },
+    {
+      "key": "msg.joker",
+      "value": "조커는 모든 카드와 맞아요."
+    },
+    {
+      "key": "msg.no_winning_move_restart",
+      "value": "여기서는 이길 수 없어요. 다시 시작하세요."
+    },
+    {
+      "key": "msg.no_winning_move_joker",
+      "value": "여기서는 이길 수 없어요. 조커를 써 보세요."
+    },
+    {
+      "key": "msg.no_winning_move_undo",
+      "value": "여기서는 이길 수 없어요. 되돌리기를 써 보세요."
+    },
+    {
+      "key": "msg.no_winning_move_both",
+      "value": "여기서는 이길 수 없어요. 조커나 되돌리기!"
+    },
+    {
+      "key": "msg.opens_at",
+      "value": "레벨 {0}에서 열려요."
+    },
+    {
+      "key": "streak.intro",
+      "value": "뽑지 않고 가져오면 바가 차요: 같은 무늬 ×2"
+    },
+    {
+      "key": "streak.x2",
+      "value": "×2"
+    },
+    {
+      "key": "streak.x15",
+      "value": "×1.5"
+    },
+    {
+      "key": "streak.coins",
+      "value": "연속! +{0} 코인"
+    },
+    {
+      "key": "streak.joker",
+      "value": "연속! 무료 조커 1개"
+    },
+    {
+      "key": "pause.title",
+      "value": "일시정지"
+    },
+    {
+      "key": "ui.continue",
+      "value": "계속"
+    },
+    {
+      "key": "ui.restart",
+      "value": "다시 시작"
+    },
+    {
+      "key": "ui.settings",
+      "value": "설정"
+    },
+    {
+      "key": "ui.to_map",
+      "value": "지도로 돌아가기"
+    },
+    {
+      "key": "win.title",
+      "value": "훌륭해요!"
+    },
+    {
+      "key": "win.stock_left",
+      "value": "더미에 남은 카드: {0}"
+    },
+    {
+      "key": "win.three_stars.other",
+      "value": "별 3개에는 {0}장이 필요했어요"
+    },
+    {
+      "key": "win.factor_hard",
+      "value": "어려운 레벨: 코인 ×{0}"
+    },
+    {
+      "key": "win.factor_extreme",
+      "value": "매우 어려운 레벨: 코인 ×{0}"
+    },
+    {
+      "key": "win.double",
+      "value": "2배 받기"
+    },
+    {
+      "key": "ui.next",
+      "value": "다음"
+    },
+    {
+      "key": "lose.almost",
+      "value": "거의 다 됐어요!"
+    },
+    {
+      "key": "lose.moves",
+      "value": "더 둘 수 없어요"
+    },
+    {
+      "key": "lose.lives",
+      "value": "목숨이 없어요"
+    },
+    {
+      "key": "lose.cards_left.other",
+      "value": "판에 카드 {0}장 남음"
+    },
+    {
+      "key": "offer.more_cards",
+      "value": "카드 +{0}장으로 계속"
+    },
+    {
+      "key": "offer.more_lives",
+      "value": "목숨 +{0}개로 계속"
+    },
+    {
+      "key": "offer.cards_win",
+      "value": "이 카드로 이길 수 있어요"
+    },
+    {
+      "key": "offer.lives_win",
+      "value": "아직 이길 수 있어요"
+    },
+    {
+      "key": "ui.no",
+      "value": "아니요"
+    },
+    {
+      "key": "ui.watch_ad",
+      "value": "광고 보기"
+    },
+    {
+      "key": "offer.pay",
+      "value": "{0}로 계속"
+    },
+    {
+      "key": "mistake.link",
+      "value": "내 실수 보기"
+    },
+    {
+      "key": "ui.play_again",
+      "value": "다시 하기"
+    },
+    {
+      "key": "leave.title",
+      "value": "나가기"
+    },
+    {
+      "key": "leave.question",
+      "value": "레벨에서 나갈까요?"
+    },
+    {
+      "key": "leave.info",
+      "value": "진행 상황이 사라져요."
+    },
+    {
+      "key": "leave.yes",
+      "value": "네, 나가기"
+    },
+    {
+      "key": "leave.no",
+      "value": "아니요, 계속"
+    },
+    {
+      "key": "restart.question",
+      "value": "레벨을 다시 시작할까요?"
+    },
+    {
+      "key": "restart.yes",
+      "value": "네, 다시"
+    },
+    {
+      "key": "restart.no",
+      "value": "아니요, 계속"
+    },
+    {
+      "key": "start.title",
+      "value": "카드 {0}장 더 받고 시작"
+    },
+    {
+      "key": "start.info",
+      "value": "이 레벨은 까다로워요.\n한 번만 도움: 판은 그대로예요."
+    },
+    {
+      "key": "start.free_note",
+      "value": "‘광고 제거’ 구매자는 무료예요."
+    },
+    {
+      "key": "start.free",
+      "value": "+{0}장으로 시작"
+    },
+    {
+      "key": "booster.hint",
+      "value": "힌트"
+    },
+    {
+      "key": "booster.joker",
+      "value": "조커"
+    },
+    {
+      "key": "booster.undo",
+      "value": "되돌리기"
+    },
+    {
+      "key": "helper.title",
+      "value": "새 도움 해제"
+    },
+    {
+      "key": "helper.hint",
+      "value": "힌트는 이기기 위한 다음 수를 보여 줘요."
+    },
+    {
+      "key": "helper.joker",
+      "value": "조커는 모든 숫자와 맞아요. 길이 열린 아무 카드나 가져오세요."
+    },
+    {
+      "key": "helper.undo",
+      "value": "되돌리기는 마지막 수를 취소해요. 잃은 목숨은 돌아오지 않아요."
+    },
+    {
+      "key": "helper.gift_hint",
+      "value": "선물: 무료 힌트 {0}개"
+    },
+    {
+      "key": "helper.gift_joker",
+      "value": "선물: 무료 조커 {0}개"
+    },
+    {
+      "key": "helper.gift_undo",
+      "value": "선물: 무료 되돌리기 {0}개"
+    },
+    {
+      "key": "ui.try",
+      "value": "써 보기"
+    },
+    {
+      "key": "kind.title",
+      "value": "새 카드"
+    },
+    {
+      "key": "kind.closed",
+      "value": "뒤집힌 카드"
+    },
+    {
+      "key": "kind.closed_info",
+      "value": "화살표만 보여요. 길이 열리면 카드가 뒤집혀요."
+    },
+    {
+      "key": "kind.ice",
+      "value": "얼음 카드"
+    },
+    {
+      "key": "kind.ice_info",
+      "value": "첫 번째 탭은 얼음을 깨고, 두 번째 탭으로 가져와요. 길이 열려 있어야 해요."
+    },
+    {
+      "key": "ui.got_it",
+      "value": "알겠어요"
+    },
+    {
+      "key": "mistake.title",
+      "value": "다시 보기"
+    },
+    {
+      "key": "mistake.when.other",
+      "value": "{0} · {1}수 전"
+    },
+    {
+      "key": "mistake.took",
+      "value": "가져온 카드"
+    },
+    {
+      "key": "mistake.right",
+      "value": "맞는 카드"
+    },
+    {
+      "key": "mistake.drew",
+      "value": "뽑았어요"
+    },
+    {
+      "key": "mistake.draw",
+      "value": "뽑기"
+    },
+    {
+      "key": "mistake.lost_here",
+      "value": "여기서 승리를 놓쳤어요"
+    },
+    {
+      "key": "mistake.table",
+      "value": "바닥 카드"
+    },
+    {
+      "key": "mistake.take_take",
+      "value": "{1} 대신 {0}을 가져왔다면 아직 이길 수 있었어요."
+    },
+    {
+      "key": "mistake.take_draw",
+      "value": "뽑는 대신 {0}을 가져왔다면 아직 이길 수 있었어요."
+    },
+    {
+      "key": "mistake.draw_take",
+      "value": "{0}을 가져오는 대신 뽑았다면 아직 이길 수 있었어요."
+    },
+    {
+      "key": "ui.coins_title",
+      "value": "코인"
+    },
+    {
+      "key": "track.title",
+      "value": "무료 게임 유지"
+    },
+    {
+      "key": "track.text",
+      "value": "이 게임은 광고 덕분에 무료예요. 허용하면 더 맞는 광고가 나와요. 허용하지 않아도 게임은 똑같아요."
+    },
+    {
+      "key": "track.same",
+      "value": "광고 수는 그대로예요"
+    },
+    {
+      "key": "track.change",
+      "value": "iPhone 설정에서 바꿀 수 있어요"
+    },
+    {
+      "key": "track.next",
+      "value": "다음에 Apple의 질문이 나와요."
+    },
+    {
+      "key": "daily.title",
+      "value": "오늘의 퍼즐"
+    },
+    {
+      "key": "daily.streak.other",
+      "value": "{0}일 연속"
+    },
+    {
+      "key": "daily.same",
+      "value": "매일 모두에게 같은 퍼즐"
+    },
+    {
+      "key": "daily.today",
+      "value": "오늘의 보상: <b>코인 {0}</b>"
+    },
+    {
+      "key": "daily.next_coins",
+      "value": "{0}일 연속: +{1} 코인"
+    },
+    {
+      "key": "daily.next_helper",
+      "value": "{0}일 연속: +{1} 코인과 도움"
+    },
+    {
+      "key": "daily.play",
+      "value": "오늘의 퍼즐 · {0}"
+    },
+    {
+      "key": "daily.play_old",
+      "value": "퍼즐 · {0}"
+    },
+    {
+      "key": "daily.done",
+      "value": "완료 · {0}"
+    },
+    {
+      "key": "daily.name",
+      "value": "퍼즐 · {0}"
+    },
+    {
+      "key": "month.1",
+      "value": "1월"
+    },
+    {
+      "key": "month.2",
+      "value": "2월"
+    },
+    {
+      "key": "month.3",
+      "value": "3월"
+    },
+    {
+      "key": "month.4",
+      "value": "4월"
+    },
+    {
+      "key": "month.5",
+      "value": "5월"
+    },
+    {
+      "key": "month.6",
+      "value": "6월"
+    },
+    {
+      "key": "month.7",
+      "value": "7월"
+    },
+    {
+      "key": "month.8",
+      "value": "8월"
+    },
+    {
+      "key": "month.9",
+      "value": "9월"
+    },
+    {
+      "key": "month.10",
+      "value": "10월"
+    },
+    {
+      "key": "month.11",
+      "value": "11월"
+    },
+    {
+      "key": "month.12",
+      "value": "12월"
+    },
+    {
+      "key": "month.year",
+      "value": "{1}년 {0}"
+    },
+    {
+      "key": "day.1",
+      "value": "월"
+    },
+    {
+      "key": "day.2",
+      "value": "화"
+    },
+    {
+      "key": "day.3",
+      "value": "수"
+    },
+    {
+      "key": "day.4",
+      "value": "목"
+    },
+    {
+      "key": "day.5",
+      "value": "금"
+    },
+    {
+      "key": "day.6",
+      "value": "토"
+    },
+    {
+      "key": "day.7",
+      "value": "일"
+    },
+    {
+      "key": "album.title",
+      "value": "여행 앨범"
+    },
+    {
+      "key": "album.count",
+      "value": "{0} / {1} 엽서 · 도시마다 1장"
+    },
+    {
+      "key": "shop.no_ads",
+      "value": "광고 제거"
+    },
+    {
+      "key": "shop.no_ads_info",
+      "value": "레벨 사이 광고 없음.\n‘+2장’도 무료."
+    },
+    {
+      "key": "shop.starter",
+      "value": "스타터 팩"
+    },
+    {
+      "key": "shop.coins",
+      "value": "코인 {0}"
+    },
+    {
+      "key": "shop.helpers",
+      "value": "힌트 {0} · 조커 {1}"
+    },
+    {
+      "key": "shop.once",
+      "value": "1회 한정"
+    },
+    {
+      "key": "shop.coins_title",
+      "value": "코인"
+    },
+    {
+      "key": "shop.popular",
+      "value": "인기"
+    },
+    {
+      "key": "shop.best",
+      "value": "최고 가성비"
+    },
+    {
+      "key": "shop.owned",
+      "value": "구매함"
+    },
+    {
+      "key": "starter.forever",
+      "value": "영구"
+    },
+    {
+      "key": "starter.coins",
+      "value": "코인"
+    },
+    {
+      "key": "starter.hints",
+      "value": "힌트"
+    },
+    {
+      "key": "starter.jokers",
+      "value": "조커"
+    },
+    {
+      "key": "starter.info",
+      "value": "한 번만 살 수 있어요.\n나중에 상점에서도 찾을 수 있어요."
+    },
+    {
+      "key": "settings.music",
+      "value": "음악"
+    },
+    {
+      "key": "settings.sound",
+      "value": "효과음"
+    },
+    {
+      "key": "settings.vibration",
+      "value": "진동"
+    },
+    {
+      "key": "settings.language",
+      "value": "언어"
+    },
+    {
+      "key": "settings.restore",
+      "value": "구매 복원"
+    },
+    {
+      "key": "settings.privacy",
+      "value": "개인정보 처리방침"
+    },
+    {
+      "key": "settings.terms",
+      "value": "이용 약관"
+    },
+    {
+      "key": "settings.version",
+      "value": "버전 {0}"
+    },
+    {
+      "key": "settings.ads",
+      "value": "광고 설정"
+    },
+    {
+      "key": "lang.en",
+      "value": "English"
+    },
+    {
+      "key": "lang.de",
+      "value": "Deutsch"
+    },
+    {
+      "key": "lang.fr",
+      "value": "Français"
+    },
+    {
+      "key": "lang.es",
+      "value": "Español"
+    },
+    {
+      "key": "lang.pt-BR",
+      "value": "Português (BR)"
+    },
+    {
+      "key": "lang.it",
+      "value": "Italiano"
+    },
+    {
+      "key": "lang.ru",
+      "value": "Русский"
+    },
+    {
+      "key": "lang.tr",
+      "value": "Türkçe"
+    },
+    {
+      "key": "lang.ja",
+      "value": "日本語"
+    },
+    {
+      "key": "lang.ko",
+      "value": "한국어"
+    },
+    {
+      "key": "lang.az",
+      "value": "Azərbaycan"
+    },
+    {
+      "key": "restore.title",
+      "value": "구매 복원"
+    },
+    {
+      "key": "restore.ok",
+      "value": "복원되었어요"
+    },
+    {
+      "key": "restore.ok_info",
+      "value": "‘광고 제거’가 다시 활성화됐어요."
+    },
+    {
+      "key": "ui.ok",
+      "value": "확인"
+    },
+    {
+      "key": "restore.none",
+      "value": "복원할 항목이 없어요"
+    },
+    {
+      "key": "restore.none_info",
+      "value": "이 Apple 계정에는\n복원할 구매가 없어요."
+    },
+    {
+      "key": "restore.offline",
+      "value": "연결 없음"
+    },
+    {
+      "key": "restore.offline_info",
+      "value": "인터넷을 확인하고 다시 시도하세요."
+    },
+    {
+      "key": "ui.close",
+      "value": "닫기"
+    },
+    {
+      "key": "ui.try_again",
+      "value": "다시 시도"
+    }
+  ]
+}

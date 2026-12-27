@@ -37,6 +37,9 @@ namespace CardArrows.UI
             catch (FormatException e) { Debug.LogError("[CardArrows] " + e.Message); return false; }
         }
 
+        /// <summary>Reads the file now, so that the first level opens without a pause.</summary>
+        public static void Warm() { EnsureLoaded(); }
+
         /// <summary>Forgets the loaded file (the level baker calls it after writing a new one).</summary>
         public static void Reload() { _levels = null; }
 

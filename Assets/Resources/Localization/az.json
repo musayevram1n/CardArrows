@@ -1,136 +1,32 @@
 {
   "entries": [
     {
-      "key": "ui.level",
-      "value": "Səviyyə {0}"
-    },
-    {
-      "key": "ui.draw",
-      "value": "Çək ({0})"
-    },
-    {
-      "key": "ui.restart",
-      "value": "Yenidən"
-    },
-    {
-      "key": "ui.next",
-      "value": "Növbəti"
-    },
-    {
-      "key": "ui.retry",
-      "value": "Yenidən cəhd et"
-    },
-    {
-      "key": "msg.blocked",
-      "value": "Oxun yolu bağlıdır. Bir can itirdin."
-    },
-    {
-      "key": "msg.wrong_rank",
-      "value": "{0} kartı {1} ilə ardıcıl deyil."
-    },
-    {
-      "key": "msg.hint",
-      "value": "Oxunun yolu açıq və rəqəmi bir vahid böyük və ya kiçik olan kartı götür."
-    },
-    {
-      "key": "win.title",
-      "value": "Qələbə!"
-    },
-    {
-      "key": "lose.lives",
-      "value": "Canlar bitdi."
-    },
-    {
-      "key": "lose.moves",
-      "value": "Hərəkət qalmadı."
-    },
-    {
-      "key": "win.coins",
-      "value": "+{0} sikkə"
-    },
-    {
-      "key": "win.city",
-      "value": "Şəhər tamamlandı!"
-    },
-    {
-      "key": "ui.joker",
-      "value": "Joker"
-    },
-    {
-      "key": "booster.hint",
-      "value": "İpucu"
-    },
-    {
-      "key": "booster.joker",
-      "value": "Joker"
-    },
-    {
-      "key": "booster.undo",
-      "value": "Geri al"
-    },
-    {
-      "key": "booster.price",
-      "value": "{0} sikkə"
-    },
-    {
-      "key": "booster.unlocked",
-      "value": "Yeni: {0}! {1} ədəd pulsuz."
-    },
-    {
-      "key": "msg.no_coins",
-      "value": "Sikkə çatmır ({0} lazımdır)."
-    },
-    {
-      "key": "msg.nothing_to_undo",
-      "value": "Geri alınacaq hərəkət yoxdur."
-    },
-    {
-      "key": "msg.joker",
-      "value": "Joker istənilən karta uyğun gəlir."
-    },
-    {
-      "key": "tutorial.1",
-      "value": "Kartın oxu açıq yola baxanda onu götürə bilərsən."
-    },
-    {
-      "key": "tutorial.2",
-      "value": "Masa kartından bir vahid böyük və ya kiçik kart götür."
-    },
-    {
-      "key": "tutorial.3",
-      "value": "Hərəkət yoxdursa, kolodadan kart çək."
-    },
-    {
       "key": "app.title",
       "value": "Card Arrows"
     },
     {
-      "key": "home.play",
-      "value": "Oyna  -  Səviyyə {0}"
+      "key": "app.kind",
+      "value": "SOLITAIRE · PUZZLE"
     },
     {
-      "key": "home.levels",
-      "value": "Səviyyələr"
+      "key": "loading.begins",
+      "value": "Səyahət başlayır · {0}"
     },
     {
-      "key": "home.settings",
-      "value": "Ayarlar"
+      "key": "loading.continues",
+      "value": "Səyahət davam edir · {0}"
     },
     {
-      "key": "ui.back",
-      "value": "Geri"
-    },
-    {
-      "key": "ui.menu",
-      "value": "Menyu"
-    },
-    {
-      "key": "city.baku",
-      "value": "Bakı"
+      "key": "city.newyork",
+      "value": "Nyu-York"
     },
     {
       "key": "city.istanbul",
       "value": "İstanbul"
+    },
+    {
+      "key": "city.baku",
+      "value": "Bakı"
     },
     {
       "key": "city.rome",
@@ -181,88 +77,72 @@
       "value": "Rio-de-Janeyro"
     },
     {
-      "key": "city.newyork",
-      "value": "Nyu-York"
+      "key": "city.count",
+      "value": "Şəhər {0} / {1}"
     },
     {
-      "key": "settings.music",
-      "value": "Musiqi"
+      "key": "city.count_caps",
+      "value": "ŞƏHƏR {0} / {1}"
     },
     {
-      "key": "settings.sound",
-      "value": "Səslər"
+      "key": "city.completed",
+      "value": "{0} tamamlandı!"
     },
     {
-      "key": "settings.vibration",
-      "value": "Vibrasiya"
+      "key": "city.bonus",
+      "value": "şəhər bonusu"
     },
     {
-      "key": "settings.language",
-      "value": "Dil"
+      "key": "city.stars",
+      "value": "ulduz toplandı"
     },
     {
-      "key": "settings.version",
-      "value": "Versiya {0}"
+      "key": "city.next",
+      "value": "Növbəti şəhər"
     },
     {
-      "key": "ui.on",
-      "value": "Açıq"
+      "key": "city.soon",
+      "value": "Yeni şəhərlər tezliklə"
     },
     {
-      "key": "ui.off",
-      "value": "Bağlı"
+      "key": "city.go_on",
+      "value": "Səyahətə davam"
     },
     {
-      "key": "lang.en",
-      "value": "English"
+      "key": "home.daily",
+      "value": "Gündəlik"
     },
     {
-      "key": "lang.az",
-      "value": "Azərbaycan"
+      "key": "home.map",
+      "value": "Xəritə"
     },
     {
-      "key": "msg.blocked_tutorial",
-      "value": "Oxun yolunu qırmızı kart kəsir. Əvvəlcə onu götür."
+      "key": "home.levels",
+      "value": "{0} / {1} səviyyə"
     },
     {
-      "key": "msg.no_winning_move_restart",
-      "value": "Qələbə yolu yoxdur. Yenidən başla."
+      "key": "home.level",
+      "value": "Səviyyə"
     },
     {
-      "key": "confirm.leave",
-      "value": "Səviyyədən çıxırsan? İrəliləyiş itəcək."
+      "key": "ui.play",
+      "value": "Oyna"
     },
     {
-      "key": "confirm.restart",
-      "value": "Yenidən başlayırsan? İrəliləyiş itəcək."
+      "key": "map.play",
+      "value": "Oyna · {0}"
     },
     {
-      "key": "ui.yes",
-      "value": "Bəli"
+      "key": "tab.shop",
+      "value": "Mağaza"
     },
     {
-      "key": "ui.no",
-      "value": "Xeyr"
+      "key": "tab.home",
+      "value": "Ev"
     },
     {
-      "key": "lose.cards_left",
-      "value": "Lövhədə {0} kart qaldı"
-    },
-    {
-      "key": "msg.no_winning_move_joker",
-      "value": "Buradan qələbə yolu yoxdur. Joker səviyyəni xilas edə bilər."
-    },
-    {
-      "key": "msg.no_winning_move_undo",
-      "value": "Buradan qələbə yolu yoxdur. \"Geri al\" səviyyəni xilas edə bilər."
-    },
-    {
-      "key": "msg.no_winning_move_both",
-      "value": "Buradan qələbə yolu yoxdur. Joker və ya \"Geri al\" kömək edər."
-    },
-    {
-      "key": "levels.locked",
-      "value": "Əvvəlcə {0}-i keç."
+      "key": "tab.album",
+      "value": "Albom"
     },
     {
       "key": "tag.hard",
@@ -273,20 +153,84 @@
       "value": "Çox çətin"
     },
     {
-      "key": "tag.coins",
-      "value": "Sikkə ×{0}"
+      "key": "ui.level",
+      "value": "Səviyyə {0}"
     },
     {
-      "key": "win.stock_left",
-      "value": "Kolodada qalan kart: {0}"
+      "key": "ui.level_caps",
+      "value": "SƏVİYYƏ {0}"
     },
     {
-      "key": "win.three_stars",
-      "value": "3 ulduz üçün: ən azı {0}"
+      "key": "ui.level_city",
+      "value": "Səviyyə {0} · {1}"
+    },
+    {
+      "key": "tutorial.1",
+      "value": "Kartın oxu açıq yola baxanda onu götürə bilərsən."
+    },
+    {
+      "key": "tutorial.2",
+      "value": "Masa kartından bir vahid böyük və ya kiçik kart götür."
+    },
+    {
+      "key": "tutorial.3",
+      "value": "Hərəkət yoxdursa, kolodadan kart çək."
+    },
+    {
+      "key": "msg.hint",
+      "value": "Yolu açıq və bir vahid fərqli kartı götür."
+    },
+    {
+      "key": "msg.blocked",
+      "value": "Oxun yolu bağlıdır. Bir can itirdin."
+    },
+    {
+      "key": "msg.blocked_tutorial",
+      "value": "Yolu qırmızı kart kəsir. Əvvəlcə onu götür."
+    },
+    {
+      "key": "msg.wrong_rank",
+      "value": "{0} kartı {1} ilə ardıcıl deyil. Bir can itirdin."
+    },
+    {
+      "key": "msg.wrong_rank_tutorial",
+      "value": "{0} kartı {1} ilə ardıcıl deyil."
+    },
+    {
+      "key": "msg.no_coins",
+      "value": "Sikkə çatmır ({0} lazımdır)."
+    },
+    {
+      "key": "msg.nothing_to_undo",
+      "value": "Geri alınacaq hərəkət yoxdur."
+    },
+    {
+      "key": "msg.joker",
+      "value": "Joker istənilən karta uyğun gəlir."
+    },
+    {
+      "key": "msg.no_winning_move_restart",
+      "value": "Buradan qələbə yolu yoxdur. Yenidən başla."
+    },
+    {
+      "key": "msg.no_winning_move_joker",
+      "value": "Buradan qələbə yolu yoxdur. Joker kömək edər."
+    },
+    {
+      "key": "msg.no_winning_move_undo",
+      "value": "Buradan qələbə yolu yoxdur. “Geri al” kömək edər."
+    },
+    {
+      "key": "msg.no_winning_move_both",
+      "value": "Qələbə yolu yoxdur. Joker və ya “Geri al” kömək edər."
+    },
+    {
+      "key": "msg.opens_at",
+      "value": "{0}-ci səviyyədə açılır."
     },
     {
       "key": "streak.intro",
-      "value": "Çəkmədən götürüb zolağı doldur: eyni işarə ×2, eyni rəng ×1,5."
+      "value": "Çəkmədən götür, zolaq dolsun: eyni işarə ×2."
     },
     {
       "key": "streak.x2",
@@ -305,40 +249,596 @@
       "value": "Seriya! 1 pulsuz Joker"
     },
     {
-      "key": "offer.almost",
+      "key": "pause.title",
+      "value": "Fasilə"
+    },
+    {
+      "key": "ui.continue",
+      "value": "Davam et"
+    },
+    {
+      "key": "ui.restart",
+      "value": "Yenidən başla"
+    },
+    {
+      "key": "ui.settings",
+      "value": "Ayarlar"
+    },
+    {
+      "key": "ui.to_map",
+      "value": "Xəritəyə qayıt"
+    },
+    {
+      "key": "win.title",
+      "value": "Əla!"
+    },
+    {
+      "key": "win.stock_left",
+      "value": "Kolodada qalan kart: {0}"
+    },
+    {
+      "key": "win.three_stars.other",
+      "value": "3 ulduz üçün {0} kart lazım idi"
+    },
+    {
+      "key": "win.factor_hard",
+      "value": "Çətin səviyyə: sikkə ×{0}"
+    },
+    {
+      "key": "win.factor_extreme",
+      "value": "Çox çətin səviyyə: sikkə ×{0}"
+    },
+    {
+      "key": "win.double",
+      "value": "İkiqat al"
+    },
+    {
+      "key": "ui.next",
+      "value": "Növbəti"
+    },
+    {
+      "key": "lose.almost",
       "value": "Az qaldı!"
     },
     {
-      "key": "offer.gift_cards",
-      "value": "+{0} kart"
+      "key": "lose.moves",
+      "value": "Hərəkət qalmadı"
     },
     {
-      "key": "offer.gift_life",
-      "value": "+3 can"
+      "key": "lose.lives",
+      "value": "Canlar bitdi"
     },
     {
-      "key": "offer.continue",
-      "value": "{0} ilə davam edəsən?"
+      "key": "lose.cards_left.other",
+      "value": "Lövhədə {0} kart qaldı"
     },
     {
-      "key": "offer.ad",
-      "value": "Reklama bax: {0}"
+      "key": "offer.more_cards",
+      "value": "+{0} kart ilə davam et"
     },
     {
-      "key": "offer.coins",
-      "value": "{0} sikkə: {1}"
+      "key": "offer.more_lives",
+      "value": "+{0} can ilə davam et"
     },
     {
-      "key": "offer.start_title",
-      "value": "Kömək lazımdır?"
+      "key": "offer.cards_win",
+      "value": "Bu kartlarla qələbə mümkündür"
     },
     {
-      "key": "offer.start_info",
-      "value": "Bu cəhd daha asan ola bilər."
+      "key": "offer.lives_win",
+      "value": "Bu səviyyədə qələbə hələ mümkündür"
     },
     {
-      "key": "offer.start_gift",
+      "key": "ui.no",
+      "value": "Xeyr"
+    },
+    {
+      "key": "ui.watch_ad",
+      "value": "Reklama bax"
+    },
+    {
+      "key": "offer.pay",
+      "value": "{0} ilə davam et"
+    },
+    {
+      "key": "mistake.link",
+      "value": "Səhvimi göstər"
+    },
+    {
+      "key": "ui.play_again",
+      "value": "Yenidən oyna"
+    },
+    {
+      "key": "leave.title",
+      "value": "Çıxış"
+    },
+    {
+      "key": "leave.question",
+      "value": "Səviyyədən çıxırsan?"
+    },
+    {
+      "key": "leave.info",
+      "value": "İrəliləyiş itəcək."
+    },
+    {
+      "key": "leave.yes",
+      "value": "Bəli, çıx"
+    },
+    {
+      "key": "leave.no",
+      "value": "Xeyr, qal"
+    },
+    {
+      "key": "restart.question",
+      "value": "Səviyyəyə yenidən başlayırsan?"
+    },
+    {
+      "key": "restart.yes",
+      "value": "Bəli, başla"
+    },
+    {
+      "key": "restart.no",
+      "value": "Xeyr, davam"
+    },
+    {
+      "key": "start.title",
+      "value": "Kolodada {0} əlavə kartla başla"
+    },
+    {
+      "key": "start.info",
+      "value": "Bu səviyyə çətin gəlir.\nBir dəfəlik kömək: lövhə eyni qalır."
+    },
+    {
+      "key": "start.free_note",
+      "value": "“Reklamsız” alana bu kömək pulsuzdur."
+    },
+    {
+      "key": "start.free",
       "value": "+{0} kartla başla"
+    },
+    {
+      "key": "booster.hint",
+      "value": "İpucu"
+    },
+    {
+      "key": "booster.joker",
+      "value": "Joker"
+    },
+    {
+      "key": "booster.undo",
+      "value": "Geri al"
+    },
+    {
+      "key": "helper.title",
+      "value": "Yeni kömək açıldı"
+    },
+    {
+      "key": "helper.hint",
+      "value": "İpucu qələbəyə aparan növbəti hərəkəti göstərir."
+    },
+    {
+      "key": "helper.joker",
+      "value": "Joker hər rəqəmə uyğun gəlir. Yolu açıq olan istənilən kartı götür."
+    },
+    {
+      "key": "helper.undo",
+      "value": "“Geri al” son hərəkəti geri qaytarır. İtirilmiş canlar qayıtmır."
+    },
+    {
+      "key": "helper.gift_hint",
+      "value": "Hədiyyə: {0} pulsuz İpucu"
+    },
+    {
+      "key": "helper.gift_joker",
+      "value": "Hədiyyə: {0} pulsuz Joker"
+    },
+    {
+      "key": "helper.gift_undo",
+      "value": "Hədiyyə: {0} pulsuz “Geri al”"
+    },
+    {
+      "key": "ui.try",
+      "value": "Sına"
+    },
+    {
+      "key": "kind.title",
+      "value": "Yeni kart növü"
+    },
+    {
+      "key": "kind.closed",
+      "value": "Qapalı kart"
+    },
+    {
+      "key": "kind.closed_info",
+      "value": "Yalnız oxu görünür. Yolu açılanda kart da açılır."
+    },
+    {
+      "key": "kind.ice",
+      "value": "Buzlu kart"
+    },
+    {
+      "key": "kind.ice_info",
+      "value": "Birinci toxunuş buzu qırır, ikincisi kartı götürür. Yol açıq olmalıdır."
+    },
+    {
+      "key": "ui.got_it",
+      "value": "Başa düşdüm"
+    },
+    {
+      "key": "mistake.title",
+      "value": "Təkrar baxış"
+    },
+    {
+      "key": "mistake.when.other",
+      "value": "{0} · {1} hərəkət əvvəl"
+    },
+    {
+      "key": "mistake.took",
+      "value": "götürdün"
+    },
+    {
+      "key": "mistake.right",
+      "value": "düzgün kart"
+    },
+    {
+      "key": "mistake.drew",
+      "value": "çəkdin"
+    },
+    {
+      "key": "mistake.draw",
+      "value": "çək"
+    },
+    {
+      "key": "mistake.lost_here",
+      "value": "Qələbə yolu burada bağlandı"
+    },
+    {
+      "key": "mistake.table",
+      "value": "Masa kartı"
+    },
+    {
+      "key": "mistake.take_take",
+      "value": "{1} əvəzinə {0} götürsəydin, qələbə hələ mümkün idi."
+    },
+    {
+      "key": "mistake.take_draw",
+      "value": "Kart çəkmək əvəzinə {0} götürsəydin, qələbə hələ mümkün idi."
+    },
+    {
+      "key": "mistake.draw_take",
+      "value": "{0} götürmək əvəzinə kart çəksəydin, qələbə hələ mümkün idi."
+    },
+    {
+      "key": "ui.coins_title",
+      "value": "Sikkə"
+    },
+    {
+      "key": "track.title",
+      "value": "Oyun pulsuz qalsın"
+    },
+    {
+      "key": "track.text",
+      "value": "Oyunu reklamlar pulsuz saxlayır. İcazə versən, reklamlar sənə daha uyğun olacaq. Verməsən də oyun eyni işləyəcək."
+    },
+    {
+      "key": "track.same",
+      "value": "Reklamların sayı dəyişmir"
+    },
+    {
+      "key": "track.change",
+      "value": "iPhone Ayarlarında dəyişmək olar"
+    },
+    {
+      "key": "track.next",
+      "value": "Sonra Apple-ın öz sorğusu açılacaq."
+    },
+    {
+      "key": "daily.title",
+      "value": "Gündəlik tapmaca"
+    },
+    {
+      "key": "daily.streak.other",
+      "value": "{0} gün ardıcıl"
+    },
+    {
+      "key": "daily.same",
+      "value": "Hər gün hamı üçün eyni tapmaca"
+    },
+    {
+      "key": "daily.today",
+      "value": "Bugünkü mükafat: <b>{0} sikkə</b>"
+    },
+    {
+      "key": "daily.next_coins",
+      "value": "{0} gün ardıcıl: +{1} sikkə"
+    },
+    {
+      "key": "daily.next_helper",
+      "value": "{0} gün ardıcıl: +{1} sikkə və kömək"
+    },
+    {
+      "key": "daily.play",
+      "value": "Bugünkü tapmaca · {0}"
+    },
+    {
+      "key": "daily.play_old",
+      "value": "Tapmaca · {0}"
+    },
+    {
+      "key": "daily.done",
+      "value": "Həll olundu · {0}"
+    },
+    {
+      "key": "daily.name",
+      "value": "Tapmaca · {0}"
+    },
+    {
+      "key": "month.1",
+      "value": "Yanvar"
+    },
+    {
+      "key": "month.2",
+      "value": "Fevral"
+    },
+    {
+      "key": "month.3",
+      "value": "Mart"
+    },
+    {
+      "key": "month.4",
+      "value": "Aprel"
+    },
+    {
+      "key": "month.5",
+      "value": "May"
+    },
+    {
+      "key": "month.6",
+      "value": "İyun"
+    },
+    {
+      "key": "month.7",
+      "value": "İyul"
+    },
+    {
+      "key": "month.8",
+      "value": "Avqust"
+    },
+    {
+      "key": "month.9",
+      "value": "Sentyabr"
+    },
+    {
+      "key": "month.10",
+      "value": "Oktyabr"
+    },
+    {
+      "key": "month.11",
+      "value": "Noyabr"
+    },
+    {
+      "key": "month.12",
+      "value": "Dekabr"
+    },
+    {
+      "key": "month.year",
+      "value": "{0} {1}"
+    },
+    {
+      "key": "day.1",
+      "value": "B.e"
+    },
+    {
+      "key": "day.2",
+      "value": "Ç.a"
+    },
+    {
+      "key": "day.3",
+      "value": "Ç"
+    },
+    {
+      "key": "day.4",
+      "value": "C.a"
+    },
+    {
+      "key": "day.5",
+      "value": "C"
+    },
+    {
+      "key": "day.6",
+      "value": "Ş"
+    },
+    {
+      "key": "day.7",
+      "value": "B"
+    },
+    {
+      "key": "album.title",
+      "value": "Səyahət albomu"
+    },
+    {
+      "key": "album.count",
+      "value": "{0} / {1} açıqca · hər şəhər bitəndə biri"
+    },
+    {
+      "key": "shop.no_ads",
+      "value": "Reklamsız"
+    },
+    {
+      "key": "shop.no_ads_info",
+      "value": "Səviyyələr arasında reklam olmur. “+2 kartla başla” pulsuzdur."
+    },
+    {
+      "key": "shop.starter",
+      "value": "Başlanğıc paketi"
+    },
+    {
+      "key": "shop.coins",
+      "value": "{0} sikkə"
+    },
+    {
+      "key": "shop.helpers",
+      "value": "{0} İpucu · {1} Joker"
+    },
+    {
+      "key": "shop.once",
+      "value": "Bir dəfəlik"
+    },
+    {
+      "key": "shop.coins_title",
+      "value": "Sikkələr"
+    },
+    {
+      "key": "shop.popular",
+      "value": "Populyar"
+    },
+    {
+      "key": "shop.best",
+      "value": "Ən sərfəli"
+    },
+    {
+      "key": "shop.owned",
+      "value": "Alınıb"
+    },
+    {
+      "key": "starter.forever",
+      "value": "həmişəlik"
+    },
+    {
+      "key": "starter.coins",
+      "value": "sikkə"
+    },
+    {
+      "key": "starter.hints",
+      "value": "İpucu"
+    },
+    {
+      "key": "starter.jokers",
+      "value": "Joker"
+    },
+    {
+      "key": "starter.info",
+      "value": "Bir dəfə alınır. İstəsən, sonra Mağazada da tapa bilərsən."
+    },
+    {
+      "key": "settings.music",
+      "value": "Musiqi"
+    },
+    {
+      "key": "settings.sound",
+      "value": "Səslər"
+    },
+    {
+      "key": "settings.vibration",
+      "value": "Vibrasiya"
+    },
+    {
+      "key": "settings.language",
+      "value": "Dil"
+    },
+    {
+      "key": "settings.restore",
+      "value": "Alışları bərpa et"
+    },
+    {
+      "key": "settings.privacy",
+      "value": "Gizlilik siyasəti"
+    },
+    {
+      "key": "settings.terms",
+      "value": "İstifadə şərtləri"
+    },
+    {
+      "key": "settings.version",
+      "value": "Versiya {0}"
+    },
+    {
+      "key": "settings.ads",
+      "value": "Reklam seçimləri"
+    },
+    {
+      "key": "lang.en",
+      "value": "English"
+    },
+    {
+      "key": "lang.de",
+      "value": "Deutsch"
+    },
+    {
+      "key": "lang.fr",
+      "value": "Français"
+    },
+    {
+      "key": "lang.es",
+      "value": "Español"
+    },
+    {
+      "key": "lang.pt-BR",
+      "value": "Português (BR)"
+    },
+    {
+      "key": "lang.it",
+      "value": "Italiano"
+    },
+    {
+      "key": "lang.ru",
+      "value": "Русский"
+    },
+    {
+      "key": "lang.tr",
+      "value": "Türkçe"
+    },
+    {
+      "key": "lang.ja",
+      "value": "日本語"
+    },
+    {
+      "key": "lang.ko",
+      "value": "한국어"
+    },
+    {
+      "key": "lang.az",
+      "value": "Azərbaycan"
+    },
+    {
+      "key": "restore.title",
+      "value": "Alışların bərpası"
+    },
+    {
+      "key": "restore.ok",
+      "value": "Bərpa olundu"
+    },
+    {
+      "key": "restore.ok_info",
+      "value": "“Reklamsız” yenidən aktivdir."
+    },
+    {
+      "key": "ui.ok",
+      "value": "Oldu"
+    },
+    {
+      "key": "restore.none",
+      "value": "Alış tapılmadı"
+    },
+    {
+      "key": "restore.none_info",
+      "value": "Bu Apple hesabında bərpa olunacaq alış yoxdur."
+    },
+    {
+      "key": "restore.offline",
+      "value": "Bağlantı yoxdur"
+    },
+    {
+      "key": "restore.offline_info",
+      "value": "İnterneti yoxla və yenidən cəhd et."
+    },
+    {
+      "key": "ui.close",
+      "value": "Bağla"
+    },
+    {
+      "key": "ui.try_again",
+      "value": "Yenidən yoxla"
     }
   ]
 }

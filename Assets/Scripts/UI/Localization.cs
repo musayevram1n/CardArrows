@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using CardArrows.Meta;
 using UnityEngine;
 
 namespace CardArrows.UI
@@ -24,11 +25,30 @@ namespace CardArrows.UI
             Current = lang;
         }
 
+        /// <summary>The language of the phone if the game has it, otherwise English.</summary>
         public static string LanguageFromSystem()
         {
-            // Unity's SystemLanguage has no Azerbaijani entry, so check the OS culture name.
+            // Unity's SystemLanguage has no Azerbaijani entry, so the culture name of the system is asked as well.
             string iso = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-            return iso == "az" ? "az" : "en";
+            return LanguageOf(Application.systemLanguage, iso);
+        }
+
+        public static string LanguageOf(SystemLanguage system, string iso)
+        {
+            if (iso == "az") return "az";
+            switch (system)
+            {
+                case SystemLanguage.German: return "de";
+                case SystemLanguage.French: return "fr";
+                case SystemLanguage.Spanish: return "es";
+                case SystemLanguage.Portuguese: return "pt-BR";
+                case SystemLanguage.Italian: return "it";
+                case SystemLanguage.Russian: return "ru";
+                case SystemLanguage.Turkish: return "tr";
+                case SystemLanguage.Japanese: return "ja";
+                case SystemLanguage.Korean: return "ko";
+                default: return "en";
+            }
         }
 
         public static string T(string key, params object[] args)
@@ -38,6 +58,17 @@ namespace CardArrows.UI
             if (!_current.TryGetValue(key, out s) && !_english.TryGetValue(key, out s)) s = key;
             return args.Length == 0 ? s : string.Format(s, args);
         }
+
+        /// <summary>Text whose words change with the number n: looks for key.one, key.few, key.many or key.other.</summary>
+        public static string Many(string key, int n, params object[] args)
+        {
+            if (_current == null) Load(LanguageFromSystem());
+            string form = key + "." + Plurals.FormOf(Current, n);
+            return T(_current.ContainsKey(form) ? form : key + ".other", args);
+        }
+
+        /// <summary>Name of a city; every screen gets it here.</summary>
+        public static string City(int cityIndex) { return T("city." + Cities.Keys[cityIndex]); }
 
         static Dictionary<string, string> Read(string lang)
         {
