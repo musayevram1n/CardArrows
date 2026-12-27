@@ -197,6 +197,51 @@ namespace CardArrows.Tests
         }
 
         [Test]
+        public void ALinkHasItsLineFourPointsUnderTheLetters()
+        {
+            Make(390, 844, 47, 34);
+            var t = Kit.Line(Stage.Screens, "T", "Show my mistake", FontKind.SansSemi, 15, Color.white, 0, 0, 300, 44).Underline(Color.white);
+            var line = (RectTransform)t.transform.Find("Underline");
+            float middle = line.localPosition.y;
+            Assert.AreEqual(t.textInfo.lineInfo[0].baseline - 4, middle, 0.1f);
+            Assert.AreEqual(t.textBounds.size.x, line.rect.width, 3f);
+        }
+
+        [Test]
+        public void OnlyTheCityIsSeenBehindAPopup()
+        {
+            Make(390, 844, 47, 34);
+            var behind = Stage.Screens.GetComponentInParent<CanvasGroup>();
+            Assert.AreSame(behind, Stage.Shades.GetComponentInParent<CanvasGroup>());
+            Assert.IsNull(Stage.Backdrops.GetComponentInParent<CanvasGroup>());
+            var popup = Kit.Fill(Stage.Popups, "Popup");
+            Stage.HideBehindPopups();
+            Assert.AreEqual(0f, behind.alpha);
+            Stage.Remove(popup.gameObject);
+            Stage.HideBehindPopups();
+            Assert.AreEqual(1f, behind.alpha);
+        }
+
+        [Test]
+        public void TheCoinNumberIsSmallerFromTenThousandOn()
+        {
+            Make(390, 844, 47, 34);
+            var pill = CoinPill.Game(Stage.Screens, 0, 0);
+            var text = pill.Rect.GetComponentInChildren<TMP_Text>();
+            pill.Set(9999);
+            Assert.AreEqual(16f, text.fontSizeMax);
+            pill.Set(12480);
+            Assert.AreEqual(14f, text.fontSizeMax);
+        }
+
+        [Test]
+        public void TheVersionHasThreeNumbers()
+        {
+            Assert.AreEqual("1.0.0", SettingsPopup.FullVersion("1.0"));
+            Assert.AreEqual("1.2.3", SettingsPopup.FullVersion("1.2.3"));
+        }
+
+        [Test]
         public void DigitsOfARewardStandCloseTogether()
         {
             Make(390, 844, 47, 34);

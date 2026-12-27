@@ -13,7 +13,7 @@ namespace CardArrows.UI
     public sealed class MapScreen : IScreen
     {
         /// <summary>Upper and lower edge of the path, and where the current level is (mockup coordinates).</summary>
-        const float ViewTop = 216f, ViewBottom = 657f, CurrentY = 292f;
+        const float ViewTop = 218f, ViewBottom = 657f, CurrentY = 292f;
         const float Room = 60f;
 
         readonly App _app;

@@ -28,8 +28,8 @@ namespace CardArrows.Tests
             foreach (var d in dots) found += " (" + d.x.ToString("0.0") + "," + (d.y + 292).ToString("0.0") + ")";
             Assert.AreEqual(count, dots.Count, "from " + delta + ":" + found);
             if (ends == null) return;
-            Assert.Less((dots[0] + new Vector2(0, 292) - ends[0]).magnitude, 6f, "first from " + delta + ":" + found);
-            Assert.Less((dots[dots.Count - 1] + new Vector2(0, 292) - ends[1]).magnitude, 6f, "last from " + delta + ":" + found);
+            Assert.Less((dots[0] + new Vector2(0, 292) - ends[0]).magnitude, 2.5f, "first from " + delta + ":" + found);
+            Assert.Less((dots[dots.Count - 1] + new Vector2(0, 292) - ends[1]).magnitude, 2.5f, "last from " + delta + ":" + found);
         }
 
         [Test]

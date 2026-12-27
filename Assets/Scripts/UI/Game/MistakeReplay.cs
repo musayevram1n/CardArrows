@@ -139,7 +139,7 @@ namespace CardArrows.UI
             Kit.Slice(Kit.Fill(box, "Rim"), Shapes.Rounded(h / 2), 1f).color = Theme.GoldLight;
             Kit.Slice(Kit.Fill(box, "Ground", 2), Shapes.Rounded(h / 2 - 2), 1f).color = ground;
             var t = Kit.Line(box, "Label", text, FontKind.SansBold, 13, ink, 10, 0, 140, h - 1);
-            float w = Mathf.Min(160, t.GetPreferredValues(t.text, 9999, 0).x * 13 / t.fontSize + 28);
+            float w = Mathf.Min(160, t.GetPreferredValues(t.text, 9999, 0).x * 13 / t.fontSize + 25);
             var places = new[]
             {
                 new Rect(card.xMax + 4, card.center.y - h / 2, w, h), new Rect(card.xMin - 4 - w, card.center.y - h / 2, w, h),
@@ -196,10 +196,9 @@ namespace CardArrows.UI
         {
             if (s.IsDraw) return "";
             var c = _m.Position.Board.Get(s.X, s.Y);
-            return "<b><color=" + color + ">" + CardName(c.Rank, c.Suit) + "</color></b>";
+            return "<b><color=" + color + ">" + Theme.Ranks[c.Rank] + "<size=62%>" + Suits[c.Suit] + "</size></color></b>";
         }
 
-        /// <summary>"J♠" (suits: spade, heart, diamond, club).</summary>
-        public static string CardName(int rank, int suit) { return Theme.Ranks[rank] + "\u2660\u2665\u2666\u2663"[suit]; }
+        const string Suits = "\u2660\u2665\u2666\u2663";   // spade, heart, diamond, club; the signs of the font are larger than its letters
     }
 }

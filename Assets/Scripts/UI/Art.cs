@@ -82,18 +82,21 @@ namespace CardArrows.UI
 
         static Sprite _shape;
 
-        /// <summary>White 5:7 card outline with the same corners as the face; tinted ivory it is the border of the card back.</summary>
+        /// <summary>
+        /// White 5:7 card outline with the same corners as the face; tinted ivory it is the border of the card back. The two empty
+        /// pixels around it keep the edge smooth when a card is turned.
+        /// </summary>
         public static Sprite CardShape
         {
             get
             {
                 if (_shape != null) return _shape;
-                const int w = 320, h = 448;
+                const int w = 320, h = 448, edge = 2;
                 var tex = new Texture2D(w, h, TextureFormat.RGBA32, true) { wrapMode = TextureWrapMode.Clamp, filterMode = FilterMode.Trilinear };
                 var px = new Color32[w * h];
                 for (int y = 0; y < h; y++)
                     for (int x = 0; x < w; x++)
-                        px[y * w + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(255 * RoundedAlpha(x + 0.5f, y + 0.5f, w, h, w * CornerShare)));
+                        px[y * w + x] = new Color32(255, 255, 255, (byte)Mathf.RoundToInt(255 * RoundedAlpha(x + 0.5f - edge, y + 0.5f - edge, w - 2 * edge, h - 2 * edge, w * CornerShare)));
                 tex.SetPixels32(px);
                 tex.Apply(true, false);
                 _shape = Sprite.Create(tex, new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f, 0, SpriteMeshType.FullRect);

@@ -9,11 +9,13 @@ namespace CardArrows.UI
     public sealed class CoinPill
     {
         readonly TextMeshProUGUI _text;
+        /// <summary>Size of the number; smaller from five digits on.</summary>
+        readonly float _size, _longSize;
         public RectTransform Rect { get; private set; }
         /// <summary>The coin picture (it pops when coins arrive).</summary>
         public RectTransform Coin { get; private set; }
 
-        CoinPill(RectTransform rect, RectTransform coin, TextMeshProUGUI text) { Rect = rect; Coin = coin; _text = text; }
+        CoinPill(RectTransform rect, RectTransform coin, TextMeshProUGUI text, float longSize) { Rect = rect; Coin = coin; _text = text; _size = text.fontSizeMax; _longSize = longSize; }
 
         /// <summary>148 x 40 with a plus, for the menus.</summary>
         public static CoinPill Menu(Transform topFrame, float x, float y, Action onClick)
@@ -25,7 +27,7 @@ namespace CardArrows.UI
             var text = Kit.Line(rt, "Number", "", FontKind.SansBold, 18, Color.white, 46, 2, 65, 40);
             var plus = Kit.Pic(rt, "Plus", Art.Ui("btn_round_v1"), 113, 7, 30, 30);
             Kit.Icon(plus.transform, "Icon", UiIcon.Plus, 8, 8, 14, 14);
-            return new CoinPill(rt, coin.rectTransform, text);
+            return new CoinPill(rt, coin.rectTransform, text, 18);
         }
 
         /// <summary>98 x 34 without a plus, for the game screen.</summary>
@@ -34,11 +36,16 @@ namespace CardArrows.UI
             var rt = Kit.Rect(parent, "Coins", x, y, 98, 34);
             Kit.Slice(rt, "Pill", Art.Ui("pill_v1"), 34f / 304f, 0, 0, 98, 34);
             var coin = Kit.Icon(rt, "Coin", UiIcon.Coin, 3, 2, 30, 30);
-            var text = Kit.Line(rt, "Number", "", FontKind.SansBold, 17, Color.white, 34, 0, 57, 34);
-            return new CoinPill(rt, coin.rectTransform, text);
+            var text = Kit.Line(rt, "Number", "", FontKind.SansBold, 16, Color.white, 34, 0, 57, 34);
+            return new CoinPill(rt, coin.rectTransform, text, 14);
         }
 
-        public void Set(int coins) { _text.text = Numbers.Format(coins, Localization.Current); }
+        public void Set(int coins)
+        {
+            _text.fontSizeMax = coins >= 10000 ? _longSize : _size;
+            _text.text = Numbers.Format(coins, Localization.Current);
+        }
+
         public string Text { get { return _text.text; } }
     }
 }

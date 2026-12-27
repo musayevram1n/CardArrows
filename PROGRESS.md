@@ -6,7 +6,7 @@
 - `ASSETS_FINAL.md`-dəki bütün FINAL şəkillər `Assets/Art/Resources/<qovluq>`-dadır: Backgrounds, Tables, Postcards, Cards, UI, Icons, Digits, Shop, FX, Branding. Kod şəkilləri adla yüklədiyi üçün qovluq `Resources` içindədir. App Store ikonu `Assets/Art/Branding`-dədir (oyunun içinə düşmür).
 - Köhnə şəkillər silindi. Test yoxlayır ki, `Assets/Art`-da siyahıdan artıq və ya köhnəlmiş fayl olmasın.
 - İdxal: sprite, mipmap yoxdur, ASTC 6×6, 9-slice kənarları cədvəldəki kimi. Ölçü həddi 1024 (fon və masa 2048). Kiçik şəkillərə (ikon, rəqəm, işarə) daha kiçik hədd qoyulub, çünki mipmap olmadan 4–5 dəfə kiçildilən şəkil kobud görünür.
-- Yalnız üç köhnə faylın boş kənarları kəsilir: `card_face_v2`, `card_back_v3`, `arrow_v1`. Qalanları olduğu kimi köçürülür.
+- Kartların, `arrow_v1`-in, ikonların, konfeti və parıltıların boş kənarları kəsilir. Qalanları olduğu kimi köçürülür.
 - Yeni `CardArrows.Editor.asmdef`: testlər redaktor alətlərini də yoxlaya bilsin deyə.
 - Testlər: EditMode 126/126, PlayMode 57/57 (layihənin müvəqqəti surətində, batchmode).
 
@@ -59,6 +59,15 @@
 - **1, 6, 41 və 101-ci səviyyələr** Ev ekranından qələbəyə və növbəti səviyyəyə qədər avtomatik oynanılır (`PlayThroughTests`).
 - Köhnəlmiş (DEPRECATED) şəkil layihədə yoxdur; toxunma sahələri ən azı 44 pt-dir (`DeviceTests`).
 - Testlər: EditMode 241/241, PlayMode 108/108 (layihənin müvəqqəti surətlərində, batchmode).
+
+### Maketlə ikinci, daha sərt tutuşdurma (hazırdır)
+Hər şəklin və yazının yeri maketin ölçü faylı ilə rəqəmlə, 32 ekranın hamısı böyüdülmüş şəkildə gözlə tutuşduruldu. Çatışmayan heç nə tapılmadı. Düzəldilən fərqlər:
+- İkonlar, konfeti və parıltılar təxminən 5% kiçik idi: `Art/Incoming`-dəki fayllarda boş kənar var. İndi köçürülərkən kəsilir (`ArtImporter`), `Art/` qovluğu dəyişməyib.
+- Kartın nazik qızılı xətti və əyilmiş kartın kənarı daha hamardır, Jokerin küncləri qalan kartlar kimidir.
+- Pəncərə açıq olanda arxada yalnız şəhər görünür, ekranın özü yox olur, bağlananda qayıdır (`Stage.HideBehindPopups`).
+- Xəritə yolunun nöqtələri, linklərin altxətti, boş kolodanın qırıq xətti, əlin kölgəsi, oyundakı sikkə rəqəmi, "Səhvimi göstər" cümləsindəki işarələr, reklam izahının sətirləri, versiya nömrəsi.
+- **Qəsdən fərqli qalan:** 11-ci səviyyədən masa kartının işarəsi arxasındakı yumşaq işıq maketdə yoxdur, amma GDD 2.8 onu istəyir. "+2 kart" pəncərəsinin arxasında masa da görünür (maketdə yalnız şəhər). Konfetinin yeri hər dəfə başqadır.
+- Testlər: EditMode 246/246, PlayMode 108/108.
 
 ### Nə qalıb
 - Real iPhone-da yoxlama: GitHub → Actions → "iOS test build". Açılış ekranı, ikon, vibrasiya və sürət yalnız telefonda görünür.

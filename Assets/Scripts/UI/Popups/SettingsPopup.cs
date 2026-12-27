@@ -45,9 +45,16 @@ namespace CardArrows.UI
 
             p.Add(r => Parts.TextButton(r, "Restore", Parts.Look.Navy, Localization.T("settings.restore"), 15, 0, 0, 220, 44, Restore), 18);
             Links(p);
-            p.Content.Text("Version", Localization.T("settings.version", Application.version), FontKind.Sans, 12, 16.8f, Theme.Grey, 2);
+            p.Content.Text("Version", Localization.T("settings.version", FullVersion(Application.version)), FontKind.Sans, 12, 16.8f, Theme.Grey, 2);
             p.Fit(28);
             if (animate) _app.Play(Anim.ScaleIn(p.Frame));
+        }
+
+        /// <summary>"1.0" as "1.0.0".</summary>
+        public static string FullVersion(string version)
+        {
+            for (int parts = version.Split('.').Length; parts < 3; parts++) version += ".0";
+            return version;
         }
 
         // ---------- rows ----------
@@ -125,7 +132,8 @@ namespace CardArrows.UI
         static void Link(RectTransform row, string name, string key, float x, float w, string address)
         {
             var b = Kit.Area(row, name, x, 0, w, 44, () => WebLinks.Open(address));
-            Kit.Line(b.transform, "Label", "<u color=#D6C8A280>" + Localization.T(key) + "</u>", FontKind.SansSemi, 13, Theme.Sand, LinkPad, 0, w - 2 * LinkPad, 44);
+            Kit.Line(b.transform, "Label", Localization.T(key), FontKind.SansSemi, 13, Theme.Sand, LinkPad, 0, w - 2 * LinkPad, 44)
+                .Underline(new Color(Theme.Sand.r, Theme.Sand.g, Theme.Sand.b, 0.5f));
         }
 
         // ---------- language (16a) ----------

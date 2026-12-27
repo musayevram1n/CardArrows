@@ -13,7 +13,7 @@ namespace CardArrows.UI
         public const float Step = 86f;
         const float DotStep = 13f;
         // free space around a level, from its middle to the nearest dot
-        const float NearLevel = 45f, NearStars = 50f, NearCurrent = 57f, NearRibbon = 90f;
+        const float NearLevel = 45f, NearStars = 50f, NearCurrent = 58f, NearRibbon = 93f;
 
         /// <summary>Middle of a level; delta = its number minus the number of the current level.</summary>
         public static Vector2 Node(int delta)
@@ -36,10 +36,16 @@ namespace CardArrows.UI
         public static List<Vector2> Dots(int delta, bool ribbonBelowNext)
         {
             Vector2 a = Node(delta), b = Node(delta + 1);
-            // The way to the current level, and one more below, turns in a wide curve; the others are straight.
-            bool curved = delta == -1 || delta == -4;
-            Vector2 c1 = a + (b - a) / 3, c2 = a + (b - a) * 2 / 3;
-            if (curved) { float side = Mathf.Sign(b.x - a.x); c1 = a + new Vector2(93 * side, 17.5f); c2 = b + new Vector2(13 * side, 118); }
+            Vector2 c1 = a + (b - a) / 3, c2 = b - (b - a) / 3;
+            // The way near the current level bends as in the mockup; the rest is straight.
+            switch (delta)
+            {
+                case -4: c1 = a + new Vector2(-93, 17.5f); c2 = b + new Vector2(26, 118); break;
+                case -3: c1 = a + new Vector2(44.1f, -38.1f); c2 = b + new Vector2(-11.1f, 21.1f); break;
+                case -2: c1 = a + new Vector2(12.9f, -1.8f); c2 = b + new Vector2(2.9f, 12.1f); break;
+                case -1: c1 = a + new Vector2(127.1f, 20.6f); c2 = b + new Vector2(1, 81.4f); break;
+                case 0: c1 = a + new Vector2(40, -27); c2 = b + new Vector2(-36, 8); break;
+            }
 
             const int parts = 80;
             var at = new Vector2[parts + 1];

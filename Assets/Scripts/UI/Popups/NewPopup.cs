@@ -29,7 +29,7 @@ namespace CardArrows.UI
                 if (type == BoosterType.Joker) { right.ShowTable(FaceCard.Joker()); Light(right.Rect); }
                 else if (type == BoosterType.Hint) { right.ShowBoard(new Card(8, 0, Direction.Up), false); right.AddGlow(false); }
                 else right.ShowBoard(new Card(8, 0, Direction.Up), false);
-            }, type == BoosterType.Undo);
+            }, type == BoosterType.Undo, type != BoosterType.Joker);
 
             string gift = Localization.T("helper.gift_" + key, Boosters.FreeAmount(type));
             var chip = p.Content.Box("Gift", 306, 32, 18);
@@ -63,14 +63,14 @@ namespace CardArrows.UI
         }
 
         /// <summary>Before and after: card, golden arrow, card.</summary>
-        static void Example(Popup p, float gap, Action<CardPicture> left, Action<CardPicture> right, bool backwards)
+        static void Example(Popup p, float gap, Action<CardPicture> left, Action<CardPicture> right, bool backwards, bool shadow = true)
         {
             const float h = CardWidth * CardPicture.Aspect;
             var row = p.Content.Box("Example", 2 * CardWidth + 2 * 14 + 46, h, gap);
             left(CardPicture.Create(row, "Before", 0, 0, CardWidth));
             var arrow = Kit.Pic(row, "Arrow", Art.Ui("arrow_gold"), CardWidth + 14, (h - 30.8f) / 2, 46, 30.8f);
             if (backwards) arrow.transform.localScale = new Vector3(-1, 1, 1);
-            right(CardPicture.Create(row, "After", CardWidth + 28 + 46, 0, CardWidth));
+            right(CardPicture.Create(row, "After", CardWidth + 28 + 46, 0, CardWidth, shadow));
         }
 
         static void Light(RectTransform card)

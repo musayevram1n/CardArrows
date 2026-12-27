@@ -195,6 +195,17 @@ namespace CardArrows.UI
             return t;
         }
 
+        /// <summary>A thin line four points under one line of text (CSS text-underline-offset; the underline of TextMeshPro is too near).</summary>
+        public static TextMeshProUGUI Underline(this TextMeshProUGUI t, Color color)
+        {
+            t.ForceMeshUpdate(true);
+            var box = t.rectTransform.rect;
+            var line = t.textInfo.lineInfo[0];
+            float left = line.lineExtents.min.x, width = line.lineExtents.max.x - left;
+            Pic(t.transform, "Underline", null, left - box.xMin, box.yMax - line.baseline + 3.5f, width, 1).color = color;
+            return t;
+        }
+
         /// <summary>Distance between letters in points (CSS letter-spacing).</summary>
         public static TextMeshProUGUI Spaced(this TextMeshProUGUI t, float points)
         {

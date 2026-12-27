@@ -11,19 +11,22 @@ namespace CardArrows.UI
         /// <summary>Loading: dark below, where the bar is.</summary>
         public static void Loading(Stage stage, int city)
         {
-            Shade(City(stage, city), Navy(0, 0.1f), Navy(0.4f, 0.3f), Navy(0.78f, 0.92f));
+            City(stage, city);
+            Shade(stage, Navy(0, 0.1f), Navy(0.4f, 0.3f), Navy(0.78f, 0.92f));
         }
 
         /// <summary>Home and Map: dark behind the top bar and below.</summary>
         public static void Menu(Stage stage, int city)
         {
-            Shade(City(stage, city), Navy(0, 0.45f), Navy(0.24f, 0), Navy(0.5f, 0.1f), Navy(0.84f, 0.85f));
+            City(stage, city);
+            Shade(stage, Navy(0, 0.45f), Navy(0.24f, 0), Navy(0.5f, 0.1f), Navy(0.84f, 0.85f));
         }
 
         /// <summary>Daily, Album, Shop, City completed: the city under an even dark layer.</summary>
         public static void Dark(Stage stage, int city)
         {
-            Kit.Pic(Kit.Fill(City(stage, city), "Dark"), null).color = Theme.Dim;
+            City(stage, city);
+            Kit.Pic(Kit.Fill(stage.Shades, "Dark"), null).color = Theme.Dim;
         }
 
         /// <summary>
@@ -39,22 +42,20 @@ namespace CardArrows.UI
             layer.offsetMin = new Vector2(0, size.y - height);
             CoverPicture.Create(layer, Art.Background(city));
             CoverPicture.Create(Kit.Fill(layer, "Table"), Art.Table(city), TableFrom, TableTo, phone);
-            var top = Kit.Rect(layer, "TopShade", 0, 0, 10, 200);   // behind the title and the lives
+            var top = Kit.Rect(stage.Shades, "TopShade", 0, 0, 10, 200);   // behind the title and the lives
             top.anchorMin = new Vector2(0, 1); top.anchorMax = Vector2.one;
             top.sizeDelta = new Vector2(0, 200);
             top.anchoredPosition = new Vector2(0, -100);
             Kit.Pic(top, Shapes.Gradient(new Shapes.Stop(0, Theme.Hex(0x050C1C, 0.55f)), new Shapes.Stop(0.7f, Theme.Hex(0x050C1C, 0.35f)), new Shapes.Stop(1, Theme.Hex(0x050C1C, 0))));
         }
 
-        static RectTransform City(Stage stage, int city)
+        static void City(Stage stage, int city)
         {
-            var rt = Kit.Fill(stage.Backdrops, "City");
-            CoverPicture.Create(rt, Art.Background(city));
-            return rt;
+            CoverPicture.Create(Kit.Fill(stage.Backdrops, "City"), Art.Background(city));
         }
 
         static Shapes.Stop Navy(float at, float alpha) { return new Shapes.Stop(at, Theme.Hex(0x0B1A33, alpha)); }
 
-        static void Shade(RectTransform layer, params Shapes.Stop[] stops) { Kit.Pic(Kit.Fill(layer, "Shade"), Shapes.Gradient(stops)); }
+        static void Shade(Stage stage, params Shapes.Stop[] stops) { Kit.Pic(Kit.Fill(stage.Shades, "Shade"), Shapes.Gradient(stops)); }
     }
 }

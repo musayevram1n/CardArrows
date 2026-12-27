@@ -17,8 +17,12 @@ namespace CardArrows.Tests
             var game = Game;
             Press("Home");
             Assert.IsNotNull(Popup(PausePopup.Name));
+            var behind = App_.Stage.Screens.GetComponentInParent<CanvasGroup>();
+            yield return new WaitForSecondsRealtime(0.4f);
+            Assert.AreEqual(0f, behind.alpha, "the board is seen behind the popup");
             PressIn(PausePopup.Name, "Continue");
-            yield return null;
+            yield return new WaitForSecondsRealtime(0.4f);
+            Assert.AreEqual(1f, behind.alpha, "the board did not come back");
             Assert.IsNull(Popup(PausePopup.Name));
             Assert.AreSame(game, App_.Current);
         }

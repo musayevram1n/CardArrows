@@ -108,6 +108,7 @@ namespace CardArrows.EditorTools
                 app.Stage.Refresh();
                 shot.Before(app);
                 shot.Show(app);
+                app.Stage.HideBehindPopups();
                 Canvas.ForceUpdateCanvases();
                 CheckTexts(app.Stage, Path.GetFileNameWithoutExtension(file));
                 cam.Render();

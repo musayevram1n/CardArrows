@@ -75,7 +75,7 @@ namespace CardArrows.UI
         public static Button Link(Transform parent, string name, string text, FontKind font, float size, Color color, float width, Action onClick)
         {
             var b = Kit.Area(parent, name, 0, 0, width, 44, onClick);
-            Kit.Line(b.transform, "Label", "<u>" + text + "</u>", font, size, color, 0, 0, width, 44);
+            Kit.Line(b.transform, "Label", text, font, size, color, 0, 0, width, 44).Underline(color);
             return b;
         }
 

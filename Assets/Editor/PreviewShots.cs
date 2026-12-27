@@ -2,6 +2,7 @@
 using System;
 using System.Collections.Generic;
 using CardArrows.Core;
+using CardArrows.Generation;
 using CardArrows.Meta;
 using CardArrows.Services;
 using CardArrows.UI;
@@ -44,9 +45,9 @@ namespace CardArrows.EditorTools
                     app.Boosters.GrantUnlocks(level);
                     app.Progress.IsFirstTime("closed");
                     app.Progress.IsFirstTime("ice");
-                    for (int i = 0; i < deal; i++) app.Attempts.Start(level, Generation.Level.DealCount);
-                    if (level == 15) while (app.Boosters.Count(BoosterType.Undo) > 0) app.Boosters.TryConsume(BoosterType.Undo);   // the mockup shows its price
-                    if (level == 34) while (app.Boosters.Count(BoosterType.Undo) > 1) app.Boosters.TryConsume(BoosterType.Undo);
+                    for (int i = 0; i < deal; i++) app.Attempts.Start(level, Level.DealCount);
+                    int[] have = level == 34 ? new[] { 1, 3, 0 } : level == 241 || level == 300 ? new[] { 2, 1, 0 } : level == 15 ? new[] { 3, 2, 0 } : null;
+                    if (have != null) foreach (var t in Boosters.All) app.Boosters.Add(t, have[(int)t] - app.Boosters.Count(t));   // no Undo left: its price is shown
                 },
                 Show = app =>
                 {
@@ -95,6 +96,14 @@ namespace CardArrows.EditorTools
         /// <summary>One life lost, as in mockup 03.</summary>
         static void Example(App app, GameScreen g) { var c = Blocked(g); g.State.TryTake(c.X, c.Y); app.Rebuild(); }
 
+        /// <summary>Takes these cards, each given as two digits: row and column.</summary>
+        static void Take(GameScreen g, params int[] rowColumn)
+        {
+            foreach (int rc in rowColumn)
+                foreach (var c in new List<BoardCard>(g.TappableCards()))
+                    if (c.Y == rc / 10 && c.X == rc % 10) { Tap(c); break; }
+        }
+
         /// <summary>Taps a card whose way is blocked by this one.</summary>
         static void TapCardBlockedBy(GameScreen g, int x, int y)
         {
@@ -108,6 +117,15 @@ namespace CardArrows.EditorTools
         }
 
         static void Tap(BoardCard c) { c.Rect.GetComponent<UnityEngine.UI.Button>().onClick.Invoke(); }
+
+        /// <summary>"Show my mistake" with the cards of mockup 10.</summary>
+        static void MockMistake(App app, GameScreen g)
+        {
+            Take(g, 4, 54, 34, 14, 3);
+            Press(g, "Stock");
+            var m = new Mistake { Position = g.State.Clone(), MovesBack = 12, Wrong = SolutionStep.Take(2, 1), Right = SolutionStep.Take(1, 3) };
+            MistakeReplay.Show(app, Localization.T("ui.level", 15), m, g.State.Board, None, None);
+        }
 
         /// <summary>Plays careless moves until the level is lost and opens "Show my mistake".</summary>
         static void ShowMistake(App app, GameScreen g)
@@ -132,20 +150,21 @@ namespace CardArrows.EditorTools
                 { "02a_istanbul", new Shot { Level = 34, Coins = 2340, Show = app => app.ShowHome() } },
                 { "02b", new Shot { Show = app => app.ShowMap() } },
                 { "02b_istanbul", new Shot { Level = 34, Coins = 2340, Show = app => app.ShowMap() } },
-                { "03", Game(15, 3, 1268, Example) },
-                { "03_istanbul", Game(34, 0, 2340, null) },
+                { "03", Game(15, 3, 1268, (app, g) => { Example(app, g); Take(g, 4, 54); }) },
+                { "03_istanbul", Game(34, 0, 2340, (app, g) => Take(g, 50, 3)) },
                 { "03a", Game(1, 0, 200, null) },
                 { "03b", Game(241, 0, 8640, (app, g) =>
                     {
                         g.State.SetSpecials(Cells(6, 24, 34, 43, 53), Cells(6, 1, 45, 61));
                         app.Rebuild();
+                        Take(g, 64, 54);
                         TapCardBlockedBy(g, 2, 4);
                     }) },
-                { "03c", Small(Game(300, 0, 8640, (app, g) => { g.State.SetSpecials(Cells(6, 24, 31, 32, 61), Cells(6, 0, 15, 50)); app.Rebuild(); })) },
+                { "03c", Small(Game(300, 0, 12480, (app, g) => { g.State.SetSpecials(Cells(6, 24, 31, 32, 61), Cells(6, 0, 15, 50)); app.Rebuild(); })) },
                 { "04", Game(15, 3, 1268, (app, g) => Press(g, "Home")) },
-                { "05", Game(15, 3, 1268, null, app => WinPopup.Show(app, new WinPopup.Data { Stars = 2, StockLeft = 2, ThreeStars = 4, Coins = 40, Tag = LevelTag.Hard, CanDouble = true }, false, None, None)) },
+                { "05", Game(15, 3, 1268, null, app => WinPopup.Show(app, new WinPopup.Data { Stars = 2, StockLeft = 1, ThreeStars = 2, Coins = 40, Tag = LevelTag.Hard, CanDouble = true }, false, None, None)) },
                 { "06", Game(15, 3, 1268, null, app => LosePopup.Show(app, new LosePopup.Data { Title = Localization.T("lose.almost"), CardsLeft = 3, Gift = 3, ByAd = true, Price = 120, MistakeLink = true,
-                    Cards = new List<Card> { new Card(9, 2, Direction.Left), new Card(4, 0, Direction.Up), new Card(12, 1, Direction.Right) } }, new LosePopup.Actions(), false)) },
+                    Cards = new List<Card> { new Card(12, 3, Direction.Left), new Card(2, 3, Direction.Down), new Card(13, 3, Direction.Left) } }, new LosePopup.Actions(), false)) },
                 { "06_lives", Game(15, 3, 1268, null, app => LosePopup.Show(app, new LosePopup.Data { Title = Localization.T("lose.lives"), CardsLeft = 12, Lives = true, Gift = 3, Price = 240 }, new LosePopup.Actions(), false)) },
                 { "06_end", Game(15, 3, 1268, null, app => LosePopup.Show(app, new LosePopup.Data { Title = Localization.T("lose.moves"), CardsLeft = 9, MistakeLink = true }, new LosePopup.Actions(), false)) },
                 { "07", Game(15, 3, 1268, null, app => QuestionPopup.Confirm(app, "leave", None, None)) },
@@ -157,17 +176,18 @@ namespace CardArrows.EditorTools
                 { "09_undo", Game(15, 0, 640, null, app => NewPopup.Helper(app, BoosterType.Undo, None)) },
                 { "09_closed", Game(41, 0, 640, null, app => NewPopup.Kind(app, false, None)) },
                 { "09_ice", Game(101, 0, 640, null, app => NewPopup.Kind(app, true, None)) },
-                { "10", Game(15, 3, 1268, ShowMistake) },
+                { "10", Game(15, 3, 1268, MockMistake) },
+                { "10_played", Game(15, 3, 1268, ShowMistake) },
                 { "11", Game(25, 0, 1268, null, app => DifficultyBanner.Show(app, 25, LevelTag.Extreme, null)) },
                 { "11_hard", Game(15, 3, 1268, null, app => DifficultyBanner.Show(app, 15, LevelTag.Hard, null)) },
-                { "16", Over(app => app.ShowSettings()) },
+                { "16", Over(app => { app.Settings.Vibration = false; app.ShowSettings(); }) },
                 { "16a", Over(app => { app.ShowSettings(); Press(app, "Language/Open"); }) },
-                { "16b", Over(app => { app.Consent = new MockConsentService { PrivacyOptionsRequired = true }; app.ShowSettings(); }) },
+                { "16b", Over(app => { app.Consent = new MockConsentService { PrivacyOptionsRequired = true }; app.Settings.Vibration = false; app.ShowSettings(); }) },
                 { "16c", Over(app => { app.Store.Buy(Products.NoAds, ok => { }); app.ShowSettings(); Press(app, "Restore"); }) },
                 { "16d", Over(app => { app.ShowSettings(); Press(app, "Restore"); }) },
                 { "16e", Over(app => { app.Store = new MockIapService(new MemorySaveService()) { Offline = true }; app.ShowSettings(); Press(app, "Restore"); }) },
                 { "12", Over(app => TrackingPopup.Show(app, None)) },
-                { "13", new Shot { Before = app => { SolveDays(app, 1, 2, 3, 5, 6, 8, 9, 10, 11, 14, 15, 16, 17, 18, 20, 21, 23, 24, 25); }, Show = app => app.ShowDaily() } },
+                { "13", new Shot { Before = app => { app.Daily.RecordSolved(new DateTime(2026, 11, 28), new DateTime(2026, 11, 28)); SolveDays(app, 1, 2, 3, 5, 6, 8, 9, 10, 11, 14, 15, 16, 17, 18, 20, 21, 23, 24, 25); }, Show = app => app.ShowDaily() } },
                 { "13_solved", new Shot { Before = app => SolveDays(app, 24, 25, 26), Show = app => app.ShowDaily() } },
                 { "13_old", new Shot { Before = app => SolveDays(app, 25), Show = app => { app.ShowDaily(); Button(app.Stage.Screens, "Day 22/Choose").onClick.Invoke(); } } },
                 { "13_six", new Shot { Before = app => { app.Clock = () => new DateTime(2026, 8, 31); foreach (int d in new[] { 1, 2, 25, 28, 29, 30 }) app.Daily.RecordSolved(new DateTime(2026, 8, d), new DateTime(2026, 8, d)); }, Show = app => app.ShowDaily() } },

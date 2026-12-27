@@ -16,6 +16,9 @@ namespace CardArrows.EditorTools
         /// <summary>Not loaded by the game itself: only the App Store icon.</summary>
         public const string Branding = "Assets/Art/Branding/";
         const byte Solid = 200;   // more opaque than this belongs to the picture
+        const byte Seen = 20;     // more opaque than this can be seen, also a soft edge
+        /// <summary>Near the size on the screen: there are no mipmaps, and the thin golden line would look rough if it was shrunk while drawing.</summary>
+        const int CardWidth = 240;
 
         /// <summary>Every FINAL picture by folder, exactly the list of ASSETS_FINAL.md. Nothing else may be in Assets/Art.</summary>
         public static Dictionary<string, List<string>> Files()
@@ -71,13 +74,15 @@ namespace CardArrows.EditorTools
         }
 
         /// <summary>
-        /// Files are copied as they are. Only the three oldest ones still have empty margins in Art/Incoming:
-        /// the card face, the card back and the dark arrow are cut to their visible edge here.
+        /// Every picture is cut at its visible edge, as in the mockups. Most files of Art/Incoming are cut already and are copied as
+        /// they are; the cards, the dark arrow, the icons, confetti and sparkles still have empty margins and are cut here.
         /// </summary>
         static void Copy(string file, string to)
         {
-            if (file == "card_face_v2.png" || file == "card_back_v3.png") File.WriteAllBytes(to, Card(Load(file), 480).EncodeToPNG());
+            if (file == "card_face_v2.png" || file == "card_joker_v1.png") File.WriteAllBytes(to, Card(Load(file), CardWidth).EncodeToPNG());
+            else if (file == "card_back_v3.png") File.WriteAllBytes(to, Card(Load(file), CardWidth, 1).EncodeToPNG());
             else if (file == "arrow_v1.png") File.WriteAllBytes(to, Square(Load(file), 256).EncodeToPNG());
+            else if (file.StartsWith("icon_") || file.StartsWith("fx_")) File.WriteAllBytes(to, Trimmed(Load(file)).EncodeToPNG());
             else File.Copy(From + file, to, true);
         }
 
@@ -89,20 +94,21 @@ namespace CardArrows.EditorTools
         }
 
         /// <summary>The solid part of a picture (its transparent margins cut off).</summary>
-        static RectInt Bounds(Color32[] px, int w, int h)
+        static RectInt Bounds(Color32[] px, int w, int h, byte limit = Solid)
         {
             int x0 = w, y0 = h, x1 = -1, y1 = -1;
             for (int y = 0; y < h; y++)
                 for (int x = 0; x < w; x++)
                 {
-                    if (px[y * w + x].a <= Solid) continue;
+                    if (px[y * w + x].a <= limit) continue;
                     x0 = Mathf.Min(x0, x); x1 = Mathf.Max(x1, x); y0 = Mathf.Min(y0, y); y1 = Mathf.Max(y1, y);
                 }
             return new RectInt(x0, y0, x1 - x0 + 1, y1 - y0 + 1);
         }
 
         /// <summary>Exactly 5:7, opaque, with clean rounded corners of the size all cards share.</summary>
-        static Texture2D Card(Texture2D src, int w)
+        /// <param name="edge">Empty pixels around it: they keep the edge of the back smooth on its ivory border when the card is turned.</param>
+        static Texture2D Card(Texture2D src, int w, int edge = 0)
         {
             int h = w * 7 / 5;
             var px = src.GetPixels32();
@@ -117,9 +123,20 @@ namespace CardArrows.EditorTools
                     float ax = Mathf.Clamp(cx, r, w - r), ay = Mathf.Clamp(cy, r, h - r);
                     var off = Vector2.ClampMagnitude(new Vector2(cx - ax, cy - ay), r - rim);
                     Color c = Average(px, src.width, new Rect(b.x, b.y, b.width, b.height), (ax + off.x) / w, (ay + off.y) / h, (float)b.width / w, (float)b.height / h);
-                    c.a = Art.RoundedAlpha(cx, cy, w, h, r);
+                    c.a = Art.RoundedAlpha(cx - edge, cy - edge, w - 2 * edge, h - 2 * edge, r);
                     result[y * w + x] = c;
                 }
+            return Make(result, w, h);
+        }
+
+        /// <summary>Without its empty margins; one pixel stays, so that the edge is drawn softly.</summary>
+        static Texture2D Trimmed(Texture2D src)
+        {
+            var px = src.GetPixels32();
+            var b = Bounds(px, src.width, src.height, Seen);
+            int x0 = Mathf.Max(0, b.xMin - 1), y0 = Mathf.Max(0, b.yMin - 1), w = Mathf.Min(src.width, b.xMax + 1) - x0, h = Mathf.Min(src.height, b.yMax + 1) - y0;
+            var result = new Color32[w * h];
+            for (int y = 0; y < h; y++) System.Array.Copy(px, (y0 + y) * src.width + x0, result, y * w, w);
             return Make(result, w, h);
         }
 

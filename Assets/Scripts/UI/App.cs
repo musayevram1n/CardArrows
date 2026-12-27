@@ -108,6 +108,7 @@ namespace CardArrows.UI
             StopAllCoroutines();
             _overSettings = null;
             Stage.Clear(Stage.Backdrops);
+            Stage.Clear(Stage.Shades);
             Stage.Clear(Stage.Screens);
             Stage.Clear(Stage.Popups);
             Current = screen;
@@ -131,7 +132,12 @@ namespace CardArrows.UI
             settings();
         }
 
-        void Update() { if (Stage != null) Stage.Refresh(); }   // rotation, Simulator, resize
+        void Update()
+        {
+            if (Stage == null) return;
+            Stage.Refresh();   // rotation, Simulator, resize
+            Stage.HideBehindPopups();
+        }
 
         void OnApplicationPause(bool paused) { if (paused) Progress.Save.Flush(); }
         void OnApplicationQuit() { Progress.Save.Flush(); }

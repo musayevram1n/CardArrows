@@ -33,7 +33,7 @@ namespace CardArrows.UI
             _light.SetActive(chain);
 
             float x = l.SlotX(GameLayout.StockSlot) - w / 2;
-            var dashes = Kit.Pic(area, "EmptyStock", Shapes.Dashed(w, h, 7, 1.5f, 4.5f, 3.5f), x, y, w, h);
+            var dashes = Kit.Pic(area, "EmptyStock", Shapes.Dashed(w, h, 7, 1, 3, 2), x, y, w, h);
             dashes.color = new Color(Theme.Gold.r, Theme.Gold.g, Theme.Gold.b, 0.38f);
             _empty = dashes.gameObject;
 

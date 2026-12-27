@@ -38,7 +38,7 @@ namespace CardArrows.UI
 
             var stars = Parts.InfoBox(m, "Stars", 200, 432, 174, 78);
             string count = _app.Progress.StarsInCity(_city) + " / " + Economy.LevelsPerCity * 3;
-            var number = Kit.Line(stars, "Number", count, FontKind.SansBold, 21, Color.white, 0, 14, 120, 30, TMPro.TextAlignmentOptions.Left);
+            var number = Kit.Line(stars, "Number", count, FontKind.SansBold, 21, Theme.Cream, 0, 14, 120, 30, TMPro.TextAlignmentOptions.Left);
             float w = Mathf.Ceil(number.GetPreferredValues(count, 9999, 0).x) + 1;
             left = (174 - (36 + w)) / 2;
             Kit.Icon(stars, "Star", UiIcon.Star, left, 15, 28, 28);
@@ -63,11 +63,11 @@ namespace CardArrows.UI
             Kit.Icon(box, "Pin", UiIcon.Mappin, 28, 21, 36, 36);
             if (last)
             {
-                Kit.Line(box, "Soon", Localization.T("city.soon"), FontKind.Serif, 18, Color.white, 76, 14, 262, 50, TMPro.TextAlignmentOptions.Left);
+                Kit.Line(box, "Soon", Localization.T("city.soon"), FontKind.Serif, 18, Theme.Cream, 76, 14, 262, 50, TMPro.TextAlignmentOptions.Left);
                 return;
             }
             Kit.Line(box, "Words", Localization.T("city.next"), FontKind.Sans, 13, Theme.Sand, 76, 15, 170, 18, TMPro.TextAlignmentOptions.Left);
-            Kit.Line(box, "NextCity", Localization.City(_city + 1), FontKind.Serif, 20, Color.white, 76, 33, 200, 28, TMPro.TextAlignmentOptions.Left).Soft(FontKind.Serif);
+            Kit.Line(box, "NextCity", Localization.City(_city + 1), FontKind.Serif, 20, Theme.Cream, 76, 33, 200, 28, TMPro.TextAlignmentOptions.Left).Soft(FontKind.Serif);
         }
     }
 }

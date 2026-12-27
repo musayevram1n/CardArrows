@@ -5,7 +5,7 @@ using UnityEngine.UI;
 namespace CardArrows.UI
 {
     /// <summary>
-    /// The canvas of the interface and its layers, from back to front: pictures, screen, popups. One unit is one point of the
+    /// The canvas of the interface and its layers, from back to front: pictures, shades, screen, popups. One unit is one point of the
     /// mockups (see ScreenFit); every layer covers the whole screen, also the notch and home indicator zones.
     /// </summary>
     public sealed class Stage
@@ -15,6 +15,8 @@ namespace CardArrows.UI
         /// <summary>After the size of the screen or its safe area changed.</summary>
         public event Action FitChanged;
         public RectTransform Backdrops { get; private set; }
+        /// <summary>Dark layers over the pictures, under the screen.</summary>
+        public RectTransform Shades { get; private set; }
         public RectTransform Screens { get; private set; }
         public RectTransform Popups { get; private set; }
 
@@ -25,6 +27,7 @@ namespace CardArrows.UI
         public static Rect? SafeAreaOverride;
 
         readonly CanvasScaler _scaler;
+        readonly CanvasGroup _behind;
         Vector2 _pixels;
         Rect _safe;
 
@@ -42,7 +45,10 @@ namespace CardArrows.UI
             ground.color = Theme.Navy;
             ground.raycastTarget = false;
             Backdrops = Kit.Fill(go.transform, "Backdrops");
-            Screens = Kit.Fill(go.transform, "Screens");
+            var behind = Kit.Fill(go.transform, "Behind");
+            _behind = behind.gameObject.AddComponent<CanvasGroup>();
+            Shades = Kit.Fill(behind, "Shades");
+            Screens = Kit.Fill(behind, "Screens");
             Popups = Kit.Fill(go.transform, "Popups");
             Refresh();
         }
@@ -59,6 +65,16 @@ namespace CardArrows.UI
             _scaler.scaleFactor = Fit.Scale;
             Canvas.scaleFactor = Fit.Scale;
             if (FitChanged != null) FitChanged();
+        }
+
+        /// <summary>
+        /// Called every frame. A popup stands in front of the city alone, under its own dark layer, as in the mockups: the screen
+        /// and its shades fade out behind it and come back when the last popup is gone.
+        /// </summary>
+        public void HideBehindPopups()
+        {
+            float target = Popups.childCount > 0 ? 0 : 1;
+            _behind.alpha = Application.isPlaying ? Mathf.MoveTowards(_behind.alpha, target, Time.unscaledDeltaTime / 0.15f) : target;
         }
 
         static Rect CurrentSafeArea()

@@ -83,14 +83,34 @@ namespace CardArrows.Tests
         [Test]
         public void CardsAreExactlyFiveBySevenWithTransparentCorners()
         {
-            foreach (var name in new[] { "card_face_v2", "card_back_v3" })
+            foreach (var name in new[] { "card_face_v2", "card_back_v3", "card_joker_v1" })
             {
+                int e = name == "card_back_v3" ? 2 : 0;   // the back has a soft edge
                 var t = Read("Cards/" + name + ".png");
                 Assert.AreEqual(t.width * 7, t.height * 5, name);
                 Assert.AreEqual(0f, t.GetPixel(0, 0).a, 0.01f, name + " corner");
-                foreach (var p in new[] { new Vector2Int(0, t.height / 2), new Vector2Int(t.width - 1, t.height / 2), new Vector2Int(t.width / 2, 0), new Vector2Int(t.width / 2, t.height - 1), new Vector2Int(t.width / 2, t.height / 2) })
+                foreach (var p in new[] { new Vector2Int(e, t.height / 2), new Vector2Int(t.width - 1 - e, t.height / 2), new Vector2Int(t.width / 2, e), new Vector2Int(t.width / 2, t.height - 1 - e), new Vector2Int(t.width / 2, t.height / 2) })
                     Assert.Greater(t.GetPixel(p.x, p.y).a, 0.95f, name + " has a transparent margin at " + p);
             }
+        }
+
+        /// <summary>The sizes in the mockups are those of the visible picture; an empty margin would make an icon too small.</summary>
+        [Test]
+        public void IconsConfettiAndSparklesHaveNoEmptyMargins()
+        {
+            var files = ArtImporter.Files();
+            foreach (var folder in new[] { "Icons", "FX" })
+                foreach (var file in files[folder])
+                {
+                    var t = Read(folder + "/" + file);
+                    var px = t.GetPixels32();
+                    int x0 = t.width, x1 = 0, y0 = t.height, y1 = 0;
+                    for (int y = 0; y < t.height; y++)
+                        for (int x = 0; x < t.width; x++)
+                            if (px[y * t.width + x].a > 128) { x0 = Mathf.Min(x0, x); x1 = Mathf.Max(x1, x); y0 = Mathf.Min(y0, y); y1 = Mathf.Max(y1, y); }
+                    Assert.LessOrEqual(Mathf.Max(Mathf.Max(x0, t.width - 1 - x1), Mathf.Max(y0, t.height - 1 - y1)), 3, file);
+                    Object.DestroyImmediate(t);
+                }
         }
 
         [Test]
