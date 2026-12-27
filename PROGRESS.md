@@ -66,7 +66,7 @@ Hər şəklin və yazının yeri maketin ölçü faylı ilə rəqəmlə, 32 ekra
 - Kartın nazik qızılı xətti və əyilmiş kartın kənarı daha hamardır, Jokerin küncləri qalan kartlar kimidir.
 - Pəncərə açıq olanda arxada yalnız şəhər görünür, ekranın özü yox olur, bağlananda qayıdır (`Stage.HideBehindPopups`).
 - Xəritə yolunun nöqtələri, linklərin altxətti, boş kolodanın qırıq xətti, əlin kölgəsi, oyundakı sikkə rəqəmi, "Səhvimi göstər" cümləsindəki işarələr, reklam izahının sətirləri, versiya nömrəsi.
-- **Qəsdən fərqli qalan:** 11-ci səviyyədən masa kartının işarəsi arxasındakı yumşaq işıq maketdə yoxdur, amma GDD 2.8 onu istəyir. "+2 kart" pəncərəsinin arxasında masa da görünür (maketdə yalnız şəhər). Konfetinin yeri hər dəfə başqadır.
+- **Qəsdən fərqli qalan:** 11-ci səviyyədən masa kartının işarəsi arxasındakı yumşaq işıq maketdə yoxdur, amma GDD 2.8 onu istəyir. "+2 kart" pəncərəsinin arxasında masa da görünür (maketdə yalnız şəhər). Konfetinin yeri maketdəki kimi deyil.
 - Testlər: EditMode 246/246, PlayMode 108/108.
 
 ### Nə qalıb
