@@ -37,7 +37,7 @@
 - Pəncərələr (`Scripts/UI/Popups`): Fasilə, Çıxış sualı, Qələbə, Uduzma, +2 kart, Yeni kömək, Yeni kart növü, Çətinlik lenti, Ayarlar (dil, bərpa, reklam seçimləri ilə birlikdə).
 - **Yeni kartlar:** üzü aşağı (41-ci səviyyədən) və buzlu (101-dən). Saylar GDD 4.3-dədir. İlk dəfə çıxanda qısa izah pəncərəsi açılır (maketdə yoxdur, "Yeni kömək" üslubundadır).
 - **"Səhvimi göstər"** işləyir: axtarış arxa planda gedir, cavab hazır olanda link görünür.
-- İşıqlandırma və əl 1–5-ci səviyyələrdədir. "Az qaldı!" 3 və ya daha az kartdadır.
+- İşıqlandırma 1–5-ci səviyyələrdədir. Əl özü yalnız 1-ci səviyyədə (hər addımda) və 3-cü səviyyədə (kart qalmayanda kolodanı) göstərir; başqa vaxt yalnız İpucu basılanda çıxır. "Az qaldı!" 3 və ya daha az kartdadır.
 - Gizlilik və istifadə şərtləri linkləri `Assets/Resources/Config/links.json` faylındadır. Ünvanlar hələ boşdur: linklər görünür, amma toxunanda heç nə açılmır.
 - Unity menyusu **CardArrows > Mock**: "Reklam seçimləri" sətrini və mağazanın əlçatmaz olduğu halı sınamaq üçün.
 - Testlər: EditMode 239/239, PlayMode 98/98 (hər ekran iPhone SE, 12 Pro, 15 Pro, Pro Max və iPad ölçüsündə, 4 dildə). 03–11 və 16 ekranları maketlə yan-yana müqayisə olunub.
