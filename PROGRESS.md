@@ -73,6 +73,7 @@ Hər şəklin və yazının yeri maketin ölçü faylı ilə rəqəmlə, 32 ekra
 - **Konfeti fişəng kimidir** (`Fireworks`): Qələbə pəncərəsi və "Şəhər tamamlandı" açılanda partlayır, parçalar süzülüb sönür, sonra tək-tək yeniləri partlayır. Heç nə yerində donub qalmır. Maketdəki kimi sabit parçalar (`Confetti`) yalnız yoxlama şəkillərindədir.
 - **Gizlilik və istifadə şərtləri** sətri Ayarlarda həmişə görünür.
 - Testlər: EditMode 251/251, PlayMode 108/108.
+- **Əl işarəsi** indiki kimi qalır: özü yalnız 1-ci və 3-cü səviyyədə çıxır, 2, 4 və 5-ci səviyyədə kartlar yalnız işıqlanır.
 
 ### Nə qalıb
 - Real iPhone-da yoxlama: GitHub → Actions → "iOS test build". Açılış ekranı, ikon, vibrasiya və sürət yalnız telefonda görünür.
