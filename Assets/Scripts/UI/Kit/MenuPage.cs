@@ -25,13 +25,14 @@ namespace CardArrows.UI
         }
 
         /// <summary>Only the three areas.</summary>
-        public static MenuPage Frames(App app, RectTransform root)
+        /// <param name="free">The screen has no tab bar: on short phones the bottom group may use the space below its button.</param>
+        public static MenuPage Frames(App app, RectTransform root, bool free = false)
         {
             return new MenuPage
             {
-                Middle = Frame.Create(app.Stage, root, Frame.Side.Middle),
+                Middle = Frame.Create(app.Stage, root, free ? Frame.Side.FreeMiddle : Frame.Side.Middle),
                 Top = Frame.Create(app.Stage, root, Frame.Side.Top),
-                Bottom = Frame.Create(app.Stage, root, Frame.Side.Bottom)
+                Bottom = Frame.Create(app.Stage, root, free ? Frame.Side.FreeBottom : Frame.Side.Bottom)
             };
         }
 

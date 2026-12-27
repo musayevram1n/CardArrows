@@ -176,6 +176,11 @@ namespace CardArrows.EditorTools
                 { "15b", new Shot { Level = 16, Before = app => app.Purchases.RemoveAds = true, Show = app => app.ShowShop() } },
                 { "15_early", new Shot { Level = 5, Coins = 240, Show = app => app.ShowShop() } },
                 { "14", new Shot { Level = 22, Coins = 2340, Show = app => app.ShowAlbum() } },
+                { "14_end", new Shot { Level = 300, Coins = 2340, Before = app => app.Progress.RecordWin(300, 2), Show = app =>
+                {
+                    app.ShowAlbum();
+                    app.Stage.Screens.GetComponentInChildren<UnityEngine.UI.ScrollRect>().verticalNormalizedPosition = 0;
+                } } },
                 { "17", new Shot { Level = 21, Show = app => app.ShowCityCompleted(0) } },
             };
             // every city on the screens that show one: city_home_3 is Home in the third city

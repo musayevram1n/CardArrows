@@ -10,7 +10,7 @@ namespace CardArrows.UI
     [ExecuteAlways]
     public sealed class Frame : MonoBehaviour
     {
-        public enum Side { Top, Middle, Bottom, Screen }
+        public enum Side { Top, Middle, Bottom, Screen, FreeMiddle, FreeBottom }
 
         Stage _stage;
         Side _side;
@@ -38,6 +38,8 @@ namespace CardArrows.UI
                 case Side.Top: down = fit.TopShift; break;
                 case Side.Bottom: down = fit.BottomShift; break;
                 case Side.Middle: down = (fit.TopShift + fit.BottomShift) / 2; break;
+                case Side.FreeBottom: down = fit.FreeBottomShift; break;   // screens without a tab bar
+                case Side.FreeMiddle: down = (fit.TopShift + fit.FreeBottomShift) / 2; break;
                 case Side.Screen: down = (fit.Size.y - ScreenFit.Height) / 2; break;   // popups: the middle of the screen
             }
             rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 1f);

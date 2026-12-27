@@ -37,7 +37,8 @@ namespace CardArrows.UI
             float x = index * (Popup.ContentWidth - 70) / 3;
             var square = Kit.Pic(row, "Square", Art.Button, x, 0, 70, 70);
             if (icon.HasValue) Kit.Icon(square.transform, "Picture", icon.Value, 14, 14, 42, 42); else Parts.Goods(square.transform, "shop_noads", 14, 14, 42);
-            Kit.Line(row, "Amount", amount, FontKind.SansBold, 13, Theme.Cream, x - 3, 76, 76, 16);
+            float w = icon.HasValue ? 76 : 92;   // "No Ads" is long in some languages, the numbers beside it are short
+            Kit.Line(row, "Amount", amount, FontKind.SansBold, 13, Theme.Cream, x + 35 - w / 2, 76, w, 16);
             Kit.Line(row, "What", Localization.T(whatKey), FontKind.Sans, 12, Theme.Sand, x - 4, 92, 78, 16);
         }
     }

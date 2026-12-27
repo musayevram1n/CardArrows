@@ -32,7 +32,7 @@ namespace CardArrows.UI
         {
             Parts.Goods(box, "shop_noads", 22, 26, 72);
             Kit.Line(box, "Title", Localization.T("shop.no_ads"), FontKind.SansBold, 17, Theme.Cream, 106, 18, 130, 22, TextAlignmentOptions.Left);
-            var info = Kit.Block(box, "Info", Localization.T("shop.no_ads_info"), FontKind.Sans, 12, 16, Theme.Sand, 106, 41, 130, TextAlignmentOptions.Left, false);
+            var info = Kit.Block(box, "Info", Localization.T("shop.no_ads_info"), FontKind.Sans, 12, 16, Theme.Sand, 106, 41, 124, TextAlignmentOptions.Left, false);
             float over = 41 + Kit.HeightOf(info) - 111;   // long languages: title and text move up a little
             if (over > 0)
             {
@@ -67,7 +67,12 @@ namespace CardArrows.UI
         {
             Parts.Goods(box, picture, 24, 10, 46);
             Kit.Line(box, "Amount", Numbers.Format(Products.CoinsIn(product), Localization.Current), FontKind.SansBold, 19, Theme.Cream, 84, 0, 64, 64, TextAlignmentOptions.Left);
-            if (tag != null) Parts.Tag(box, "Tag", Localization.T(tag), Theme.Green, 11, 18, 9, 190, 24, 88);
+            if (tag != null)
+            {
+                // a long word moves to the left, so that it does not touch the button
+                var t = Parts.Tag(box, "Tag", Localization.T(tag), Theme.Green, 11, 18, 9, 190, 24, 88);
+                t.anchoredPosition -= new Vector2(Mathf.Max(0, 190 + t.sizeDelta.x / 2 - 229), 0);
+            }
             Price(box, product, 12);
         }
 

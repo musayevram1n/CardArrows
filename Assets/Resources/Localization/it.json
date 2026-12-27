@@ -394,7 +394,7 @@
     },
     {
       "key": "start.free_note",
-      "value": "Gratis con “Senza pubblicità”."
+      "value": "Gratis con “Senza annunci”."
     },
     {
       "key": "start.free",
@@ -502,7 +502,7 @@
     },
     {
       "key": "mistake.table",
-      "value": "Carta sul tavolo"
+      "value": "Sul tavolo"
     },
     {
       "key": "mistake.take_take",
@@ -674,7 +674,7 @@
     },
     {
       "key": "shop.no_ads",
-      "value": "Senza pubblicità"
+      "value": "Senza annunci"
     },
     {
       "key": "shop.no_ads_info",
@@ -706,7 +706,7 @@
     },
     {
       "key": "shop.best",
-      "value": "Più conveniente"
+      "value": "Conveniente"
     },
     {
       "key": "shop.owned",
@@ -822,7 +822,7 @@
     },
     {
       "key": "restore.ok_info",
-      "value": "“Senza pubblicità” è di nuovo attivo."
+      "value": "“Senza annunci” è di nuovo attivo."
     },
     {
       "key": "ui.ok",

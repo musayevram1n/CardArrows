@@ -24,7 +24,7 @@ namespace CardArrows.UI
             var daily = _app.Daily;
             DateTime today = _app.Today;
             CityBackdrop.Dark(_app.Stage, _app.Progress.CurrentCity);
-            var page = MenuPage.Frames(_app, root);
+            var page = MenuPage.Frames(_app, root, true);
             Parts.Back(page.Top, _app.ShowHome);
             CoinPill.Menu(page.Top, 226, 58, _app.ShowShop).Set(_app.Progress.Coins);
             Parts.TitlePlate(page.Top, Localization.T("daily.title"));

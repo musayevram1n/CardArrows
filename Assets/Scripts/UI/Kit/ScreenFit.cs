@@ -52,5 +52,11 @@ namespace CardArrows.UI
         /// <summary>How far the top group moves down compared to the mockup, and the bottom group.</summary>
         public float TopShift { get { return SafeTop - RefTop; } }
         public float BottomShift { get { return Size.y - Mathf.Max(SafeBottom, MinBottom) - (Height - RefBottom); } }
+        /// <summary>
+        /// Bottom group of a screen without a tab bar: under its button the mockups have 80 free points. A short phone uses them
+        /// up first, before the groups move into each other.
+        /// </summary>
+        public float FreeBottomShift { get { return BottomShift + Mathf.Clamp(TopShift - BottomShift, 0f, FreeUnderButton); } }
+        const float FreeUnderButton = 76f;
     }
 }

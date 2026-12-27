@@ -55,6 +55,46 @@ namespace CardArrows.Tests
         }
 
         [Test]
+        public void JapaneseAndKoreanLinesEndOnlyBetweenWords()
+        {
+            Make(390, 844, 47, 34);
+            try
+            {
+                foreach (string lang in new[] { "ja", "ko" })
+                {
+                    Localization.Load(lang);
+                    foreach (string key in new[] { "helper.joker", "helper.undo", "kind.ice_info", "track.text", "mistake.take_take" })
+                    {
+                        string text = Localization.T(key, "5", "6");
+                        var words = new System.Collections.Generic.HashSet<string>();   // what the lines may be made of
+                        string[] parts = text.Split('\u200b', ' ');
+                        for (int i = 0; i < parts.Length; i++)
+                        {
+                            string line = "";
+                            for (int j = i; j < parts.Length; j++) words.Add(line += parts[j]);
+                        }
+                        foreach (float width in new[] { 180f, 240f, 300f })
+                        {
+                            var t = Kit.Block(Stage.Screens, "Text", text, FontKind.Sans, 15, 21, Color.white, 0, 0, width);
+                            t.ForceMeshUpdate();
+                            if (width < 200f) Assert.Greater(t.textInfo.lineCount, 1, key);
+                            for (int l = 0; l < t.textInfo.lineCount; l++)
+                            {
+                                var info = t.textInfo.lineInfo[l];
+                                string line = "";
+                                for (int c = info.firstCharacterIndex; c <= info.lastCharacterIndex; c++) line += t.textInfo.characterInfo[c].character;
+                                line = line.Replace("\u200b", "").Replace(" ", "");
+                                Assert.IsTrue(words.Contains(line), lang + " " + key + ": a word is cut in the line '" + line + "'");
+                                Assert.LessOrEqual(info.length, width + 1, key);
+                            }
+                        }
+                    }
+                }
+            }
+            finally { Localization.Load("en"); }
+        }
+
+        [Test]
         public void PopupIsAsHighAsItsContentAndCentredWithItsPlate()
         {
             Make(390, 844, 47, 34);

@@ -51,6 +51,21 @@
 - Testlər: EditMode 239/239, PlayMode 104/104. 12, 13, 15, 15a, 15b maketlə yan-yana müqayisə olunub.
 - GDD yeniləndi: 2.7, 4.3, 6.2, 6.3, 7.2, 7.3, 8, 12, 13, 14.
 
+### 8-ci bölmə: yekun yoxlama (hazırdır)
+- **32 ekran** maketlə yan-yana müqayisə olundu (390×844, 03c 375×667). Şəkillər: `docs/screenshots/visual_v2` (solda oyun, sağda maket).
+- **Dillər:** alman və yapon dilində bütün ekranlara, qalan dillərdə uzun yazılı ekranlara baxılıb. Yapon mətnlərində sətir yalnız işarələnmiş yerdə (`\u200b`), koreya dilində yalnız boşluqda bölünür; test bunu yoxlayır.
+- **Ölçülər:** 375×667, 375×812, 430×932 və iPad. Tapılıb düzəldilən: iPhone SE-də Gündəlik ekranında təqvim mükafat yazısının üstünə düşürdü, "Şəhər tamamlandı" başlığı yuxarıdan kəsilirdi (`ScreenFit.FreeBottomShift`).
+- **15 şəhər:** Yükləmə, Ev, Xəritə, Oyun, Fasilə, Albom və Şəhər tamamlandı ekranlarında ad, şəkil və masa düzgündür.
+- **1, 6, 41 və 101-ci səviyyələr** Ev ekranından qələbəyə və növbəti səviyyəyə qədər avtomatik oynanılır (`PlayThroughTests`).
+- Köhnəlmiş (DEPRECATED) şəkil layihədə yoxdur; toxunma sahələri ən azı 44 pt-dir (`DeviceTests`).
+- Testlər: EditMode 241/241, PlayMode 108/108 (layihənin müvəqqəti surətlərində, batchmode).
+
+### Nə qalıb
+- Real iPhone-da yoxlama: GitHub → Actions → "iOS test build". Açılış ekranı, ikon, vibrasiya və sürət yalnız telefonda görünür.
+- Gizlilik və istifadə şərtləri ünvanları (`Assets/Resources/Config/links.json`), əsl qiymətlər.
+- M6: real reklam, alış, razılıq və statistika SDK-ları, səviyyələr arası reklam.
+- 11 dilin mətnlərini ana dili danışanların oxuması.
+
 ## 26 dekabr axşam: UI şəkilləri oyunda
 - `Art/Incoming`-dəki `button_v1`, `plate_v1`, `tray_v1` və 8 ikon **CardArrows > Import art** ilə `Assets/Art/Resources`-a hazırlanır: `ui_button`, `ui_plate`, `ui_tray` (parıltı və artıq piksellər kəsilir, 9-slice kənarları importer qoyur), `icon_*` (192×192 şəffaf kvadrat). `icons_v1.png` (8 ikonun birgə vərəqi) istifadə olunmur, yalnız mənbə kimi saxlanılır.
 - Yeni `SliceScale`: 9-slice şəklin küncləri elementin hündürlüyünə görə miqyaslanır, kiçik düymədə də, böyük paneldə də qızılı çərçivə eyni nisbətdə görünür.

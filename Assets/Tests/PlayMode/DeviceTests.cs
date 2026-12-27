@@ -93,7 +93,7 @@ namespace CardArrows.Tests
             yield return null;
 
             var problems = new List<string>();
-            foreach (string screen in new[] { "game 1", "game 3", "game 20", "game 300", "settings", "home", "map", "album", "shop", "daily" })
+            foreach (string screen in new[] { "game 1", "game 3", "game 20", "game 300", "settings", "home", "map", "album", "shop", "daily", "city" })
             {
                 if (screen.StartsWith("game")) yield return OpenLevel(int.Parse(screen.Substring(5)));
                 else if (screen == "home") App_.ShowHome();
@@ -101,6 +101,7 @@ namespace CardArrows.Tests
                 else if (screen == "album") App_.ShowAlbum();
                 else if (screen == "shop") App_.ShowShop();
                 else if (screen == "daily") App_.ShowDaily();
+                else if (screen == "city") App_.ShowCityCompleted(0);
                 else App_.ShowSettings();
                 if (screen == "settings") yield return new WaitForSecondsRealtime(0.4f);   // it opens with a movement
                 yield return null;
@@ -126,6 +127,9 @@ namespace CardArrows.Tests
                 float w = Mathf.Min(r.width, t.preferredWidth * r.width / Mathf.Max(1, t.rectTransform.rect.width));
                 if (r.center.x - w / 2 < m || r.center.x + w / 2 > d.W - m || r.center.y < minY || r.center.y > maxY) problems.Add(screen + ": '" + t.text + "' is outside " + r);
             }
+            // The upper and the lower group of a short phone come closer, but not into each other.
+            if (screen == "daily") Above(screen, layer, "Calendar", "Today", cam, problems);
+            if (screen == "city") Above(screen, layer, "Next", "Cta", cam, problems);
             foreach (var b in layer.GetComponentsInChildren<Button>())
             {
                 float low = FindIn(layer, "TabBar") != null && b.transform.IsChildOf(FindIn(layer, "TabBar")) ? 0 : minY;   // the tab bar reaches into the zone of the home indicator
@@ -136,6 +140,12 @@ namespace CardArrows.Tests
                 float w = (r.width - pad.x - pad.z) / d.Scale, h = (r.height - pad.y - pad.w) / d.Scale;
                 if (w < 43.5f || h < 43.5f) problems.Add(screen + ": button " + b.name + " is only " + w + " x " + h + " pt");
             }
+        }
+
+        static void Above(string screen, Transform layer, string upper, string lower, Camera cam, List<string> problems)
+        {
+            Rect u = PixelRect((RectTransform)FindIn(layer, upper), cam), l = PixelRect((RectTransform)FindIn(layer, lower), cam);
+            if (u.yMin < l.yMax) problems.Add(screen + ": " + upper + " " + u + " lies over " + lower + " " + l);
         }
 
         static Rect PixelRect(RectTransform rt, Camera cam)

@@ -15,7 +15,7 @@ namespace CardArrows.UI
         public void Build(RectTransform root)
         {
             CityBackdrop.Dark(_app.Stage, _city);
-            var page = MenuPage.Frames(_app, root);
+            var page = MenuPage.Frames(_app, root, true);
             RectTransform top = page.Top, m = page.Middle;
             string name = Localization.City(_city);
 

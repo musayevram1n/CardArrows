@@ -35,6 +35,19 @@ namespace CardArrows.Tests
         }
 
         [Test]
+        public void OnlyTheSmallPhoneUsesTheFreeSpaceUnderTheButton()
+        {
+            var se = Fit(375, 667, 20, 0, 2);
+            Assert.Greater(se.FreeBottomShift, se.BottomShift + 60f);
+            Assert.Less(730f + se.FreeBottomShift, se.Size.y - 20f, "the button (it ends at 730) stays on the screen");
+            foreach (var d in new[] { new Vector4(390, 844, 47, 34), new Vector4(393, 852, 59, 34), new Vector4(430, 932, 59, 34), new Vector4(820, 1180, 24, 20) })
+            {
+                var f = Fit(d.x, d.y, d.z, d.w, 3);
+                Assert.Less(f.FreeBottomShift - f.BottomShift, 12f, d.ToString());
+            }
+        }
+
+        [Test]
         public void OtherPhonesKeepTheSizesAndOnlyTheFreeSpaceChanges()
         {
             foreach (var d in new[] { new Vector4(375, 812, 50, 34), new Vector4(393, 852, 59, 34), new Vector4(402, 874, 62, 34), new Vector4(430, 932, 59, 34), new Vector4(440, 956, 62, 34) })

@@ -168,8 +168,18 @@ namespace CardArrows.UI
             return t;
         }
 
-        /// <summary>Changes the words. A small gap before every colon keeps it from touching the letter before it.</summary>
-        public static void Set(TMP_Text t, string text) { t.text = text.Replace(":", "<space=0.1em>:"); }
+        /// <summary>
+        /// Changes the words. A small gap before every colon keeps it from touching the letter before it. Japanese has no spaces,
+        /// so its texts mark the places where a line may end with a zero-width space; they never break anywhere else.
+        /// </summary>
+        public static void Set(TMP_Text t, string text)
+        {
+            text = text.Replace(":", "<space=0.1em>:");
+            if (text.IndexOf(MayBreak) >= 0) text = "<nobr>" + text.Replace(MayBreak.ToString(), "</nobr>" + MayBreak + "<nobr>") + "</nobr>";
+            t.text = text;
+        }
+
+        const char MayBreak = '\u200b';
 
         /// <summary>Soft dark shadow, for light words on a picture.</summary>
         public static T Soft<T>(this T t, FontKind font) where T : TMP_Text { t.fontSharedMaterial = Fonts.Soft(font); return t; }
