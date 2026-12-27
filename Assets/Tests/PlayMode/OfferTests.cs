@@ -7,7 +7,6 @@ using CardArrows.UI;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
-using UnityEngine.UI;
 
 namespace CardArrows.Tests
 {
@@ -23,21 +22,7 @@ namespace CardArrows.Tests
             public void Show(string placement, Action<bool> onDone) { Shown++; onDone(true); }
         }
 
-        /// <summary>Loses all lives by tapping a blocked card.</summary>
-        IEnumerator LoseLives()
-        {
-            while (Game.State.Status == GameStatus.Playing)
-            {
-                CardView blocked = null;
-                foreach (var v in Game.TappableCards()) if (!Game.State.IsClear(v.X, v.Y)) { blocked = v; break; }
-                Assert.IsNotNull(blocked);
-                Tap(blocked.X, blocked.Y);
-            }
-            yield return new WaitForSecondsRealtime(0.6f);
-        }
-
-        Transform Offer { get { return Game.Root.Find(OfferPanel.ObjectName); } }
-        const string Buttons = OfferPanel.ObjectName + "/Box/";
+        Transform Lose { get { return Popup(LosePopup.Name); } }
 
         [UnityTest]
         public IEnumerator ContinueByAdThenCoinsThenNoMoreOffers()
@@ -46,69 +31,83 @@ namespace CardArrows.Tests
             App_.Ads = ads;
             App_.Progress.AddCoins(1000);
             int coins = App_.Progress.Coins;
-            App_.ShowGame(Level);
-            yield return null;
+            yield return OpenLevel(Level);
 
             yield return LoseLives();
-            Assert.IsNotNull(Offer);
+            Assert.IsNotNull(Lose);
+            Assert.IsNotNull(FindIn(Lose, "Hearts"), "lost lives show hearts, not cards");
             Assert.AreEqual(1, App_.Attempts.Losses(Level));
-            var no = ((RectTransform)Offer.Find("Box/No")).rect.size;
-            foreach (var b in Offer.GetComponentsInChildren<Button>()) Assert.AreEqual(no, ((RectTransform)b.transform).rect.size, "all buttons have the same size");
-            Click(Game.Root, Buttons + "Ad");
+            Assert.IsNotNull(FindIn(Lose, "Coins"));
+            PressIn(LosePopup.Name, "Ad");
             yield return null;
             Assert.AreEqual(1, ads.Shown);
             Assert.AreEqual(GameStatus.Playing, Game.State.Status);
+            Assert.AreEqual(GameState.ContinueLives, Game.State.Lives);
             Assert.AreEqual(0, App_.Attempts.Losses(Level), "a continued game is no loss");
             Assert.AreEqual(coins, App_.Progress.Coins);
+            Assert.IsNull(Lose);
 
             yield return LoseLives();
-            Assert.IsNull(Offer.Find("Box/Ad"), "only the first continue is for an ad");
-            Click(Game.Root, Buttons + "Coins");
+            Assert.IsNull(FindIn(Lose, "Ad"), "only the first continue is for an ad");
+            PressIn(LosePopup.Name, "Coins");
             yield return null;
             Assert.AreEqual(coins - 240, App_.Progress.Coins);
 
             yield return LoseLives();
-            Assert.IsNull(Offer, "two continues per attempt");
-            Assert.IsNotNull(Game.Root.Find(EndPanel.ObjectName));
+            Assert.IsNull(FindIn(Lose, "Offer"), "two continues per attempt");
+            Assert.IsNotNull(FindIn(Lose, "Again"));
             Assert.AreEqual(1, App_.Attempts.Losses(Level));
+            PressIn(LosePopup.Name, "Map");
+            Assert.IsInstanceOf<MapScreen>(App_.Current);
         }
 
         [UnityTest]
-        public IEnumerator NoShowsTheNormalLosePanel()
+        public IEnumerator NoShowsOnlyPlayAgainAndMap()
         {
-            App_.ShowGame(Level);
-            yield return null;
+            yield return OpenLevel(Level);
             yield return LoseLives();
-            Click(Game.Root, Buttons + "No");
+            PressIn(LosePopup.Name, "No");
             yield return null;
-            Assert.IsNull(Offer);
-            Assert.IsNotNull(Game.Root.Find(EndPanel.ObjectName));
+            Assert.IsNull(FindIn(Lose, "Offer"));
+            var before = Game;
+            PressIn(LosePopup.Name, "Again");
+            Assert.AreNotSame(before, App_.Current);
+            Assert.AreEqual(Level, Game.Level.Number);
         }
 
         [UnityTest]
-        public IEnumerator HeadStartAfterThreeLosses([Values("Ad", "No")] string answer, [Values(false, true)] bool removeAds)
+        public IEnumerator WithoutCoinsThereIsNoCoinButton()
+        {
+            App_.Progress.TrySpend(App_.Progress.Coins);
+            yield return OpenLevel(Level);
+            yield return LoseLives();
+            Assert.IsNotNull(FindIn(Lose, "Ad"));
+            Assert.IsNull(FindIn(Lose, "Coins"));
+        }
+
+        [UnityTest]
+        public IEnumerator HeadStartAfterThreeLosses([Values("Yes", "No")] string answer, [Values(false, true)] bool removeAds)
         {
             var ads = new CountingAds();
             App_.Ads = ads;
             App_.Purchases.RemoveAds = removeAds;
+            if (removeAds && answer == "No") yield break;   // owners of No Ads see only one button
             for (int i = 0; i < 3; i++)
             {
-                App_.ShowGame(Level);
-                yield return null;
-                Assert.IsNull(Offer);
+                yield return OpenLevel(Level);
+                Assert.IsNull(Popup(HeadStartPopup.Name));
                 App_.Attempts.RecordLoss(Level);
             }
-            App_.ShowGame(Level);
-            yield return null;
-            Assert.IsNotNull(Offer);
+            yield return OpenLevel(Level);
+            Assert.IsNotNull(Popup(HeadStartPopup.Name));
+            Assert.AreEqual(removeAds, FindIn(Popup(HeadStartPopup.Name), "No") == null);
             int stock = Game.State.StockCount;
-            Click(Game.Root, Buttons + answer);
+            PressIn(HeadStartPopup.Name, answer);
             yield return null;
-            Assert.AreEqual(stock + (answer == "Ad" ? 2 : 0), Game.State.StockCount);
-            Assert.AreEqual(answer == "Ad" && !removeAds ? 1 : 0, ads.Shown);
-            App_.ShowGame(Level);
-            yield return null;
-            Assert.IsNull(Offer, "not asked again before 3 more losses");
+            Assert.AreEqual(stock + (answer == "Yes" ? 2 : 0), Game.State.StockCount);
+            Assert.AreEqual(answer == "Yes" && !removeAds ? 1 : 0, ads.Shown);
+            yield return OpenLevel(Level);
+            Assert.IsNull(Popup(HeadStartPopup.Name), "not asked again before 3 more losses");
         }
     }
 }

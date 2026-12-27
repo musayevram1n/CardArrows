@@ -26,11 +26,19 @@ namespace CardArrows.UI
             Kit.Pic(Kit.Fill(City(stage, city), "Dark"), null).color = Theme.Dim;
         }
 
-        /// <summary>Game: the city above, the table below, and no visible edge between them.</summary>
+        /// <summary>
+        /// Game: the city above, the table below, and no visible edge between them. On all phones it is the picture of the 390 x 844
+        /// mockup, as wide as the screen; what is too long is cut off below. The table fits the width and lies at the lower edge.
+        /// </summary>
         public static void Game(Stage stage, int city)
         {
-            var layer = City(stage, city);
-            CoverPicture.Create(Kit.Fill(layer, "Table"), Art.Table(city), TableFrom, TableTo);
+            Vector2 size = stage.Fit.Size;
+            bool phone = size.x / size.y < 0.6f;
+            float height = phone ? Mathf.Max(size.y, size.x * ScreenFit.Height / ScreenFit.Width) : size.y;
+            var layer = Kit.Fill(stage.Backdrops, "City");
+            layer.offsetMin = new Vector2(0, size.y - height);
+            CoverPicture.Create(layer, Art.Background(city));
+            CoverPicture.Create(Kit.Fill(layer, "Table"), Art.Table(city), TableFrom, TableTo, phone);
             var top = Kit.Rect(layer, "TopShade", 0, 0, 10, 200);   // behind the title and the lives
             top.anchorMin = new Vector2(0, 1); top.anchorMax = Vector2.one;
             top.sizeDelta = new Vector2(0, 200);

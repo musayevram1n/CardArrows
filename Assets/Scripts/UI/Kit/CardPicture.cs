@@ -137,11 +137,10 @@ namespace CardArrows.UI
             foreach (var img in new[] { Ground, _back, _ice, _rank, _suit, _middle }) Faded.Apply(img, saturation, brightness);
         }
 
-        /// <summary>Red or golden frame around the card, 8 pt bigger on every side.</summary>
+        /// <summary>Red or golden frame around the card; it stands out by a seventh of the card's width.</summary>
         public Image AddGlow(bool red)
         {
-            var img = Kit.Pic(Kit.Fill(Rect, "Glow", -8f), Art.Card(red ? "card_glow_red" : "card_glow_gold"));
-            return img;
+            return Kit.Pic(Kit.Fill(Rect, "Glow", -0.1434f * Rect.rect.width), Art.Card(red ? "card_glow_red" : "card_glow_gold"));
         }
     }
 }

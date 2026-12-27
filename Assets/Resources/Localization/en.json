@@ -229,6 +229,10 @@
       "value": "Take without drawing to fill the bar: same suit ×2."
     },
     {
+      "key": "streak.x2",
+      "value": "×2"
+    },
+    {
       "key": "streak.x15",
       "value": "×1.5"
     },
@@ -470,11 +474,11 @@
     },
     {
       "key": "mistake.when.one",
-      "value": "Level {0} · {1} move earlier"
+      "value": "{0} · {1} move earlier"
     },
     {
       "key": "mistake.when.other",
-      "value": "Level {0} · {1} moves earlier"
+      "value": "{0} · {1} moves earlier"
     },
     {
       "key": "mistake.took",
@@ -847,126 +851,6 @@
     {
       "key": "ui.try_again",
       "value": "Try again"
-    },
-    {
-      "key": "ui.draw",
-      "value": "Draw ({0})"
-    },
-    {
-      "key": "ui.retry",
-      "value": "Try again"
-    },
-    {
-      "key": "win.coins",
-      "value": "+{0} coins"
-    },
-    {
-      "key": "win.city",
-      "value": "City complete!"
-    },
-    {
-      "key": "ui.joker",
-      "value": "Joker"
-    },
-    {
-      "key": "booster.price",
-      "value": "{0} coins"
-    },
-    {
-      "key": "booster.unlocked",
-      "value": "New: {0}! You get {1} for free."
-    },
-    {
-      "key": "home.play",
-      "value": "Play  -  Level {0}"
-    },
-    {
-      "key": "home.settings",
-      "value": "Settings"
-    },
-    {
-      "key": "ui.back",
-      "value": "Back"
-    },
-    {
-      "key": "ui.menu",
-      "value": "Menu"
-    },
-    {
-      "key": "ui.on",
-      "value": "On"
-    },
-    {
-      "key": "ui.off",
-      "value": "Off"
-    },
-    {
-      "key": "confirm.leave",
-      "value": "Leave the level? Your progress will be lost."
-    },
-    {
-      "key": "confirm.restart",
-      "value": "Restart the level? Your progress will be lost."
-    },
-    {
-      "key": "ui.yes",
-      "value": "Yes"
-    },
-    {
-      "key": "lose.cards_left",
-      "value": "{0} cards left on the board"
-    },
-    {
-      "key": "levels.locked",
-      "value": "Finish level {0} first."
-    },
-    {
-      "key": "tag.coins",
-      "value": "Coins ×{0}"
-    },
-    {
-      "key": "win.three_stars",
-      "value": "3 stars: {0} or more"
-    },
-    {
-      "key": "streak.x2",
-      "value": "×2"
-    },
-    {
-      "key": "offer.almost",
-      "value": "So close!"
-    },
-    {
-      "key": "offer.gift_cards",
-      "value": "+{0} cards"
-    },
-    {
-      "key": "offer.gift_life",
-      "value": "+3 lives"
-    },
-    {
-      "key": "offer.continue",
-      "value": "Continue with {0}?"
-    },
-    {
-      "key": "offer.ad",
-      "value": "Watch an ad: {0}"
-    },
-    {
-      "key": "offer.coins",
-      "value": "{0} coins: {1}"
-    },
-    {
-      "key": "offer.start_title",
-      "value": "Need a hand?"
-    },
-    {
-      "key": "offer.start_info",
-      "value": "This attempt can be easier."
-    },
-    {
-      "key": "offer.start_gift",
-      "value": "start with +{0} cards"
     }
   ]
 }

@@ -20,7 +20,7 @@ namespace CardArrows.EditorTools
             {
                 app.ShowGame(level);
                 Canvas.ForceUpdateCanvases();
-                foreach (var p in RaycastProbe.CheckCards((GameScreen)app.Current, app.Canvas))
+                foreach (var p in RaycastProbe.CheckCards((GameScreen)app.Current, app.Stage.Canvas))
                 {
                     Debug.LogWarning("[CardArrows] Level " + level + ": " + p);
                     bad++;

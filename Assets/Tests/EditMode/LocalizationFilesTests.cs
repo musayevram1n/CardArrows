@@ -42,11 +42,10 @@ namespace CardArrows.Tests
         {
             var english = new HashSet<string>(); var own = new HashSet<string>();
             string form;
-            foreach (var k in Read("en").Keys) if (!Old(k)) english.Add(Family(k, out form));
+            foreach (var k in Read("en").Keys) english.Add(Family(k, out form));
             var table = Read(lang);
             foreach (var k in table.Keys)
             {
-                if (Old(k)) continue;
                 string family = Family(k, out form);
                 own.Add(family);
                 if (form == null) continue;
@@ -57,20 +56,6 @@ namespace CardArrows.Tests
             foreach (var k in own) Assert.IsTrue(english.Contains(k), "en is missing " + k);
         }
 
-        /// <summary>Texts of the screens before the final design; only in two languages, they go away with those screens.</summary>
-        static bool Old(string key) { return !NewKeys.Contains(key); }
-        static HashSet<string> _new;
-        static HashSet<string> NewKeys
-        {
-            get
-            {
-                if (_new != null) return _new;
-                _new = new HashSet<string>();
-                foreach (var lang in Languages) if (lang != "en" && lang != "az") foreach (var k in Read(lang).Keys) _new.Add(k);
-                return _new;
-            }
-        }
-
         [Test]
         public void EveryLanguageUsesTheSameNumbers([ValueSource("Languages")] string lang)
         {
@@ -78,12 +63,24 @@ namespace CardArrows.Tests
             string form;
             foreach (var kv in Read(lang))
             {
-                if (Old(kv.Key)) continue;
                 string source = kv.Key;
                 if (!en.ContainsKey(source)) source = Family(source, out form) + ".other";
                 for (int i = 0; i < 4; i++)
                     Assert.AreEqual(en[source].Contains("{" + i + "}"), kv.Value.Contains("{" + i + "}"), lang + " " + kv.Key + ": number {" + i + "}");
             }
+        }
+
+        /// <summary>Every key written in the code of the interface has a text.</summary>
+        [Test]
+        public void EveryKeyInTheCodeExists()
+        {
+            var en = Read("en");
+            var families = new HashSet<string>();
+            string form;
+            foreach (var k in en.Keys) { families.Add(k); families.Add(Family(k, out form)); }
+            foreach (var file in Directory.GetFiles(Path.Combine(Application.dataPath, "Scripts", "UI"), "*.cs", SearchOption.AllDirectories))
+                foreach (System.Text.RegularExpressions.Match m in System.Text.RegularExpressions.Regex.Matches(File.ReadAllText(file), "\"([a-z]+\\.[a-z0-9_]*[a-z0-9])\""))
+                    Assert.IsTrue(families.Contains(m.Groups[1].Value), Path.GetFileName(file) + ": no text for " + m.Groups[1].Value);
         }
     }
 }

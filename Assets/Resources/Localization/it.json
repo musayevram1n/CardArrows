@@ -229,6 +229,10 @@
       "value": "Gioca senza pescare e riempi la barra: stesso seme ×2."
     },
     {
+      "key": "streak.x2",
+      "value": "×2"
+    },
+    {
       "key": "streak.x15",
       "value": "×1,5"
     },
@@ -470,11 +474,11 @@
     },
     {
       "key": "mistake.when.one",
-      "value": "Livello {0} · {1} mossa prima"
+      "value": "{0} · {1} mossa prima"
     },
     {
       "key": "mistake.when.other",
-      "value": "Livello {0} · {1} mosse prima"
+      "value": "{0} · {1} mosse prima"
     },
     {
       "key": "mistake.took",

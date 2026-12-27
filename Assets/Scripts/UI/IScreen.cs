@@ -7,7 +7,4 @@ namespace CardArrows.UI
     {
         void Build(RectTransform root);
     }
-
-    /// <summary>A screen that still uses the canvas from before the final design.</summary>
-    public interface IOldScreen : IScreen { }
 }

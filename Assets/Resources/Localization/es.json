@@ -229,6 +229,10 @@
       "value": "Juega sin robar y llena la barra: mismo palo ×2."
     },
     {
+      "key": "streak.x2",
+      "value": "×2"
+    },
+    {
       "key": "streak.x15",
       "value": "×1,5"
     },
@@ -470,11 +474,11 @@
     },
     {
       "key": "mistake.when.one",
-      "value": "Nivel {0} · {1} jugada antes"
+      "value": "{0} · {1} jugada antes"
     },
     {
       "key": "mistake.when.other",
-      "value": "Nivel {0} · {1} jugadas antes"
+      "value": "{0} · {1} jugadas antes"
     },
     {
       "key": "mistake.took",

@@ -45,9 +45,38 @@ namespace CardArrows.UI
         }
 
         /// <summary>148 x 54, two in a row.</summary>
-        public static Button Half(Transform parent, string name, Look look, string text, float x, float y, Action onClick)
+        public static Button Half(Transform parent, string name, Look look, string text, float x, float y, Action onClick, float size = 15)
         {
-            return TextButton(parent, name, look, text, 15, x, y, 148, 54, onClick);
+            var b = TextButton(parent, name, look, text, size, x, y, 148, 54, onClick);
+            b.GetComponentInChildren<TextMeshProUGUI>().characterSpacing = -0.2f / size * 100f;
+            return b;
+        }
+
+        /// <summary>Green half button with a film icon: something for watching an ad.</summary>
+        public static Button HalfAd(Transform parent, string name, string text, float size, Action onClick)
+        {
+            var b = Half(parent, name, Look.Green, text, 0, 0, onClick, size);
+            AddIcon(b, UiIcon.Video, 17, 17, 5).rectTransform.anchoredPosition += new Vector2(0, -1);
+            return b;
+        }
+
+        /// <summary>Wide navy button of a menu: icon and word start at the same place in every row.</summary>
+        public static Button MenuRow(Transform parent, string name, UiIcon icon, string text, Action onClick)
+        {
+            var b = Wide(parent, name, Look.Navy, text, 0, 0, onClick);
+            Kit.Icon(b.transform, "Icon", icon, 62, 14, 26, 26);
+            var label = b.GetComponentInChildren<TextMeshProUGUI>();
+            Kit.Place(label.rectTransform, 104, 0, 306 - 104 - Kit.ButtonPad, 52);
+            label.alignment = TextAlignmentOptions.Left;
+            return b;
+        }
+
+        /// <summary>Underlined words without a button around them; the touch area is 44 high.</summary>
+        public static Button Link(Transform parent, string name, string text, FontKind font, float size, Color color, float width, Action onClick)
+        {
+            var b = Kit.Area(parent, name, 0, 0, width, 44, onClick);
+            Kit.Line(b.transform, "Label", "<u>" + text + "</u>", font, size, color, 0, 0, width, 44);
+            return b;
         }
 
         /// <summary>Puts an icon in front of the word of a button; both together stand in the middle.</summary>
@@ -74,7 +103,7 @@ namespace CardArrows.UI
 
         public static void Settings(App app, Transform topFrame)
         {
-            IconButton(topFrame, "Settings", UiIcon.Settings, 322, 54, 52, 27, app.ShowSettings);
+            IconButton(topFrame, "Settings", UiIcon.Settings, 322, 54, 52, 27, () => app.ShowSettings());
         }
 
         public static void Back(Transform topFrame, Action onClick) { IconButton(topFrame, "Back", UiIcon.Back, 16, 54, 52, 24, onClick); }

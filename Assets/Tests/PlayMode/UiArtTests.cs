@@ -2,13 +2,14 @@ using System.Collections;
 using CardArrows.Meta;
 using CardArrows.UI;
 using NUnit.Framework;
+using TMPro;
 using UnityEngine;
 using UnityEngine.TestTools;
 using UnityEngine.UI;
 
 namespace CardArrows.Tests
 {
-    /// <summary>The painted interface: icon buttons without text, badges with counts and prices, the streak reward with its amount.</summary>
+    /// <summary>The painted interface: icon buttons without text, badges with counts and prices, locked helpers.</summary>
     public class UiArtTests : PlayTestBase
     {
         [Test]
@@ -16,57 +17,64 @@ namespace CardArrows.Tests
         {
             Assert.IsNotNull(Art.Button); Assert.IsNotNull(Art.Plate); Assert.IsNotNull(Art.Tray);
             foreach (UiIcon icon in System.Enum.GetValues(typeof(UiIcon))) Assert.IsNotNull(Art.IconSprite(icon), icon.ToString());
-            Assert.AreNotEqual(Vector4.zero, Art.Button.border, "the button is not 9-sliced");
             Assert.AreNotEqual(Vector4.zero, Art.Tray.border, "the tray is not 9-sliced");
         }
 
         [UnityTest]
         public IEnumerator TopButtonsAreIconsWithoutText()
         {
-            App_.ShowGame(20);
-            yield return null;
-            foreach (var name in new[] { "Menu", "Restart" })
+            yield return OpenLevel(20);
+            foreach (var name in new[] { "Home", "Restart" })
             {
-                var b = Game.Root.Find(name);
-                Assert.IsNull(b.GetComponentInChildren<Text>(), name + " still has a text");
+                var b = Find(name);
+                Assert.IsNull(b.GetComponentInChildren<TMP_Text>(), name + " has a text");
                 Assert.IsNotNull(b.Find("Icon").GetComponent<Image>().sprite, name + " has no icon");
             }
         }
 
         [UnityTest]
-        public IEnumerator BoosterBadgeShowsTheCountThenThePrice()
+        public IEnumerator HelperBadgeShowsTheCountThenThePrice()
         {
-            App_.ShowGame(20);
-            yield return null;
-            Assert.AreEqual(App_.Boosters.Count(BoosterType.Hint).ToString(), Game.BoosterBadge(BoosterType.Hint));
-            var coin = Game.Root.Find("Booster Hint/Badge/Coin").gameObject;
-            Assert.IsFalse(coin.activeSelf, "a coin is shown while the player has hints");
-
+            yield return OpenLevel(20);
+            Assert.AreEqual(App_.Boosters.Count(BoosterType.Hint).ToString(), Game.HelperBadge(BoosterType.Hint));
+            Assert.IsFalse(Find("Helper Hint/Badge/Coin").gameObject.activeSelf, "a coin is shown while the player has hints");
             while (App_.Boosters.Count(BoosterType.Hint) > 0) App_.Boosters.TryConsume(BoosterType.Hint);
-            App_.ShowGame(20);
+            yield return OpenLevel(20);
+            Assert.AreEqual(Boosters.Price(BoosterType.Hint).ToString(), Game.HelperBadge(BoosterType.Hint));
+            Assert.IsTrue(Find("Helper Hint/Badge/Coin").gameObject.activeSelf, "the price has no coin");
+        }
+
+        [UnityTest]
+        public IEnumerator ALockedHelperTellsWhenItOpens()
+        {
+            yield return OpenLevel(7);
+            Assert.IsFalse(Game.Helper(BoosterType.Hint).Locked);
+            Assert.IsTrue(Game.Helper(BoosterType.Joker).Locked);
+            Press("Helper Undo");
+            Assert.AreEqual(Localization.T("msg.opens_at", 15), Game.MessageText);
+        }
+
+        [UnityTest]
+        public IEnumerator ANewHelperIsExplainedOnce()
+        {
+            App_.Boosters.GrantUnlocks(9);
+            App_.ShowGame(10);
             yield return null;
-            Assert.AreEqual(Boosters.Price(BoosterType.Hint).ToString(), Game.BoosterBadge(BoosterType.Hint));
-            Assert.IsTrue(Game.Root.Find("Booster Hint/Badge/Coin").gameObject.activeSelf, "the price has no coin");
+            PressIn(NewPopup.Name, "Ok");
+            Assert.IsNull(Popup(NewPopup.Name));
+            Assert.AreEqual("2", Game.HelperBadge(BoosterType.Joker));
+            App_.ShowGame(10);
+            yield return null;
+            Assert.IsNull(Popup(NewPopup.Name));
         }
 
         [UnityTest]
         public IEnumerator StockBadgeShowsTheCardsLeft()
         {
-            App_.ShowGame(20);
-            yield return null;
-            var label = Game.Root.Find("Stock/Count/Fill/Label").GetComponent<Text>();
-            Assert.AreEqual(Game.State.StockCount.ToString(), label.text);
-            Click(Game.Root, "Stock");
-            Assert.AreEqual(Game.State.StockCount.ToString(), label.text);
-        }
-
-        [UnityTest]
-        public IEnumerator StreakRewardIsShownWithItsAmount()
-        {
-            App_.ShowGame(20);
-            yield return null;
-            var amount = Game.Root.Find("Streak/Track/Reward/Amount").GetComponent<Text>();
-            Assert.AreEqual("+" + Streak.CoinReward, amount.text, "a coin without a number in the top bar");
+            yield return OpenLevel(20);
+            Assert.AreEqual(Game.State.StockCount.ToString(), TextOf("Count"));
+            Press("Stock");
+            Assert.AreEqual(Game.State.StockCount.ToString(), TextOf("Count"));
         }
     }
 }

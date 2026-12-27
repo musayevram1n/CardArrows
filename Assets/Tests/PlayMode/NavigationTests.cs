@@ -4,84 +4,88 @@ using CardArrows.UI;
 using NUnit.Framework;
 using UnityEngine;
 using UnityEngine.TestTools;
-using UnityEngine.UI;
 
 namespace CardArrows.Tests
 {
-    /// <summary>Menu / Restart ask before throwing away progress, but not before the first move.</summary>
-    public class NavigationTests
+    /// <summary>Pause, leaving and restarting: the game asks before throwing away progress, but not before the first move.</summary>
+    public class NavigationTests : PlayTestBase
     {
-        App _app;
-
-        [UnitySetUp]
-        public IEnumerator SetUp()
+        [UnityTest]
+        public IEnumerator PauseOpensAndGoesOn()
         {
-            App.AutoStart = false;
-            foreach (var a in Object.FindObjectsByType<App>(FindObjectsSortMode.None)) Object.Destroy(a.gameObject);
+            yield return OpenLevel(7);
+            var game = Game;
+            Press("Home");
+            Assert.IsNotNull(Popup(PausePopup.Name));
+            PressIn(PausePopup.Name, "Continue");
             yield return null;
-            _app = new GameObject("TestApp").AddComponent<App>();
-            _app.Init(new MemorySaveService(), false);
-        }
-
-        [UnityTearDown]
-        public IEnumerator TearDown()
-        {
-            if (_app != null) Object.Destroy(_app.gameObject);
-            App.AutoStart = true;
-            yield return null;
-        }
-
-        static void Click(GameScreen s, string name) { s.Root.Find(name).GetComponent<Button>().onClick.Invoke(); }
-
-        static void TakeOneCard(GameScreen s)
-        {
-            foreach (var v in s.TappableCards())
-                if (s.State.CanTake(v.X, v.Y)) { v.Rect.GetComponent<Button>().onClick.Invoke(); return; }
-            Click(s, "Stock");
+            Assert.IsNull(Popup(PausePopup.Name));
+            Assert.AreSame(game, App_.Current);
         }
 
         [UnityTest]
-        public IEnumerator MenuBeforeFirstMoveLeavesAtOnce()
+        public IEnumerator BeforeTheFirstMoveTheMapOpensAtOnce()
         {
-            _app.ShowGame(7);
-            yield return null;
-            Click((GameScreen)_app.Current, "Menu");
-            Assert.IsInstanceOf<MapScreen>(_app.Current);
+            yield return OpenLevel(7);
+            Press("Home");
+            PressIn(PausePopup.Name, "Map");
+            Assert.IsInstanceOf<MapScreen>(App_.Current);
         }
 
         [UnityTest]
-        public IEnumerator MenuAfterAMoveAsksAndNoStays()
+        public IEnumerator AfterAMoveTheGameAsksAndNoStays()
         {
-            _app.ShowGame(7);
+            yield return OpenLevel(7);
+            var game = Game;
+            MakeAMove();
+            Press("Home");
+            PressIn(PausePopup.Name, "Map");
+            Assert.AreSame(game, App_.Current, "left without asking");
+            PressIn("Confirm", "No");
             yield return null;
-            var s = (GameScreen)_app.Current;
-            TakeOneCard(s);
-            Click(s, "Menu");
-            Assert.AreSame(s, _app.Current, "left without asking");
-            var dialog = s.Root.Find(ConfirmDialog.ObjectName);
-            Assert.IsNotNull(dialog);
-            dialog.Find("Box/No").GetComponent<Button>().onClick.Invoke();
-            yield return null;
-            Assert.AreSame(s, _app.Current);
-            Assert.IsNull(s.Root.Find(ConfirmDialog.ObjectName));
-
-            Click(s, "Menu");
-            s.Root.Find(ConfirmDialog.ObjectName + "/Box/Yes").GetComponent<Button>().onClick.Invoke();
-            Assert.IsInstanceOf<MapScreen>(_app.Current);
+            Assert.AreSame(game, App_.Current);
+            Assert.IsNull(Popup("Confirm"));
+            Press("Home");
+            PressIn(PausePopup.Name, "Map");
+            PressIn("Confirm", "Yes");
+            Assert.IsInstanceOf<MapScreen>(App_.Current);
         }
 
         [UnityTest]
         public IEnumerator RestartAfterAMoveAsksToo()
         {
-            _app.ShowGame(7);
+            yield return OpenLevel(7);
+            var game = Game;
+            MakeAMove();
+            Press("Restart");
+            Assert.AreSame(game, App_.Current);
+            PressIn("Confirm", "Yes");
+            Assert.AreNotSame(game, App_.Current);
+            Assert.IsInstanceOf<GameScreen>(App_.Current);
+        }
+
+        [UnityTest]
+        public IEnumerator ALanguageChangeKeepsTheGameAndSettingsOpen()
+        {
+            yield return OpenLevel(7);
+            MakeAMove();
+            var game = Game;
+            var state = game.State;
+            int cards = state.Board.Count;
+            Press("Home");
+            PressIn(PausePopup.Name, "Settings");
+            PressIn(SettingsPopup.Name, "Language/Open");
+            PressIn(SettingsPopup.LanguageName, "de/Choose");
             yield return null;
-            var s = (GameScreen)_app.Current;
-            TakeOneCard(s);
-            Click(s, "Restart");
-            Assert.AreSame(s, _app.Current);
-            s.Root.Find(ConfirmDialog.ObjectName + "/Box/Yes").GetComponent<Button>().onClick.Invoke();
-            Assert.AreNotSame(s, _app.Current);
-            Assert.IsInstanceOf<GameScreen>(_app.Current);
+            Assert.AreEqual("de", Localization.Current);
+            Assert.AreEqual("de", App_.Settings.Language);
+            Assert.AreSame(game, App_.Current);
+            Assert.AreSame(state, Game.State);
+            Assert.AreEqual(cards, System.Linq.Enumerable.Count(Game.TappableCards()));
+            Assert.IsNull(Popup(SettingsPopup.LanguageName), "the list closes");
+            PressIn(SettingsPopup.Name, "Close");
+            Assert.IsNotNull(Popup(PausePopup.Name), "back in the Pause menu");
+            Localization.Load("en");
         }
     }
 }

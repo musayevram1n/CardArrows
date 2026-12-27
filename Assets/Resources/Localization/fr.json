@@ -229,6 +229,10 @@
       "value": "Jouez sans piocher pour remplir la barre : couleur ×2."
     },
     {
+      "key": "streak.x2",
+      "value": "×2"
+    },
+    {
       "key": "streak.x15",
       "value": "×1,5"
     },
@@ -470,11 +474,11 @@
     },
     {
       "key": "mistake.when.one",
-      "value": "Niveau {0} · {1} coup plus tôt"
+      "value": "{0} · {1} coup plus tôt"
     },
     {
       "key": "mistake.when.other",
-      "value": "Niveau {0} · {1} coups plus tôt"
+      "value": "{0} · {1} coups plus tôt"
     },
     {
       "key": "mistake.took",

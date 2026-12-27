@@ -229,6 +229,10 @@
       "value": "뽑지 않고 가져오면 바가 차요: 같은 무늬 ×2"
     },
     {
+      "key": "streak.x2",
+      "value": "×2"
+    },
+    {
       "key": "streak.x15",
       "value": "×1.5"
     },
@@ -462,7 +466,7 @@
     },
     {
       "key": "mistake.when.other",
-      "value": "레벨 {0} · {1}수 전"
+      "value": "{0} · {1}수 전"
     },
     {
       "key": "mistake.took",

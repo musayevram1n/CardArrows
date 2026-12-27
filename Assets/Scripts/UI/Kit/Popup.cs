@@ -75,6 +75,21 @@ namespace CardArrows.UI
             scroll.movementType = ScrollRect.MovementType.Clamped;
         }
 
+        /// <summary>The 390 x 844 area in the middle of the screen in which the frame stands, for things around the popup.</summary>
+        public RectTransform Area { get { return _screen; } }
+
+        /// <summary>Adds a button of its own row; it has its size already.</summary>
+        public Button Add(Func<Transform, Button> make, float gapBefore)
+        {
+            var row = Content.Box("Row", ContentWidth, 0, gapBefore);
+            var b = make(row);
+            var rt = (RectTransform)b.transform;
+            Kit.Place(row, Side, Content.Y, ContentWidth, rt.sizeDelta.y);
+            Kit.Place(rt, (ContentWidth - rt.sizeDelta.x) / 2, 0, rt.sizeDelta.x, rt.sizeDelta.y);
+            Content.Gap(rt.sizeDelta.y);
+            return b;
+        }
+
         /// <summary>Round button at the upper right corner.</summary>
         public void AddClose(Action onClick)
         {

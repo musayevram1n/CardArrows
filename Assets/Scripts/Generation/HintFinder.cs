@@ -32,6 +32,7 @@ namespace CardArrows.Generation
             first = default(SolutionStep);
             if (state.Status != GameStatus.Playing) return false;
             var g = state.Clone();
+            g.SetSpecials(0, 0);   // ice needs one more tap, but it changes no plan
             int drawsToSkip = state.DrawCount;
             bool haveFirst = false;
             foreach (var s in level.Solution)

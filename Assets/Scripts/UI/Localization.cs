@@ -25,11 +25,30 @@ namespace CardArrows.UI
             Current = lang;
         }
 
+        /// <summary>The language of the phone if the game has it, otherwise English.</summary>
         public static string LanguageFromSystem()
         {
-            // Unity's SystemLanguage has no Azerbaijani entry, so check the OS culture name.
+            // Unity's SystemLanguage has no Azerbaijani entry, so the culture name of the system is asked as well.
             string iso = System.Globalization.CultureInfo.CurrentUICulture.TwoLetterISOLanguageName;
-            return iso == "az" ? "az" : "en";
+            return LanguageOf(Application.systemLanguage, iso);
+        }
+
+        public static string LanguageOf(SystemLanguage system, string iso)
+        {
+            if (iso == "az") return "az";
+            switch (system)
+            {
+                case SystemLanguage.German: return "de";
+                case SystemLanguage.French: return "fr";
+                case SystemLanguage.Spanish: return "es";
+                case SystemLanguage.Portuguese: return "pt-BR";
+                case SystemLanguage.Italian: return "it";
+                case SystemLanguage.Russian: return "ru";
+                case SystemLanguage.Turkish: return "tr";
+                case SystemLanguage.Japanese: return "ja";
+                case SystemLanguage.Korean: return "ko";
+                default: return "en";
+            }
         }
 
         public static string T(string key, params object[] args)

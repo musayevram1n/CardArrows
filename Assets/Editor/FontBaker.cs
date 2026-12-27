@@ -39,7 +39,12 @@ namespace CardArrows.EditorTools
                 var font = Create(Source(Fonts.FileName(kind), ".ttf"), Fonts.FileName(kind), latin, 80, 10);
                 font.fallbackFontAssetTable = fallback;
                 Save(font);
+                Done[Fonts.FileName(kind)] = font;
             }
+            // <b> inside a normal line takes the letters of the bold font
+            var normal = Done[Fonts.FileName(FontKind.Sans)];
+            normal.fontWeightTable[7].regularTypeface = Done[Fonts.FileName(FontKind.SansBold)];
+            EditorUtility.SetDirty(normal);
             SetDefaultFont();
             AssetDatabase.SaveAssets();
             Debug.Log("[CardArrows] Fonts written to " + To);
@@ -51,6 +56,7 @@ namespace CardArrows.EditorTools
             var l = new SortedSet<char>(); var j = new SortedSet<char>(); var k = new SortedSet<char>();
             for (char c = ' '; c < 127; c++) l.Add(c);
             foreach (char c in "×·…–—“”„«»‘’\u00a0\u2009\u202f") l.Add(c);
+            foreach (char c in "\u2660\u2665\u2666\u2663") j.Add(c);   // suits: only the East Asian fonts have them
             foreach (var file in Directory.GetFiles(Texts, "*.json"))
                 foreach (char c in File.ReadAllText(file, Encoding.UTF8))
                 {

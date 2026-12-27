@@ -47,6 +47,15 @@ namespace CardArrows.Meta
             return Math.Max(0, Math.Min(Economy.LevelsPerCity, HighestUnlocked - Cities.FirstLevel(cityIndex)));
         }
 
+        /// <summary>True only the first time it is asked for this thing, for explanations that are shown once.</summary>
+        public bool IsFirstTime(string thing)
+        {
+            if (_save.GetInt("seen." + thing, 0) != 0) return false;
+            _save.SetInt("seen." + thing, 1);
+            _save.Flush();
+            return true;
+        }
+
         public bool IsUnlocked(int level) { return level >= 1 && level <= HighestUnlocked; }
 
         public int Coins { get { return _save.GetInt(KeyCoins, Economy.StartCoins); } }

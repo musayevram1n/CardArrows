@@ -13,15 +13,17 @@ namespace CardArrows.UI
         const int FadeSteps = 16;
         Texture _texture;
         float _fadeFrom, _fadeTo;
+        bool _fitWidth;
 
         public override Texture mainTexture { get { return _texture != null ? _texture : s_WhiteTexture; } }
 
         /// <param name="fadeFrom">Shares of the height from the top; both 0 = no fade.</param>
-        public static CoverPicture Create(RectTransform rt, Sprite sprite, float fadeFrom = 0f, float fadeTo = 0f)
+        /// <param name="fitWidth">Shows the whole width at the lower edge, for a picture that is not high enough but starts below the fade.</param>
+        public static CoverPicture Create(RectTransform rt, Sprite sprite, float fadeFrom = 0f, float fadeTo = 0f, bool fitWidth = false)
         {
             var p = rt.gameObject.AddComponent<CoverPicture>();
             p._texture = sprite.texture;
-            p._fadeFrom = fadeFrom; p._fadeTo = fadeTo;
+            p._fadeFrom = fadeFrom; p._fadeTo = fadeTo; p._fitWidth = fitWidth;
             p.raycastTarget = false;
             p.SetAllDirty();
             return p;
@@ -32,6 +34,7 @@ namespace CardArrows.UI
         {
             var r = rectTransform.rect;
             float box = r.width / Mathf.Max(1f, r.height), pic = (float)mainTexture.width / mainTexture.height;
+            if (_fitWidth && box < pic) return new Rect(0, 0, 1, pic / box);
             float w = box < pic ? box / pic : 1f, h = box < pic ? 1f : pic / box;
             return new Rect((1 - w) / 2, (1 - h) / 2, w, h);
         }

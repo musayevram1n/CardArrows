@@ -3,7 +3,8 @@ namespace CardArrows.Meta
     /// <summary>Player settings (GDD 13). Saved through ISaveService. All switches are on by default.</summary>
     public sealed class Settings
     {
-        public static readonly string[] Languages = { "en", "az" };
+        /// <summary>In the order of the list; every language has a file in Resources/Localization.</summary>
+        public static readonly string[] Languages = { "en", "de", "fr", "es", "pt-BR", "it", "ru", "tr", "ja", "ko", "az" };
 
         readonly ISaveService _save;
         public Settings(ISaveService save)

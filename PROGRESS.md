@@ -32,6 +32,16 @@
 - **CardArrows > Export screen previews**: ekranları maketdəki rəqəmlərlə çəkir, yan-yana müqayisə üçün.
 - Testlər: EditMode 215/215, PlayMode 63/63. Yükləmə, Ev, Xəritə, Albom və Şəhər tamamlandı maketlə yan-yana müqayisə olunub.
 
+### 4-cü bölmə: kartlar və oyun ekranı (hazırdır)
+- Oyun ekranı tam yenidən yazılıb (`Scripts/UI/Game`): başlıq, canlar, seriya zolağı, sikkə, lövhə, alt sıra, mesaj sətri, əl. Ölçülər maketdəki kimidir; kiçik telefon (375×667) üçün ayrıca ölçülər var.
+- Pəncərələr (`Scripts/UI/Popups`): Fasilə, Çıxış sualı, Qələbə, Uduzma, +2 kart, Yeni kömək, Yeni kart növü, Çətinlik lenti, Ayarlar (dil, bərpa, reklam seçimləri ilə birlikdə).
+- **Yeni kartlar:** üzü aşağı (41-ci səviyyədən) və buzlu (101-dən). Saylar GDD 4.3-dədir. İlk dəfə çıxanda qısa izah pəncərəsi açılır (maketdə yoxdur, "Yeni kömək" üslubundadır).
+- **"Səhvimi göstər"** işləyir: axtarış arxa planda gedir, cavab hazır olanda link görünür.
+- İşıqlandırma və əl 1–5-ci səviyyələrdədir. "Az qaldı!" 3 və ya daha az kartdadır.
+- Gizlilik və istifadə şərtləri linkləri `Assets/Resources/Config/links.json` faylındadır. Boş olduqları üçün Ayarlarda görünmürlər.
+- Unity menyusu **CardArrows > Mock**: "Reklam seçimləri" sətrini və mağazanın əlçatmaz olduğu halı sınamaq üçün.
+- Testlər: EditMode 239/239, PlayMode 98/98 (hər ekran iPhone SE, 12 Pro, 15 Pro, Pro Max və iPad ölçüsündə, 4 dildə). 03–11 və 16 ekranları maketlə yan-yana müqayisə olunub.
+
 ## 26 dekabr axşam: UI şəkilləri oyunda
 - `Art/Incoming`-dəki `button_v1`, `plate_v1`, `tray_v1` və 8 ikon **CardArrows > Import art** ilə `Assets/Art/Resources`-a hazırlanır: `ui_button`, `ui_plate`, `ui_tray` (parıltı və artıq piksellər kəsilir, 9-slice kənarları importer qoyur), `icon_*` (192×192 şəffaf kvadrat). `icons_v1.png` (8 ikonun birgə vərəqi) istifadə olunmur, yalnız mənbə kimi saxlanılır.
 - Yeni `SliceScale`: 9-slice şəklin küncləri elementin hündürlüyünə görə miqyaslanır, kiçik düymədə də, böyük paneldə də qızılı çərçivə eyni nisbətdə görünür.

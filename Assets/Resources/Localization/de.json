@@ -170,7 +170,7 @@
     },
     {
       "key": "tutorial.2",
-      "value": "Nimm eine Karte: ein Wert über oder unter der Tischkarte."
+      "value": "Nimm eine Karte: ein Wert höher oder tiefer."
     },
     {
       "key": "tutorial.3",
@@ -227,6 +227,10 @@
     {
       "key": "streak.intro",
       "value": "Ohne Ziehen füllt sich der Balken: gleiche Farbe ×2."
+    },
+    {
+      "key": "streak.x2",
+      "value": "×2"
     },
     {
       "key": "streak.x15",
@@ -470,11 +474,11 @@
     },
     {
       "key": "mistake.when.one",
-      "value": "Level {0} · {1} Zug vorher"
+      "value": "{0} · {1} Zug vorher"
     },
     {
       "key": "mistake.when.other",
-      "value": "Level {0} · {1} Züge vorher"
+      "value": "{0} · {1} Züge vorher"
     },
     {
       "key": "mistake.took",

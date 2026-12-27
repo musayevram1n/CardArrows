@@ -229,6 +229,10 @@
       "value": "引かずに取るとバーが貯まる：同じマーク×2"
     },
     {
+      "key": "streak.x2",
+      "value": "×2"
+    },
+    {
       "key": "streak.x15",
       "value": "×1.5"
     },
@@ -462,7 +466,7 @@
     },
     {
       "key": "mistake.when.other",
-      "value": "レベル {0} · {1}手前"
+      "value": "{0} · {1}手前"
     },
     {
       "key": "mistake.took",

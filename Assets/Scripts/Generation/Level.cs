@@ -80,6 +80,17 @@ namespace CardArrows.Generation
             };
         }
 
+        /// <summary>What the player gets: the same with closed cards and ice (GDD 4.3). They change no plan and no solution,
+        /// so the solver, the bots and the baker use CreateState.</summary>
+        public GameState CreateGame()
+        {
+            var g = CreateState();
+            ulong closed, ice;
+            SpecialCards.Pick(this, out closed, out ice);
+            g.SetSpecials(closed, ice);
+            return g;
+        }
+
         /// <summary>Play state with the stock exactly as dealt (for tests and tools).</summary>
         public GameState CreateRawState() { return new GameState(Board, Top, Stock); }
     }

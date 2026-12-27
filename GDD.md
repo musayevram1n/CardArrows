@@ -68,7 +68,7 @@ Oyunçu lövhədəki karta toxunur:
 - Koloda olmayan 1–2-ci səviyyələrdə qələbə həmişə 3 ulduzdur.
 
 ### 2.7 İşıqlandırma
-- Götürülə bilən kartların incə sarı çərçivəsi **yalnız 1–3-cü səviyyələrdədir** (öyrətmə). 4-cü səviyyədən yoxdur.
+- Götürülə bilən kartların incə sarı çərçivəsi **yalnız 1–5-ci səviyyələrdədir**. 6-cı səviyyədən yoxdur.
 - Ayarlarda bunun açarı yoxdur.
 
 ### 2.8 Seriya və rəng zənciri (11-ci səviyyədən)
@@ -184,6 +184,17 @@ Bu bal ilə səviyyələr çətinlik əyrisinə uyğun düzülür (bax: 4).
 
 Hər yeni növ ilk dəfə çıxanda qısa izahlı ekran göstərilir.
 
+**Sayı (səviyyədə):**
+| Növ | Səviyyə | Neçə kart |
+|---|---|---|
+| Üzü aşağı | 41–60 / 61–200 / 201–300 | 2 / 3 / 4 |
+| Buzlu | 101–200 / 201–300 | 2 / 3 |
+
+- Yerləri paylamadan hesablanır və həmişə eynidir. Yalnız başlanğıcda yolu bağlı olan kart üzü aşağı ola bilər. Bir kart həm üzü aşağı, həm buzlu olmur.
+- Üzü aşağı kartın oxu görünür, rəqəmi və işarəsi yox. Yolu açılan kimi çevrilir.
+- Buzu qırmaq hərəkət sayılmır: can getmir, seriya pozulmur, "Geri al" onu geri qaytarmır.
+- Gündəlik tapmacada xüsusi kart yoxdur.
+
 ### 4.4 Səviyyə tapşırıqları (gələcək, M3)
 Hələ yazılmayıb. Nümunələr: "5 ♥ topla", "6 kartlıq seriya qur", qızıl kartları götür. Tapşırıq səviyyənin sabit hissəsidir.
 
@@ -242,7 +253,7 @@ Nyu-York, İstanbul, Bakı, Roma, Paris, London, Amsterdam, Barselona, Qahirə, 
 
 - **İpucu** gizli şansı (2.9) dəqiq simulyasiya edir: çəkiş xilas edirsə, "Çək" düyməsini göstərir.
 - Göstərilən ipucu hərəkət edilənə qədər aktivdir. Təkrar basmaq pulsuzdur: nə say, nə sikkə çıxılır.
-- **Pulsuz ipucu:** işıqlandırma olan səviyyədə (1–3) cəmi **bir** mümkün hərəkət varsa, ipucu xərclənmir.
+- **Pulsuz ipucu:** işıqlandırma olan səviyyədə (1–5) cəmi **bir** mümkün hərəkət varsa, ipucu xərclənmir.
 - "Qələbə yolu yoxdur" mesajı yalnız açılmış və həqiqətən kömək edən vasitəni təklif edir (Joker, Geri al). Heç biri kömək etmirsə, "Yenidən başla" deyir. Bu mesaj üçün ipucu xərclənmir.
 
 Rəqəmlər ilkindir, test zamanı tənzimlənəcək.
@@ -257,12 +268,18 @@ Rəqəmlər ilkindir, test zamanı tənzimlənəcək.
 | 2-ci | Yalnız 240 sikkə | Eyni |
 | Daha sonra | yoxdur | Səviyyə yenidən başlayır |
 
-- Lövhədə az kart qalıbsa, başlıq "Az qaldı!" olur.
+- Lövhədə **3 və ya daha az** kart qalıbsa, başlıq "Az qaldı!" olur. Canlar bitibsə, pəncərədə kartların yerinə ürəklər görünür. Təklif yoxdursa, başlıq "Hərəkət qalmadı" olur, düymələr "Yenidən oyna" və "Xəritə".
+- Sikkə çatmırsa, sikkə düyməsi göstərilmir.
 - Təklif yalnız həmin 3 kartla (və ya 3 canla) səviyyə həqiqətən udula bilirsə göstərilir. Ümidsiz vəziyyətdə heç nə satılmır.
 
 **b) Eyni səviyyəni 3 dəfə ard-arda uduzanda, növbəti cəhddən əvvəl: "Reklama bax → +2 kartla başla"**
 - İmtina edilsə, növbəti 3 uduzmaya qədər soruşulmur.
-- "Reklamları sil" alana pulsuzdur.
+- "Reklamsız" alana pulsuzdur: ona iki düymə yox, bir qızılı düymə "+2 kartla başla" görünür.
+
+**c) "Səhvimi göstər" (pulsuz, reklamsız, limitsiz)**
+- Səviyyə hərəkət qalmadığı üçün uduzulubsa, uduzma pəncərəsində link çıxır. Oyun tarixçəni sondan geriyə yoxlayır və hələ udula bilən son vəziyyəti tapır: orada edilən hərəkət səhvdir, həllin ilk addımı düzgün hərəkətdir.
+- Ekran yalnız baxmaq üçündür: neçə hərəkət əvvəl olduğu, səhv kart (qırmızı) və düzgün kart (qızılı) göstərilir. "Başa düşdüm" uduzma pəncərəsinə qaytarır, təkliflər dəyişmir.
+- Link yoxdur: canlar bitəndə, 1–3-cü səviyyələrdə, səhv hərəkət Joker olanda və axtarış çox uzun çəkəndə.
 
 ### 6.4 Prinsip
 - Qələbəni birbaşa satmırıq. Hər səviyyə köməksiz də həll oluna bilər.

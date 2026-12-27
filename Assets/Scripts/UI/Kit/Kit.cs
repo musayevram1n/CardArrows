@@ -145,7 +145,7 @@ namespace CardArrows.UI
                     float mid = (low + high) / 2;
                     if (Lines(t, mid, lineHeight) > lines) low = mid; else high = mid;
                 }
-                width = Mathf.Min(w, Mathf.Ceil(high) + 1);
+                width = Mathf.Min(w, high + 0.5f);
             }
             float left = align == TextAlignmentOptions.Center ? x + (w - width) / 2 : x;
             Place(t.rectTransform, left, y, width, lines * lineHeight);
@@ -213,7 +213,7 @@ namespace CardArrows.UI
             img.raycastTarget = true;
             var b = img.gameObject.AddComponent<Button>();
             b.targetGraphic = img;
-            img.gameObject.AddComponent<MinTouchArea>().UseStageUnits();
+            img.gameObject.AddComponent<MinTouchArea>();
             if (onClick != null) b.onClick.AddListener(() => onClick());
             return b;
         }

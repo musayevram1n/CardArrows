@@ -229,6 +229,10 @@
       "value": "Jogue sem comprar e encha a barra: mesmo naipe ×2."
     },
     {
+      "key": "streak.x2",
+      "value": "×2"
+    },
+    {
       "key": "streak.x15",
       "value": "×1,5"
     },
@@ -470,11 +474,11 @@
     },
     {
       "key": "mistake.when.one",
-      "value": "Nível {0} · {1} jogada antes"
+      "value": "{0} · {1} jogada antes"
     },
     {
       "key": "mistake.when.other",
-      "value": "Nível {0} · {1} jogadas antes"
+      "value": "{0} · {1} jogadas antes"
     },
     {
       "key": "mistake.took",

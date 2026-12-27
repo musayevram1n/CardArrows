@@ -15,18 +15,6 @@ namespace CardArrows.Tests
     {
         void Unlock(int upTo) { for (int l = 1; l < upTo; l++) App_.Progress.RecordWin(l, 2); }
 
-        Transform Find(string name)
-        {
-            int slash = name.IndexOf('/');
-            string first = slash < 0 ? name : name.Substring(0, slash);
-            foreach (var t in App_.Stage.Canvas.GetComponentsInChildren<Transform>(true))
-                if (t.name == first) return slash < 0 ? t : t.Find(name.Substring(slash + 1));
-            return null;
-        }
-
-        string TextOf(string name) { return Find(name).GetComponentInChildren<TMP_Text>().text; }
-        void Press(string name) { Find(name).GetComponent<Button>().onClick.Invoke(); }
-
         [UnityTest]
         public IEnumerator FirstStartLoadsAndGoesStraightToLevelOne()
         {
@@ -91,7 +79,7 @@ namespace CardArrows.Tests
             var ways = new Dictionary<string, System.Type>
             {
                 { "Map", typeof(MapScreen) }, { "Album", typeof(AlbumScreen) }, { "Shop", typeof(ShopScreen) }, { "Coins", typeof(ShopScreen) },
-                { "Settings", typeof(SettingsScreen) }, { "LevelCard", typeof(GameScreen) }
+                { "LevelCard", typeof(GameScreen) }
             };
             foreach (var way in ways)
             {

@@ -7,6 +7,7 @@ namespace CardArrows.Core
         Taken,          // card flew to the foundation
         Blocked,        // arrow path blocked: a life is lost
         WrongRank,      // path clear but rank does not match: no life lost
+        IceBroken,      // first tap on an ice card with a clear path: the card stays, the ice is gone
         EmptyCell,      // nothing there
         GameOver        // game already finished
     }
@@ -14,6 +15,15 @@ namespace CardArrows.Core
     public enum GameStatus { Playing, Won, Lost }
 
     public enum LoseReason { None, NoLives, NoMoves }
+
+    public enum MoveKind { Take, Draw, Joker }
+
+    /// <summary>One move of the history. X and Y only for a taken card.</summary>
+    public struct PlayedMove
+    {
+        public MoveKind Kind;
+        public int X, Y;
+    }
 
     /// <summary>Full state of one level in progress. Pure C#, no Unity types.</summary>
     public sealed class GameState
@@ -84,16 +94,60 @@ namespace CardArrows.Core
         public int LastBlockerX { get; private set; }
         public int LastBlockerY { get; private set; }
 
+        // ---------- special cards (GDD 4.3) ----------
+
+        /// <summary>Cells whose card still lies face down: its rank is hidden until its path is clear. Bit y * Cols + x.</summary>
+        public ulong Closed { get; private set; }
+        /// <summary>Cells whose card is still under ice: the first tap breaks it, the second takes the card.</summary>
+        public ulong Ice { get; private set; }
+
+        /// <summary>Sets the special cards of a new game.</summary>
+        public void SetSpecials(ulong closed, ulong ice)
+        {
+            Closed = closed & Board.Mask;
+            Ice = ice & Board.Mask & ~Closed;
+            OpenClearCards();
+        }
+
+        public bool IsClosed(int x, int y) { return (Closed & Bit(x, y)) != 0; }
+        public bool IsIce(int x, int y) { return (Ice & Bit(x, y)) != 0; }
+        ulong Bit(int x, int y) { return 1UL << (y * Board.Cols + x); }
+
+        /// <summary>A card whose path became clear turns over. It stays open: after an Undo the player already knows it.</summary>
+        void OpenClearCards()
+        {
+            if (Closed == 0) return;
+            for (int y = 0; y < Board.Rows; y++)
+                for (int x = 0; x < Board.Cols; x++)
+                    if (IsClosed(x, y) && (!Board.Has(x, y) || IsClear(x, y))) Closed &= ~Bit(x, y);
+        }
+
         // Undo history: state before each successful take, draw or joker.
         struct Snapshot
         {
             public Board Board;
             public FaceCard Top;
             public DeckState Deck;
-            public int TakeX, TakeY;   // -1 when the move was not a take
+            public PlayedMove Move;
         }
         readonly Stack<Snapshot> _history = new Stack<Snapshot>();
         public bool CanUndo { get { return _history.Count > 0 && Status == GameStatus.Playing; } }
+
+        /// <summary>Moves that can be looked at again, also after the end of the level.</summary>
+        public int HistoryCount { get { return _history.Count; } }
+
+        /// <summary>Copy of the position before one of the last moves (1 = the last one), and that move. It can be played on.</summary>
+        public GameState PositionBefore(int movesBack, out PlayedMove move)
+        {
+            var s = _history.ToArray()[movesBack - 1];   // the last move comes first
+            var g = Clone();
+            g.Board = s.Board.Clone();
+            g.Top = s.Top;
+            g._deck = s.Deck;
+            g.UpdateStatus();
+            move = s.Move;
+            return g;
+        }
 
         /// <summary>Tutorial levels: a blocked tap is shown as a mistake but costs no life (so no star is lost).</summary>
         public bool ForgiveBlocked { get; set; }
@@ -126,6 +180,8 @@ namespace CardArrows.Core
             BonusCards = o.BonusCards;
             ForgiveBlocked = o.ForgiveBlocked;
             HasProgress = o.HasProgress;
+            Closed = o.Closed;
+            Ice = o.Ice;
             Board = o.Board.Clone();
             Top = o.Top;
             _stock = o._stock;          // never modified (only replaced), safe to share
@@ -147,6 +203,15 @@ namespace CardArrows.Core
 
         /// <summary>Copy without undo history.</summary>
         public GameState Clone() { return new GameState(this); }
+
+        /// <summary>Copy with all moves, for work on another thread.</summary>
+        public GameState CloneWithHistory()
+        {
+            var g = Clone();
+            var moves = _history.ToArray();
+            for (int i = moves.Length - 1; i >= 0; i--) g._history.Push(moves[i]);   // snapshots are never modified, safe to share
+            return g;
+        }
 
         public bool IsClear(int x, int y)
         {
@@ -183,12 +248,14 @@ namespace CardArrows.Core
                 UpdateStatus();
                 return MoveResult.Blocked;
             }
+            if (IsIce(x, y)) { Ice &= ~Bit(x, y); HasProgress = true; return MoveResult.IceBroken; }
             if (!Top.Accepts(c.Rank)) return MoveResult.WrongRank;
 
-            Push(x, y);
+            Push(MoveKind.Take, x, y);
             HasProgress = true;
             Board.Remove(x, y);
             Top = new FaceCard(c.Rank, c.Suit);
+            OpenClearCards();
             UpdateStatus();
             return MoveResult.Taken;
         }
@@ -197,7 +264,7 @@ namespace CardArrows.Core
         public bool DrawFromStock()
         {
             if (!CanDraw) return false;
-            Push(-1, -1);
+            Push(MoveKind.Draw, -1, -1);
             HasProgress = true;
             Top = FaceCard.FromId(_luck.Draw(ref _deck, Board.Mask, TopRank));
             UpdateStatus();
@@ -208,7 +275,7 @@ namespace CardArrows.Core
         public bool UseJoker()
         {
             if (Status != GameStatus.Playing || Top.IsJoker) return false;
-            Push(-1, -1);
+            Push(MoveKind.Joker, -1, -1);
             HasProgress = true;
             Top = FaceCard.Joker();
             UpdateStatus();
@@ -227,7 +294,7 @@ namespace CardArrows.Core
             Board = s.Board.Clone();
             Top = s.Top;
             _deck = s.Deck;
-            x = s.TakeX; y = s.TakeY;
+            x = s.Move.X; y = s.Move.Y;
             UpdateStatus();
             return true;
         }
@@ -243,9 +310,9 @@ namespace CardArrows.Core
             return g;
         }
 
-        void Push(int takeX, int takeY)
+        void Push(MoveKind kind, int x, int y)
         {
-            _history.Push(new Snapshot { Board = Board.Clone(), Top = Top, Deck = _deck, TakeX = takeX, TakeY = takeY });
+            _history.Push(new Snapshot { Board = Board.Clone(), Top = Top, Deck = _deck, Move = new PlayedMove { Kind = kind, X = x, Y = y } });
         }
 
         void UpdateStatus()

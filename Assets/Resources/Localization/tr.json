@@ -229,6 +229,10 @@
       "value": "Çekmeden al, çubuk dolsun: aynı tür ×2."
     },
     {
+      "key": "streak.x2",
+      "value": "×2"
+    },
+    {
       "key": "streak.x15",
       "value": "×1,5"
     },
@@ -462,7 +466,7 @@
     },
     {
       "key": "mistake.when.other",
-      "value": "Bölüm {0} · {1} hamle önce"
+      "value": "{0} · {1} hamle önce"
     },
     {
       "key": "mistake.took",

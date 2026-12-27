@@ -88,14 +88,9 @@ namespace CardArrows.EditorTools
                 var app = go.AddComponent<App>();
                 app.Init(save, false);
                 app.Clock = () => new DateTime(2026, 12, 26, 12, 0, 0);
-                foreach (var canvas in new[] { app.Canvas, app.Stage.Canvas })
-                {
-                    canvas.renderMode = RenderMode.ScreenSpaceCamera;
-                    canvas.worldCamera = cam;
-                    canvas.planeDistance = 10;
-                }
-                var scaler = app.Canvas.GetComponent<UnityEngine.UI.CanvasScaler>();
-                scaler.enabled = false; scaler.enabled = true;
+                app.Stage.Canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                app.Stage.Canvas.worldCamera = cam;
+                app.Stage.Canvas.planeDistance = 10;
                 app.Stage.Refresh();
                 shot.Before(app);
                 shot.Show(app);
@@ -113,6 +108,7 @@ namespace CardArrows.EditorTools
             finally
             {
                 Stage.SafeAreaOverride = null;
+                WebLinks.Current = null;
                 UnityEngine.Object.DestroyImmediate(go);
                 UnityEngine.Object.DestroyImmediate(camGo);
                 rt.Release();

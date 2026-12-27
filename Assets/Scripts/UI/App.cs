@@ -4,7 +4,6 @@ using CardArrows.Services;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem.UI;
-using UnityEngine.UI;
 
 namespace CardArrows.UI
 {
@@ -19,6 +18,8 @@ namespace CardArrows.UI
         public Daily Daily { get; private set; }
         /// <summary>Tests and, from M3 on, the ad SDK can replace it.</summary>
         public IRewardedAds Ads { get; set; } = new InstantRewardedAds();
+        public IConsentService Consent { get; set; } = new MockConsentService();
+        public IIapService Store { get; set; }
         /// <summary>The time of the phone; previews and tests choose another day.</summary>
         public Func<DateTime> Clock { get; set; } = () => DateTime.Now;
         public DateTime Today { get { return Clock().Date; } }
@@ -43,9 +44,9 @@ namespace CardArrows.UI
             Attempts = new Attempts(save);
             Purchases = new Purchases(save);
             Daily = new Daily(Progress, Boosters);
+            Store = new MockIapService(save);
             Localization.Load(string.IsNullOrEmpty(Settings.Language) ? Localization.LanguageFromSystem() : Settings.Language);
             BuildEventSystem();
-            BuildCanvas();
             Stage = new Stage(transform);
             if (showStartScreen) Show(new LoadingScreen(this, OpenFirstScreen));
         }
@@ -59,13 +60,23 @@ namespace CardArrows.UI
         // ---------- navigation ----------
 
         public void ShowGame(int level) { Show(new GameScreen(this, level)); }
+        /// <summary>The puzzle of a day.</summary>
+        public void ShowDailyGame(DateTime day) { Show(new GameScreen(this, day)); }
         public void ShowHome() { Show(new HomeScreen(this)); }
         public void ShowMap() { Show(new MapScreen(this)); }
         public void ShowAlbum() { Show(new AlbumScreen(this)); }
         public void ShowShop() { Show(new ShopScreen(this)); }
         public void ShowDaily() { Show(new DailyScreen(this)); }
         public void ShowCityCompleted(int city) { Show(new CityCompletedScreen(this, city)); }
-        public void ShowSettings() { Show(new SettingsScreen(this)); }
+
+        /// <summary>Settings is a popup: the screen below it stays, also when the language changes.</summary>
+        public void ShowSettings(Action onClose = null)
+        {
+            _overSettings = () => SettingsPopup.Show(this, () => { _overSettings = null; if (onClose != null) onClose(); });
+            _overSettings();
+        }
+
+        Action _overSettings;   // opens Settings again after a rebuild; null while it is closed
 
         public void OpenTab(Tab tab)
         {
@@ -75,27 +86,32 @@ namespace CardArrows.UI
         public void Show(IScreen screen)
         {
             StopAllCoroutines();
-            Clear();
-            bool old = screen is IOldScreen;
-            Canvas.enabled = old;
-            Stage.Canvas.enabled = !old;
-            if (old) _screenRoot = UiFactory.Rect(_safeRoot, screen.GetType().Name, Vector2.zero, Vector2.one);
-            Current = screen;
-            screen.Build(old ? _screenRoot : Kit.Fill(Stage.Screens, screen.GetType().Name));
-        }
-
-        void Clear()
-        {
-            if (_screenRoot != null) Stage.Remove(_screenRoot.gameObject);
-            _screenRoot = null;
-            Stage.Clear(BackdropLayer);
+            _overSettings = null;
             Stage.Clear(Stage.Backdrops);
             Stage.Clear(Stage.Screens);
             Stage.Clear(Stage.Popups);
+            Current = screen;
+            screen.Build(Kit.Fill(Stage.Screens, screen.GetType().Name));
         }
 
-        /// <summary>Rebuilds the current screen (after a language change).</summary>
-        public void Rebuild() { if (Current != null) Show(Current); }
+        /// <summary>Starts an animation. The preview tool draws only its end: nothing moves outside Play mode.</summary>
+        public Coroutine Play(System.Collections.IEnumerator animation)
+        {
+            return Application.isPlaying ? StartCoroutine(animation) : null;
+        }
+
+        /// <summary>Builds the current screen again (after a change of the language or of the screen size).</summary>
+        public void Rebuild()
+        {
+            var settings = _overSettings;
+            if (Current != null) Show(Current);
+            if (settings == null) return;
+            Stage.Clear(Stage.Popups);
+            _overSettings = settings;
+            settings();
+        }
+
+        void Update() { if (Stage != null) Stage.Refresh(); }   // rotation, Simulator, resize
 
         void OnApplicationPause(bool paused) { if (paused) Progress.Save.Flush(); }
         void OnApplicationQuit() { Progress.Save.Flush(); }
@@ -106,62 +122,6 @@ namespace CardArrows.UI
             var go = new GameObject("EventSystem", typeof(EventSystem));
             var module = go.AddComponent<InputSystemUIInputModule>();
             module.AssignDefaultActions();
-        }
-
-        // ---------- canvas of the screens that are not on the Stage yet (game, settings) ----------
-
-        RectTransform _safeRoot, _screenRoot;
-        /// <summary>Full-screen layer behind the safe area, for the pictures of a screen; emptied when the screen changes.</summary>
-        public RectTransform BackdropLayer { get; private set; }
-        public RectTransform SafeRoot { get { return _safeRoot; } }
-        public Canvas Canvas { get; private set; }
-
-        void BuildCanvas()
-        {
-            var canvasGo = new GameObject("Canvas", typeof(Canvas), typeof(CanvasScaler), typeof(GraphicRaycaster));
-            canvasGo.transform.SetParent(transform, false);
-            Canvas = canvasGo.GetComponent<Canvas>();
-            Canvas.renderMode = RenderMode.ScreenSpaceOverlay;
-            var scaler = canvasGo.GetComponent<CanvasScaler>();
-            scaler.uiScaleMode = CanvasScaler.ScaleMode.ScaleWithScreenSize;
-            scaler.referenceResolution = new Vector2(UiFactory.ReferenceWidth, UiFactory.ReferenceHeight);
-            scaler.matchWidthOrHeight = 0.5f;
-
-            UiFactory.Box(canvasGo.transform, "Felt", Vector2.zero, Vector2.one, Theme.Felt);
-            BackdropLayer = UiFactory.Rect(canvasGo.transform, "Backdrops", Vector2.zero, Vector2.one);
-
-            // Safe-area root (notch, Dynamic Island, home indicator). Every screen and popup lives inside it.
-            _safeRoot = UiFactory.Rect(canvasGo.transform, "SafeArea", Vector2.zero, Vector2.one);
-            ApplySafeArea();
-        }
-
-        /// <summary>
-        /// Normalised safe area (0..1 of the screen) to use instead of Screen.safeArea.
-        /// The screen preview tool sets it to simulate iPhone models; null = use the real device value.
-        /// </summary>
-        public static Rect? SafeAreaOverride { get { return Stage.SafeAreaOverride; } set { Stage.SafeAreaOverride = value; } }
-
-        Rect _appliedSafe;
-
-        void Update()
-        {
-            if (_safeRoot != null && CurrentSafeArea() != _appliedSafe) ApplySafeArea();   // rotation, Simulator, resize
-            if (Stage != null) Stage.Refresh();
-        }
-
-        static Rect CurrentSafeArea()
-        {
-            if (SafeAreaOverride.HasValue) return SafeAreaOverride.Value;
-            var sa = Screen.safeArea;
-            if (Screen.width <= 0 || Screen.height <= 0) return new Rect(0, 0, 1, 1);
-            return new Rect(sa.xMin / Screen.width, sa.yMin / Screen.height, sa.width / Screen.width, sa.height / Screen.height);
-        }
-
-        public void ApplySafeArea()
-        {
-            _appliedSafe = CurrentSafeArea();
-            _safeRoot.anchorMin = _appliedSafe.min;
-            _safeRoot.anchorMax = _appliedSafe.max;
         }
     }
 }
