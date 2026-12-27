@@ -3,8 +3,8 @@ using UnityEngine;
 
 namespace CardArrows.UI
 {
-    /// <summary>The five faces of the interface. Serif is for titles, Sans for everything else.</summary>
-    public enum FontKind { Sans, SansSemi, SansBold, Serif, SerifItalic }
+    /// <summary>The faces of the interface. Serif is for titles, Sans for everything else.</summary>
+    public enum FontKind { Sans, SansSemi, SansBold, Serif, SerifSemi, SerifItalic }
 
     /// <summary>
     /// TextMeshPro fonts baked by the editor (menu CardArrows > Bake fonts) from Noto Sans / Noto Serif: only the letters the game uses.
@@ -23,6 +23,7 @@ namespace CardArrows.UI
                 case FontKind.SansSemi: return "NotoSans-SemiBold";
                 case FontKind.SansBold: return "NotoSans-ExtraBold";
                 case FontKind.Serif: return "NotoSerif-ExtraBold";
+                case FontKind.SerifSemi: return "NotoSerif-SemiBold";
                 case FontKind.SerifItalic: return "NotoSerif-ExtraBoldItalic";
                 default: return "NotoSans-Regular";
             }

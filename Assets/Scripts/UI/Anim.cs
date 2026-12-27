@@ -19,6 +19,20 @@ namespace CardArrows.UI
             if (rt != null) rt.anchoredPosition = Vector2.zero;
         }
 
+        /// <summary>Shakes an element that does not stand at the origin of its parent.</summary>
+        public static IEnumerator Wiggle(RectTransform rt)
+        {
+            const float duration = 0.3f;
+            Vector2 home = rt.anchoredPosition;
+            for (float t = 0; t < duration; t += Time.unscaledDeltaTime)
+            {
+                if (rt == null) yield break;
+                rt.anchoredPosition = home + new Vector2(Mathf.Sin(t * 70f) * 5f * (1f - t / duration), 0);
+                yield return null;
+            }
+            if (rt != null) rt.anchoredPosition = home;
+        }
+
         public static IEnumerator FlashRed(CardView v)
         {
             v.Background.color = Theme.CardBlocked;

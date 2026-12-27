@@ -1,0 +1,836 @@
+{
+  "entries": [
+    {
+      "key": "app.title",
+      "value": "Card Arrows"
+    },
+    {
+      "key": "app.kind",
+      "value": "SOLITAIRE · PUZZLE"
+    },
+    {
+      "key": "loading.begins",
+      "value": "旅の始まり · {0}"
+    },
+    {
+      "key": "loading.continues",
+      "value": "旅は続く · {0}"
+    },
+    {
+      "key": "city.newyork",
+      "value": "ニューヨーク"
+    },
+    {
+      "key": "city.istanbul",
+      "value": "イスタンブール"
+    },
+    {
+      "key": "city.baku",
+      "value": "バクー"
+    },
+    {
+      "key": "city.rome",
+      "value": "ローマ"
+    },
+    {
+      "key": "city.paris",
+      "value": "パリ"
+    },
+    {
+      "key": "city.london",
+      "value": "ロンドン"
+    },
+    {
+      "key": "city.amsterdam",
+      "value": "アムステルダム"
+    },
+    {
+      "key": "city.barcelona",
+      "value": "バルセロナ"
+    },
+    {
+      "key": "city.cairo",
+      "value": "カイロ"
+    },
+    {
+      "key": "city.dubai",
+      "value": "ドバイ"
+    },
+    {
+      "key": "city.mumbai",
+      "value": "ムンバイ"
+    },
+    {
+      "key": "city.bangkok",
+      "value": "バンコク"
+    },
+    {
+      "key": "city.tokyo",
+      "value": "東京"
+    },
+    {
+      "key": "city.sydney",
+      "value": "シドニー"
+    },
+    {
+      "key": "city.rio",
+      "value": "リオデジャネイロ"
+    },
+    {
+      "key": "city.count",
+      "value": "都市 {0} / {1}"
+    },
+    {
+      "key": "city.count_caps",
+      "value": "都市 {0} / {1}"
+    },
+    {
+      "key": "city.completed",
+      "value": "{0}制覇！"
+    },
+    {
+      "key": "city.bonus",
+      "value": "都市ボーナス"
+    },
+    {
+      "key": "city.stars",
+      "value": "獲得した星"
+    },
+    {
+      "key": "city.next",
+      "value": "次の都市"
+    },
+    {
+      "key": "city.soon",
+      "value": "新しい都市は近日公開"
+    },
+    {
+      "key": "city.go_on",
+      "value": "旅を続ける"
+    },
+    {
+      "key": "home.daily",
+      "value": "デイリー"
+    },
+    {
+      "key": "home.map",
+      "value": "マップ"
+    },
+    {
+      "key": "home.levels",
+      "value": "{0} / {1} レベル"
+    },
+    {
+      "key": "home.level",
+      "value": "レベル"
+    },
+    {
+      "key": "ui.play",
+      "value": "プレイ"
+    },
+    {
+      "key": "map.play",
+      "value": "プレイ · {0}"
+    },
+    {
+      "key": "tab.shop",
+      "value": "ショップ"
+    },
+    {
+      "key": "tab.home",
+      "value": "ホーム"
+    },
+    {
+      "key": "tab.album",
+      "value": "アルバム"
+    },
+    {
+      "key": "tag.hard",
+      "value": "難しい"
+    },
+    {
+      "key": "tag.extreme",
+      "value": "超難関"
+    },
+    {
+      "key": "ui.level",
+      "value": "レベル {0}"
+    },
+    {
+      "key": "ui.level_caps",
+      "value": "レベル {0}"
+    },
+    {
+      "key": "ui.level_city",
+      "value": "レベル {0} · {1}"
+    },
+    {
+      "key": "tutorial.1",
+      "value": "矢印の先が空いていれば取れます。"
+    },
+    {
+      "key": "tutorial.2",
+      "value": "場札より1つ大きいか小さい数字を取ろう。"
+    },
+    {
+      "key": "tutorial.3",
+      "value": "手がないときは山札から引こう。"
+    },
+    {
+      "key": "msg.hint",
+      "value": "道が空いていて、数字が1つ違うカードを取ろう。"
+    },
+    {
+      "key": "msg.blocked",
+      "value": "道がふさがっています。ライフ-1"
+    },
+    {
+      "key": "msg.blocked_tutorial",
+      "value": "赤いカードが道をふさいでいます。先に取ろう。"
+    },
+    {
+      "key": "msg.wrong_rank",
+      "value": "{0} は {1} と続いていません。"
+    },
+    {
+      "key": "msg.no_coins",
+      "value": "コインが足りません（{0}必要）。"
+    },
+    {
+      "key": "msg.nothing_to_undo",
+      "value": "戻せる手がありません。"
+    },
+    {
+      "key": "msg.joker",
+      "value": "ジョーカーはどのカードにも合います。"
+    },
+    {
+      "key": "msg.no_winning_move_restart",
+      "value": "ここからは勝てません。やり直そう。"
+    },
+    {
+      "key": "msg.no_winning_move_joker",
+      "value": "ここからは勝てません。ジョーカーが使えます。"
+    },
+    {
+      "key": "msg.no_winning_move_undo",
+      "value": "ここからは勝てません。「戻す」が使えます。"
+    },
+    {
+      "key": "msg.no_winning_move_both",
+      "value": "ここからは勝てません。ジョーカーか「戻す」を。"
+    },
+    {
+      "key": "msg.opens_at",
+      "value": "レベル{0}で解放されます。"
+    },
+    {
+      "key": "streak.intro",
+      "value": "引かずに取るとバーが貯まる：同じマーク×2"
+    },
+    {
+      "key": "streak.x15",
+      "value": "×1.5"
+    },
+    {
+      "key": "streak.coins",
+      "value": "連続！ +{0}コイン"
+    },
+    {
+      "key": "streak.joker",
+      "value": "連続！ ジョーカー1個"
+    },
+    {
+      "key": "pause.title",
+      "value": "一時停止"
+    },
+    {
+      "key": "ui.continue",
+      "value": "続ける"
+    },
+    {
+      "key": "ui.restart",
+      "value": "やり直す"
+    },
+    {
+      "key": "ui.settings",
+      "value": "設定"
+    },
+    {
+      "key": "ui.to_map",
+      "value": "マップに戻る"
+    },
+    {
+      "key": "win.title",
+      "value": "クリア！"
+    },
+    {
+      "key": "win.stock_left",
+      "value": "山札の残り: {0}"
+    },
+    {
+      "key": "win.three_stars.other",
+      "value": "3つ星には{0}枚必要でした"
+    },
+    {
+      "key": "win.factor_hard",
+      "value": "難しいレベル: コイン ×{0}"
+    },
+    {
+      "key": "win.factor_extreme",
+      "value": "超難関レベル: コイン ×{0}"
+    },
+    {
+      "key": "win.double",
+      "value": "2倍もらう"
+    },
+    {
+      "key": "ui.next",
+      "value": "次へ"
+    },
+    {
+      "key": "lose.almost",
+      "value": "あと少し！"
+    },
+    {
+      "key": "lose.moves",
+      "value": "手詰まりです"
+    },
+    {
+      "key": "lose.lives",
+      "value": "ライフ切れ"
+    },
+    {
+      "key": "lose.cards_left.other",
+      "value": "場に残り{0}枚"
+    },
+    {
+      "key": "offer.more_cards",
+      "value": "+{0}枚で続ける"
+    },
+    {
+      "key": "offer.more_lives",
+      "value": "ライフ+{0}で続ける"
+    },
+    {
+      "key": "offer.cards_win",
+      "value": "このカードでクリアできます"
+    },
+    {
+      "key": "offer.lives_win",
+      "value": "まだクリアできます"
+    },
+    {
+      "key": "ui.no",
+      "value": "いいえ"
+    },
+    {
+      "key": "ui.watch_ad",
+      "value": "広告を見る"
+    },
+    {
+      "key": "offer.pay",
+      "value": "{0}で続ける"
+    },
+    {
+      "key": "mistake.link",
+      "value": "ミスを見る"
+    },
+    {
+      "key": "ui.play_again",
+      "value": "もう一度"
+    },
+    {
+      "key": "leave.title",
+      "value": "終了"
+    },
+    {
+      "key": "leave.question",
+      "value": "レベルを終了しますか？"
+    },
+    {
+      "key": "leave.info",
+      "value": "進行状況は失われます。"
+    },
+    {
+      "key": "leave.yes",
+      "value": "終了する"
+    },
+    {
+      "key": "leave.no",
+      "value": "続ける"
+    },
+    {
+      "key": "restart.question",
+      "value": "レベルをやり直しますか？"
+    },
+    {
+      "key": "restart.yes",
+      "value": "やり直す"
+    },
+    {
+      "key": "restart.no",
+      "value": "続ける"
+    },
+    {
+      "key": "start.title",
+      "value": "カード{0}枚追加でスタート"
+    },
+    {
+      "key": "start.info",
+      "value": "このレベルは手ごわいです。\n1回だけのお助け: 盤面は同じです。"
+    },
+    {
+      "key": "start.free_note",
+      "value": "「広告なし」購入者は無料です。"
+    },
+    {
+      "key": "start.free",
+      "value": "+{0}枚でスタート"
+    },
+    {
+      "key": "booster.hint",
+      "value": "ヒント"
+    },
+    {
+      "key": "booster.joker",
+      "value": "ジョーカー"
+    },
+    {
+      "key": "booster.undo",
+      "value": "戻す"
+    },
+    {
+      "key": "helper.title",
+      "value": "新アイテム解放"
+    },
+    {
+      "key": "helper.hint",
+      "value": "ヒントは勝つための次の一手を教えます。"
+    },
+    {
+      "key": "helper.joker",
+      "value": "ジョーカーはどの数字にも合います。道が開いているカードを取りましょう。"
+    },
+    {
+      "key": "helper.undo",
+      "value": "「戻す」は最後の一手を取り消します。失ったライフは戻りません。"
+    },
+    {
+      "key": "helper.gift_hint",
+      "value": "プレゼント: ヒント{0}個"
+    },
+    {
+      "key": "helper.gift_joker",
+      "value": "プレゼント: ジョーカー{0}個"
+    },
+    {
+      "key": "helper.gift_undo",
+      "value": "プレゼント: 「戻す」{0}回"
+    },
+    {
+      "key": "ui.try",
+      "value": "使ってみる"
+    },
+    {
+      "key": "kind.title",
+      "value": "新しいカード"
+    },
+    {
+      "key": "kind.closed",
+      "value": "伏せカード"
+    },
+    {
+      "key": "kind.closed_info",
+      "value": "見えるのは矢印だけ。道が空くと表になります。"
+    },
+    {
+      "key": "kind.ice",
+      "value": "氷のカード"
+    },
+    {
+      "key": "kind.ice_info",
+      "value": "1回目のタップで氷が割れ、2回目で取れます。道が空いている必要があります。"
+    },
+    {
+      "key": "ui.got_it",
+      "value": "わかった"
+    },
+    {
+      "key": "mistake.title",
+      "value": "リプレイ"
+    },
+    {
+      "key": "mistake.when.other",
+      "value": "レベル {0} · {1}手前"
+    },
+    {
+      "key": "mistake.took",
+      "value": "取った"
+    },
+    {
+      "key": "mistake.right",
+      "value": "正解"
+    },
+    {
+      "key": "mistake.drew",
+      "value": "引いた"
+    },
+    {
+      "key": "mistake.draw",
+      "value": "引く"
+    },
+    {
+      "key": "mistake.lost_here",
+      "value": "ここで勝てなくなりました"
+    },
+    {
+      "key": "mistake.table",
+      "value": "場札"
+    },
+    {
+      "key": "mistake.take_take",
+      "value": "{1}ではなく{0}を取っていれば、まだ勝てました。"
+    },
+    {
+      "key": "mistake.take_draw",
+      "value": "引かずに{0}を取っていれば、まだ勝てました。"
+    },
+    {
+      "key": "mistake.draw_take",
+      "value": "{0}を取らずに引いていれば、まだ勝てました。"
+    },
+    {
+      "key": "ui.coins_title",
+      "value": "コイン"
+    },
+    {
+      "key": "track.title",
+      "value": "無料で遊ぶために"
+    },
+    {
+      "key": "track.text",
+      "value": "このゲームは広告により無料です。許可すると、あなたに合った広告が表示されます。許可しなくてもゲームは同じように遊べます。"
+    },
+    {
+      "key": "track.same",
+      "value": "広告の数は変わりません"
+    },
+    {
+      "key": "track.change",
+      "value": "iPhoneの設定で変更できます"
+    },
+    {
+      "key": "track.next",
+      "value": "次にAppleの確認画面が表示されます。"
+    },
+    {
+      "key": "daily.title",
+      "value": "今日のパズル"
+    },
+    {
+      "key": "daily.streak.other",
+      "value": "{0}日連続"
+    },
+    {
+      "key": "daily.same",
+      "value": "毎日みんな同じパズル"
+    },
+    {
+      "key": "daily.today",
+      "value": "今日の報酬: {0}コイン"
+    },
+    {
+      "key": "daily.next_coins",
+      "value": "{0}日連続: +{1}コイン"
+    },
+    {
+      "key": "daily.next_helper",
+      "value": "{0}日連続: +{1}コインとアイテム"
+    },
+    {
+      "key": "daily.play",
+      "value": "今日のパズル · {0}"
+    },
+    {
+      "key": "daily.play_old",
+      "value": "パズル · {0}"
+    },
+    {
+      "key": "daily.done",
+      "value": "クリア済み · {0}"
+    },
+    {
+      "key": "daily.name",
+      "value": "パズル · {0}"
+    },
+    {
+      "key": "month.1",
+      "value": "1月"
+    },
+    {
+      "key": "month.2",
+      "value": "2月"
+    },
+    {
+      "key": "month.3",
+      "value": "3月"
+    },
+    {
+      "key": "month.4",
+      "value": "4月"
+    },
+    {
+      "key": "month.5",
+      "value": "5月"
+    },
+    {
+      "key": "month.6",
+      "value": "6月"
+    },
+    {
+      "key": "month.7",
+      "value": "7月"
+    },
+    {
+      "key": "month.8",
+      "value": "8月"
+    },
+    {
+      "key": "month.9",
+      "value": "9月"
+    },
+    {
+      "key": "month.10",
+      "value": "10月"
+    },
+    {
+      "key": "month.11",
+      "value": "11月"
+    },
+    {
+      "key": "month.12",
+      "value": "12月"
+    },
+    {
+      "key": "month.year",
+      "value": "{1}年{0}"
+    },
+    {
+      "key": "day.1",
+      "value": "月"
+    },
+    {
+      "key": "day.2",
+      "value": "火"
+    },
+    {
+      "key": "day.3",
+      "value": "水"
+    },
+    {
+      "key": "day.4",
+      "value": "木"
+    },
+    {
+      "key": "day.5",
+      "value": "金"
+    },
+    {
+      "key": "day.6",
+      "value": "土"
+    },
+    {
+      "key": "day.7",
+      "value": "日"
+    },
+    {
+      "key": "album.title",
+      "value": "旅のアルバム"
+    },
+    {
+      "key": "album.count",
+      "value": "{0} / {1} 枚 · 都市ごとに1枚"
+    },
+    {
+      "key": "shop.no_ads",
+      "value": "広告なし"
+    },
+    {
+      "key": "shop.no_ads_info",
+      "value": "レベル間の広告なし。\n「+2枚」も無料。"
+    },
+    {
+      "key": "shop.starter",
+      "value": "スターターパック"
+    },
+    {
+      "key": "shop.coins",
+      "value": "{0}コイン"
+    },
+    {
+      "key": "shop.helpers",
+      "value": "ヒント{0} · ジョーカー{1}"
+    },
+    {
+      "key": "shop.once",
+      "value": "1回限り"
+    },
+    {
+      "key": "shop.coins_title",
+      "value": "コイン"
+    },
+    {
+      "key": "shop.popular",
+      "value": "人気"
+    },
+    {
+      "key": "shop.best",
+      "value": "お得"
+    },
+    {
+      "key": "shop.owned",
+      "value": "購入済み"
+    },
+    {
+      "key": "starter.forever",
+      "value": "ずっと"
+    },
+    {
+      "key": "starter.coins",
+      "value": "コイン"
+    },
+    {
+      "key": "starter.hints",
+      "value": "ヒント"
+    },
+    {
+      "key": "starter.jokers",
+      "value": "ジョーカー"
+    },
+    {
+      "key": "starter.info",
+      "value": "1人1回限り。\n後でショップでも購入できます。"
+    },
+    {
+      "key": "settings.music",
+      "value": "音楽"
+    },
+    {
+      "key": "settings.sound",
+      "value": "効果音"
+    },
+    {
+      "key": "settings.vibration",
+      "value": "振動"
+    },
+    {
+      "key": "settings.language",
+      "value": "言語"
+    },
+    {
+      "key": "settings.restore",
+      "value": "購入を復元"
+    },
+    {
+      "key": "settings.privacy",
+      "value": "プライバシー"
+    },
+    {
+      "key": "settings.terms",
+      "value": "利用規約"
+    },
+    {
+      "key": "settings.version",
+      "value": "バージョン {0}"
+    },
+    {
+      "key": "settings.ads",
+      "value": "広告の設定"
+    },
+    {
+      "key": "lang.en",
+      "value": "English"
+    },
+    {
+      "key": "lang.de",
+      "value": "Deutsch"
+    },
+    {
+      "key": "lang.fr",
+      "value": "Français"
+    },
+    {
+      "key": "lang.es",
+      "value": "Español"
+    },
+    {
+      "key": "lang.pt-BR",
+      "value": "Português (BR)"
+    },
+    {
+      "key": "lang.it",
+      "value": "Italiano"
+    },
+    {
+      "key": "lang.ru",
+      "value": "Русский"
+    },
+    {
+      "key": "lang.tr",
+      "value": "Türkçe"
+    },
+    {
+      "key": "lang.ja",
+      "value": "日本語"
+    },
+    {
+      "key": "lang.ko",
+      "value": "한국어"
+    },
+    {
+      "key": "lang.az",
+      "value": "Azərbaycan"
+    },
+    {
+      "key": "restore.title",
+      "value": "購入の復元"
+    },
+    {
+      "key": "restore.ok",
+      "value": "復元しました"
+    },
+    {
+      "key": "restore.ok_info",
+      "value": "「広告なし」が再び有効です。"
+    },
+    {
+      "key": "ui.ok",
+      "value": "OK"
+    },
+    {
+      "key": "restore.none",
+      "value": "購入が見つかりません"
+    },
+    {
+      "key": "restore.none_info",
+      "value": "このAppleアカウントに\n復元できる購入はありません。"
+    },
+    {
+      "key": "restore.offline",
+      "value": "接続できません"
+    },
+    {
+      "key": "restore.offline_info",
+      "value": "ネット接続を確認してください。"
+    },
+    {
+      "key": "ui.close",
+      "value": "閉じる"
+    },
+    {
+      "key": "ui.try_again",
+      "value": "再試行"
+    }
+  ]
+}

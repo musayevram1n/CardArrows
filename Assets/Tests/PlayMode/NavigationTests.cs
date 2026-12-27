@@ -46,7 +46,7 @@ namespace CardArrows.Tests
             _app.ShowGame(7);
             yield return null;
             Click((GameScreen)_app.Current, "Menu");
-            Assert.IsInstanceOf<HomeScreen>(_app.Current);
+            Assert.IsInstanceOf<MapScreen>(_app.Current);
         }
 
         [UnityTest]
@@ -67,7 +67,7 @@ namespace CardArrows.Tests
 
             Click(s, "Menu");
             s.Root.Find(ConfirmDialog.ObjectName + "/Box/Yes").GetComponent<Button>().onClick.Invoke();
-            Assert.IsInstanceOf<HomeScreen>(_app.Current);
+            Assert.IsInstanceOf<MapScreen>(_app.Current);
         }
 
         [UnityTest]

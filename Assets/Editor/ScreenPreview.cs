@@ -1,8 +1,9 @@
-// Dev tool: renders the main screens to PNG files in Logs/ScreenPreview without entering Play mode,
-// at iPhone SE (750x1334, no notch), iPhone 12 Pro (1170x2532), iPhone 15 Pro (1179x2556) and 15 Pro Max (1290x2796) sizes, with their safe areas.
-// Uses an in-memory save, so the real progress in PlayerPrefs is not touched.
+// Dev tool: renders every screen of docs/mockups to PNG files in Logs/ScreenPreview without entering Play mode, with the same
+// numbers as in the mockups, so that both can be laid side by side. Uses an in-memory save: the real progress is not touched.
+// Batch mode: -executeMethod CardArrows.EditorTools.ScreenPreview.Export -shots 02a,14 -devices 390,se -langs az,de
 #if UNITY_EDITOR
 using System;
+using System.Collections.Generic;
 using System.IO;
 using CardArrows.Meta;
 using CardArrows.UI;
@@ -13,21 +14,37 @@ namespace CardArrows.EditorTools
 {
     public static class ScreenPreview
     {
+        /// <summary>Size in points, picture scale, safe area.</summary>
         struct Device
         {
-            public string Name; public int W, H; public Rect Safe;   // Safe: normalised safe area
-            public Device(string name, int w, int h, int topPx, int bottomPx)
-            {
-                Name = name; W = w; H = h;
-                Safe = new Rect(0, (float)bottomPx / h, 1, (float)(h - topPx - bottomPx) / h);
-            }
+            public int W, H, Scale; public float Top, Bottom;
+            public Device(int w, int h, int scale, float top, float bottom) { W = w; H = h; Scale = scale; Top = top; Bottom = bottom; }
         }
 
-        // iPhone 12 Pro: 47 pt status bar / notch, 34 pt home indicator, 3x scale.
-        static readonly Device[] Devices = { new Device("se", 750, 1334, 0, 0), new Device("12pro", 1170, 2532, 141, 102),
-            new Device("15pro", 1179, 2556, 177, 102),   // 15 Pro: Dynamic Island, 59 pt at the top
-            new Device("15promax", 1290, 2796, 177, 102) };
-        static int W, H;
+        static readonly Dictionary<string, Device> Devices = new Dictionary<string, Device>
+        {
+            { "390", new Device(390, 844, 2, 47, 34) },     // the size of the mockups: iPhone 12 to 14
+            { "se", new Device(375, 667, 2, 20, 0) },       // iPhone SE
+            { "375", new Device(375, 812, 2, 44, 34) },     // iPhone 11 Pro, 13 mini
+            { "430", new Device(430, 932, 2, 59, 34) },     // iPhone 15 Pro Max
+            { "ipad", new Device(820, 1180, 1, 24, 20) },
+        };
+
+        /// <summary>One picture: the state of the player and what to open.</summary>
+        public sealed class Shot
+        {
+            public int Level = 15, Coins = 1268;
+            public string Device = "390";
+            public Action<App> Before = app => { };
+            public Action<App> Show;
+        }
+
+        static string Argument(string name, string otherwise)
+        {
+            var args = Environment.GetCommandLineArgs();
+            int i = Array.IndexOf(args, name);
+            return i >= 0 && i + 1 < args.Length ? args[i + 1] : otherwise;
+        }
 
         [MenuItem("CardArrows/Export screen previews")]
         public static void Export()
@@ -35,95 +52,67 @@ namespace CardArrows.EditorTools
             string dir = Path.Combine(Directory.GetCurrentDirectory(), "Logs", "ScreenPreview");
             Directory.CreateDirectory(dir);
             foreach (var file in Directory.GetFiles(dir, "*.png")) File.Delete(file);
-            try
-            {
-                foreach (var d in Devices)
+            string wanted = Argument("-shots", ""), devices = Argument("-devices", "");
+            var list = new List<string>(wanted.Split(','));
+            foreach (string lang in Argument("-langs", "az").Split(','))
+                foreach (var kv in PreviewShots.All)
                 {
-                    W = d.W; H = d.H;
-                    App.SafeAreaOverride = d.Safe;
-                    foreach (var lang in new[] { "en", "az" })
-                    {
-                        string p = d.Name + "_";
-                        string s = "_" + lang;
-                        Render(dir, p + "home" + s, lang, 12, app => app.ShowHome());
-                        Render(dir, p + "levels" + s, lang, 12, app => app.Show(new LevelSelectScreen(app, 0)));
-                        Render(dir, p + "settings" + s, lang, 12, app => app.ShowSettings());
-                        Render(dir, p + "game1" + s, lang, 1, app => app.ShowGame(1));
-                        Render(dir, p + "game20" + s, lang, 20, app => app.ShowGame(20));
-                        Render(dir, p + "game300" + s, lang, 300, app => app.ShowGame(300));
-                        if (ExtraScreens != null)
-                            foreach (var kv in ExtraScreens) Render(dir, p + kv.Key + s, lang, 30, kv.Value);
-                    }
+                    if (wanted.Length > 0 && !list.Contains(kv.Key)) continue;
+                    foreach (string device in (devices.Length > 0 ? devices : kv.Value.Device).Split(','))
+                        try { Render(Path.Combine(dir, kv.Key + "_" + device + "_" + lang + ".png"), Devices[device], lang, kv.Value); }
+                        catch (Exception e) { Debug.LogError("[CardArrows] Preview " + kv.Key + " failed: " + e); }
                 }
-            }
-            finally { App.SafeAreaOverride = null; }
             Debug.Log("[CardArrows] Screen previews written to " + dir);
         }
 
-        /// <summary>Only the game screen: iPhone SE, 12 Pro and 15 Pro Max with every board size (layout_[device]_[board].png).</summary>
-        [MenuItem("CardArrows/Export layout previews")]
-        public static void ExportLayouts()
-        {
-            string dir = Path.Combine(Directory.GetCurrentDirectory(), "Logs", "ScreenPreview");
-            Directory.CreateDirectory(dir);
-            var levels = new System.Collections.Generic.Dictionary<string, int> { { "4x5", 3 }, { "5x6", 19 }, { "6x7", 299 } };
-            try
-            {
-                foreach (var d in Devices)
-                {
-                    if (d.Name == "15pro") continue;
-                    W = d.W; H = d.H;
-                    App.SafeAreaOverride = d.Safe;
-                    foreach (var kv in levels) Render(dir, "layout_" + d.Name + "_" + kv.Key, "az", kv.Value, app => app.ShowGame(kv.Value));
-                }
-            }
-            finally { App.SafeAreaOverride = null; }
-            Debug.Log("[CardArrows] Layout previews written to " + dir);
-        }
-
-        /// <summary>More screens to render (name, unlocked level, action), e.g. popups; filled by PopupPreviews.</summary>
-        public static System.Collections.Generic.Dictionary<string, Action<App>> ExtraScreens;
-
-        static void Render(string dir, string name, string lang, int unlockedUpTo, Action<App> show)
+        static void Render(string file, Device d, string lang, Shot shot)
         {
             var save = new MemorySaveService();
             var progress = new CardArrows.Meta.Progress(save);
-            for (int l = 1; l < unlockedUpTo; l++) progress.RecordWin(l, 1 + l % 3);
+            for (int l = 1; l < shot.Level; l++) progress.RecordWin(l, PreviewShots.StarsOf(l));
+            progress.TrySpend(progress.Coins);
+            progress.AddCoins(shot.Coins);
             new CardArrows.Meta.Settings(save).Language = lang;
 
             var go = new GameObject("PreviewApp");
             var camGo = new GameObject("PreviewCamera");
-            var rt = new RenderTexture(W, H, 24);
+            var rt = new RenderTexture(d.W * d.Scale, d.H * d.Scale, 24);
             try
             {
-                var app = go.AddComponent<App>();
-                app.Init(save, false);
-                Localization.Load(lang);
-                show(app);
-
+                Stage.SafeAreaOverride = Rect.MinMaxRect(0, d.Bottom / d.H, 1, 1 - d.Top / d.H);
                 var cam = camGo.AddComponent<Camera>();
                 cam.clearFlags = CameraClearFlags.SolidColor;
                 cam.backgroundColor = Color.black;
                 cam.orthographic = true;
                 cam.targetTexture = rt;
-                app.Canvas.renderMode = RenderMode.ScreenSpaceCamera;
-                app.Canvas.worldCamera = cam;
-                app.Canvas.planeDistance = 10;
+                var app = go.AddComponent<App>();
+                app.Init(save, false);
+                app.Clock = () => new DateTime(2026, 12, 26, 12, 0, 0);
+                foreach (var canvas in new[] { app.Canvas, app.Stage.Canvas })
+                {
+                    canvas.renderMode = RenderMode.ScreenSpaceCamera;
+                    canvas.worldCamera = cam;
+                    canvas.planeDistance = 10;
+                }
                 var scaler = app.Canvas.GetComponent<UnityEngine.UI.CanvasScaler>();
                 scaler.enabled = false; scaler.enabled = true;
+                app.Stage.Refresh();
+                shot.Before(app);
+                shot.Show(app);
                 Canvas.ForceUpdateCanvases();
                 cam.Render();
 
                 RenderTexture.active = rt;
-                var tex = new Texture2D(W, H, TextureFormat.RGB24, false);
-                tex.ReadPixels(new Rect(0, 0, W, H), 0, 0);
+                var tex = new Texture2D(rt.width, rt.height, TextureFormat.RGB24, false);
+                tex.ReadPixels(new Rect(0, 0, rt.width, rt.height), 0, 0);
                 tex.Apply();
                 RenderTexture.active = null;
-                File.WriteAllBytes(Path.Combine(dir, name + ".png"), tex.EncodeToPNG());
+                File.WriteAllBytes(file, tex.EncodeToPNG());
                 UnityEngine.Object.DestroyImmediate(tex);
             }
             finally
             {
+                Stage.SafeAreaOverride = null;
                 UnityEngine.Object.DestroyImmediate(go);
                 UnityEngine.Object.DestroyImmediate(camGo);
                 rt.Release();

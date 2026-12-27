@@ -25,17 +25,18 @@ namespace CardArrows.EditorTools
         public static void Bake()
         {
             Directory.CreateDirectory(To);
+            Done.Clear();
             string latin, japanese, korean;
             Letters(out latin, out japanese, out korean);
-            var kinds = new[] { FontKind.Sans, FontKind.SansSemi, FontKind.SansBold, FontKind.Serif, FontKind.SerifItalic };
+            var kinds = new[] { FontKind.Sans, FontKind.SansSemi, FontKind.SansBold, FontKind.Serif, FontKind.SerifSemi, FontKind.SerifItalic };
             foreach (var kind in kinds)
             {
-                bool serif = kind == FontKind.Serif || kind == FontKind.SerifItalic;
+                bool serif = kind == FontKind.Serif || kind == FontKind.SerifSemi || kind == FontKind.SerifItalic;
                 bool regular = kind == FontKind.Sans;
                 var fallback = new List<TMP_FontAsset>();
                 AddEastAsian(fallback, (serif ? "NotoSerifJP-Bold" : regular ? "NotoSansJP-Regular" : "NotoSansJP-Bold"), japanese);
                 AddEastAsian(fallback, (serif ? "NotoSerifKR-Bold" : regular ? "NotoSansKR-Regular" : "NotoSansKR-Bold"), korean);
-                var font = Create(Source(Fonts.FileName(kind), ".ttf"), Fonts.FileName(kind), latin, 80, 10, 1024);
+                var font = Create(Source(Fonts.FileName(kind), ".ttf"), Fonts.FileName(kind), latin, 80, 10);
                 font.fallbackFontAssetTable = fallback;
                 Save(font);
             }
@@ -73,7 +74,7 @@ namespace CardArrows.EditorTools
             TMP_FontAsset font;
             if (!Done.TryGetValue(name, out font) || font == null)
             {
-                font = Create(source, name, letters, 56, 7, 2048);
+                font = Create(source, name, letters, 56, 7);
                 Save(font);
                 Done[name] = font;
             }
@@ -89,13 +90,14 @@ namespace CardArrows.EditorTools
             return Sources + "NotoSans-Regular.ttf";
         }
 
-        static TMP_FontAsset Create(string path, string name, string letters, int size, int padding, int atlas)
+        static TMP_FontAsset Create(string path, string name, string letters, int size, int padding)
         {
-            var font = TMP_FontAsset.CreateFontAsset(Path.GetFullPath(path), 0, size, padding, GlyphRenderMode.SDFAA, atlas, atlas);
+            var font = TMP_FontAsset.CreateFontAsset(Path.GetFullPath(path), 0, size, padding, GlyphRenderMode.SDFAA, 2048, 1024);
             font.name = name;
             string missing;
             if (!font.TryAddCharacters(letters, out missing, true)) Debug.LogWarning("[CardArrows] " + name + " has no letters for: " + missing);
             font.atlasPopulationMode = AtlasPopulationMode.Static;
+            Debug.Log("[CardArrows] " + name + ": " + font.characterTable.Count + " letters, " + font.atlasTextures.Length + " picture(s)");
             DropUnusedPairs(font);
             return font;
         }

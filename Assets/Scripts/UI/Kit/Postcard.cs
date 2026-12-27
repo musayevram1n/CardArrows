@@ -27,7 +27,7 @@ namespace CardArrows.UI
             }
             else Kit.Pic(rt, "Photo", picture, px, py, pw, ph);
             Kit.Pic(Kit.Fill(rt, "FrameArt"), Art.Ui("photo_frame_v1")).color = Dark(Color.white, light);
-            var label = Kit.Line(rt, "Name", city, FontKind.SerifItalic, textSize, Dark(Theme.PostcardInk, light), 6, width * 0.9392f, width - 12, width * 0.2049f);
+            var label = Kit.Line(rt, "Name", city, FontKind.SerifItalic, textSize, Dark(Theme.PostcardInk, light), 6, width * 0.9392f - 0.5f, width - 12, width * 0.2049f);
             label.fontSizeMin = Mathf.Min(8, textSize);   // "Rio-de-Janeyro" on a small card
             return rt;
         }

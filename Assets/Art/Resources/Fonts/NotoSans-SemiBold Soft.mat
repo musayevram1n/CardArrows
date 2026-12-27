@@ -25,7 +25,7 @@ Material:
     serializedVersion: 3
     m_TexEnvs:
     - _MainTex:
-        m_Texture: {fileID: 6603406482760053513, guid: b4453e9d0528c18488fcec2f6fa6de18, type: 2}
+        m_Texture: {fileID: 6013501639482498515, guid: b4453e9d0528c18488fcec2f6fa6de18, type: 2}
         m_Scale: {x: 1, y: 1}
         m_Offset: {x: 0, y: 0}
     m_Ints: []
@@ -52,7 +52,7 @@ Material:
     - _StencilReadMask: 255
     - _StencilWriteMask: 255
     - _TextureHeight: 1024
-    - _TextureWidth: 1024
+    - _TextureWidth: 2048
     - _UnderlayDilate: 0.25
     - _UnderlayOffsetX: 0
     - _UnderlayOffsetY: -0.55

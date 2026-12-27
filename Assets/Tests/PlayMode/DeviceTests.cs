@@ -137,9 +137,7 @@ namespace CardArrows.Tests
             var problems = new List<string>();
             var screens = new Dictionary<string, System.Action>
             {
-                { "home", () => App_.ShowHome() },
                 { "settings", () => App_.ShowSettings() },
-                { "levels", () => App_.Show(new LevelSelectScreen(App_, 1)) },
                 { "game 1", () => App_.ShowGame(1) },
                 { "game 3", () => App_.ShowGame(3) },
                 { "game 20", () => App_.ShowGame(20) },

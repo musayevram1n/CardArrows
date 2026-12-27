@@ -27,20 +27,5 @@ namespace CardArrows.Tests
                 Assert.IsNull(Game.Root.Find(TagBadge.BannerName), "Level " + level + ": the banner stays");
             }
         }
-
-        [UnityTest]
-        public IEnumerator LevelSelectShowsABadgeOnTaggedLevels()
-        {
-            App_.Show(new LevelSelectScreen(App_, 1));   // levels 21-40
-            yield return null;
-            for (int level = 21; level <= 40; level++)
-            {
-                var cell = App_.Canvas.transform.Find("SafeArea/LevelSelectScreen/Grid/Level " + level);
-                var badge = cell.Find("Tag");
-                var tag = LevelTags.Of(level);
-                Assert.AreEqual(tag != LevelTag.Normal, badge != null, "Level " + level);
-                if (badge != null) Assert.AreEqual(TagBadge.Color(tag), badge.GetComponent<Image>().color, "Level " + level);
-            }
-        }
     }
 }

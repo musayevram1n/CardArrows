@@ -1,136 +1,32 @@
 {
   "entries": [
     {
-      "key": "ui.level",
-      "value": "Level {0}"
-    },
-    {
-      "key": "ui.draw",
-      "value": "Draw ({0})"
-    },
-    {
-      "key": "ui.restart",
-      "value": "Restart"
-    },
-    {
-      "key": "ui.next",
-      "value": "Next"
-    },
-    {
-      "key": "ui.retry",
-      "value": "Try again"
-    },
-    {
-      "key": "msg.blocked",
-      "value": "The arrow's path is blocked. You lost a life."
-    },
-    {
-      "key": "msg.wrong_rank",
-      "value": "{0} is not next to {1}."
-    },
-    {
-      "key": "msg.hint",
-      "value": "Take a card whose arrow path is free and whose rank is one higher or lower."
-    },
-    {
-      "key": "win.title",
-      "value": "You win!"
-    },
-    {
-      "key": "lose.lives",
-      "value": "Out of lives."
-    },
-    {
-      "key": "lose.moves",
-      "value": "No moves left."
-    },
-    {
-      "key": "win.coins",
-      "value": "+{0} coins"
-    },
-    {
-      "key": "win.city",
-      "value": "City complete!"
-    },
-    {
-      "key": "ui.joker",
-      "value": "Joker"
-    },
-    {
-      "key": "booster.hint",
-      "value": "Hint"
-    },
-    {
-      "key": "booster.joker",
-      "value": "Joker"
-    },
-    {
-      "key": "booster.undo",
-      "value": "Undo"
-    },
-    {
-      "key": "booster.price",
-      "value": "{0} coins"
-    },
-    {
-      "key": "booster.unlocked",
-      "value": "New: {0}! You get {1} for free."
-    },
-    {
-      "key": "msg.no_coins",
-      "value": "Not enough coins ({0} needed)."
-    },
-    {
-      "key": "msg.nothing_to_undo",
-      "value": "Nothing to undo."
-    },
-    {
-      "key": "msg.joker",
-      "value": "The joker fits any card."
-    },
-    {
-      "key": "tutorial.1",
-      "value": "You can take a card when its arrow points to a free path."
-    },
-    {
-      "key": "tutorial.2",
-      "value": "Take a card one higher or one lower than the table card."
-    },
-    {
-      "key": "tutorial.3",
-      "value": "No moves? Draw a card from the stock."
-    },
-    {
       "key": "app.title",
       "value": "Card Arrows"
     },
     {
-      "key": "home.play",
-      "value": "Play  -  Level {0}"
+      "key": "app.kind",
+      "value": "SOLITAIRE · PUZZLE"
     },
     {
-      "key": "home.levels",
-      "value": "Levels"
+      "key": "loading.begins",
+      "value": "The journey begins · {0}"
     },
     {
-      "key": "home.settings",
-      "value": "Settings"
+      "key": "loading.continues",
+      "value": "The journey continues · {0}"
     },
     {
-      "key": "ui.back",
-      "value": "Back"
-    },
-    {
-      "key": "ui.menu",
-      "value": "Menu"
-    },
-    {
-      "key": "city.baku",
-      "value": "Baku"
+      "key": "city.newyork",
+      "value": "New York"
     },
     {
       "key": "city.istanbul",
       "value": "Istanbul"
+    },
+    {
+      "key": "city.baku",
+      "value": "Baku"
     },
     {
       "key": "city.rome",
@@ -181,8 +77,656 @@
       "value": "Rio de Janeiro"
     },
     {
-      "key": "city.newyork",
-      "value": "New York"
+      "key": "city.count",
+      "value": "City {0} / {1}"
+    },
+    {
+      "key": "city.count_caps",
+      "value": "CITY {0} / {1}"
+    },
+    {
+      "key": "city.completed",
+      "value": "{0} completed!"
+    },
+    {
+      "key": "city.bonus",
+      "value": "city bonus"
+    },
+    {
+      "key": "city.stars",
+      "value": "stars collected"
+    },
+    {
+      "key": "city.next",
+      "value": "Next city"
+    },
+    {
+      "key": "city.soon",
+      "value": "New cities coming soon"
+    },
+    {
+      "key": "city.go_on",
+      "value": "Continue the journey"
+    },
+    {
+      "key": "home.daily",
+      "value": "Daily"
+    },
+    {
+      "key": "home.map",
+      "value": "Map"
+    },
+    {
+      "key": "home.levels",
+      "value": "{0} / {1} levels"
+    },
+    {
+      "key": "home.level",
+      "value": "Level"
+    },
+    {
+      "key": "ui.play",
+      "value": "Play"
+    },
+    {
+      "key": "map.play",
+      "value": "Play · {0}"
+    },
+    {
+      "key": "tab.shop",
+      "value": "Shop"
+    },
+    {
+      "key": "tab.home",
+      "value": "Home"
+    },
+    {
+      "key": "tab.album",
+      "value": "Album"
+    },
+    {
+      "key": "tag.hard",
+      "value": "Hard"
+    },
+    {
+      "key": "tag.extreme",
+      "value": "Very hard"
+    },
+    {
+      "key": "ui.level",
+      "value": "Level {0}"
+    },
+    {
+      "key": "ui.level_caps",
+      "value": "LEVEL {0}"
+    },
+    {
+      "key": "ui.level_city",
+      "value": "Level {0} · {1}"
+    },
+    {
+      "key": "tutorial.1",
+      "value": "You can take a card when its arrow path is clear."
+    },
+    {
+      "key": "tutorial.2",
+      "value": "Take a card one higher or lower than the table card."
+    },
+    {
+      "key": "tutorial.3",
+      "value": "No moves? Draw a card from the stock."
+    },
+    {
+      "key": "msg.hint",
+      "value": "Take a card with a clear path, one rank up or down."
+    },
+    {
+      "key": "msg.blocked",
+      "value": "The path is blocked. You lost a life."
+    },
+    {
+      "key": "msg.blocked_tutorial",
+      "value": "The red card blocks the path. Take it first."
+    },
+    {
+      "key": "msg.wrong_rank",
+      "value": "{0} is not next to {1}."
+    },
+    {
+      "key": "msg.no_coins",
+      "value": "Not enough coins ({0} needed)."
+    },
+    {
+      "key": "msg.nothing_to_undo",
+      "value": "Nothing to undo."
+    },
+    {
+      "key": "msg.joker",
+      "value": "The Joker fits any card."
+    },
+    {
+      "key": "msg.no_winning_move_restart",
+      "value": "No way to win from here. Start again."
+    },
+    {
+      "key": "msg.no_winning_move_joker",
+      "value": "No way to win from here. A Joker can help."
+    },
+    {
+      "key": "msg.no_winning_move_undo",
+      "value": "No way to win from here. Undo can help."
+    },
+    {
+      "key": "msg.no_winning_move_both",
+      "value": "No way to win from here. Try a Joker or Undo."
+    },
+    {
+      "key": "msg.opens_at",
+      "value": "Opens at level {0}."
+    },
+    {
+      "key": "streak.intro",
+      "value": "Take without drawing to fill the bar: same suit ×2."
+    },
+    {
+      "key": "streak.x15",
+      "value": "×1.5"
+    },
+    {
+      "key": "streak.coins",
+      "value": "Streak! +{0} coins"
+    },
+    {
+      "key": "streak.joker",
+      "value": "Streak! 1 free Joker"
+    },
+    {
+      "key": "pause.title",
+      "value": "Paused"
+    },
+    {
+      "key": "ui.continue",
+      "value": "Continue"
+    },
+    {
+      "key": "ui.restart",
+      "value": "Restart"
+    },
+    {
+      "key": "ui.settings",
+      "value": "Settings"
+    },
+    {
+      "key": "ui.to_map",
+      "value": "Back to map"
+    },
+    {
+      "key": "win.title",
+      "value": "Great!"
+    },
+    {
+      "key": "win.stock_left",
+      "value": "Cards left in the stock: {0}"
+    },
+    {
+      "key": "win.three_stars.one",
+      "value": "3 stars needed {0} card"
+    },
+    {
+      "key": "win.three_stars.other",
+      "value": "3 stars needed {0} cards"
+    },
+    {
+      "key": "win.factor_hard",
+      "value": "Hard level: coins ×{0}"
+    },
+    {
+      "key": "win.factor_extreme",
+      "value": "Very hard level: coins ×{0}"
+    },
+    {
+      "key": "win.double",
+      "value": "Double it"
+    },
+    {
+      "key": "ui.next",
+      "value": "Next"
+    },
+    {
+      "key": "lose.almost",
+      "value": "So close!"
+    },
+    {
+      "key": "lose.moves",
+      "value": "Out of moves"
+    },
+    {
+      "key": "lose.lives",
+      "value": "Out of lives"
+    },
+    {
+      "key": "lose.cards_left.one",
+      "value": "{0} card left on the board"
+    },
+    {
+      "key": "lose.cards_left.other",
+      "value": "{0} cards left on the board"
+    },
+    {
+      "key": "offer.more_cards",
+      "value": "Continue with +{0} cards"
+    },
+    {
+      "key": "offer.more_lives",
+      "value": "Continue with +{0} lives"
+    },
+    {
+      "key": "offer.cards_win",
+      "value": "You can win with these cards"
+    },
+    {
+      "key": "offer.lives_win",
+      "value": "You can still win this level"
+    },
+    {
+      "key": "ui.no",
+      "value": "No"
+    },
+    {
+      "key": "ui.watch_ad",
+      "value": "Watch ad"
+    },
+    {
+      "key": "offer.pay",
+      "value": "Continue for {0}"
+    },
+    {
+      "key": "mistake.link",
+      "value": "Show my mistake"
+    },
+    {
+      "key": "ui.play_again",
+      "value": "Play again"
+    },
+    {
+      "key": "leave.title",
+      "value": "Leave"
+    },
+    {
+      "key": "leave.question",
+      "value": "Leave the level?"
+    },
+    {
+      "key": "leave.info",
+      "value": "Your progress will be lost."
+    },
+    {
+      "key": "leave.yes",
+      "value": "Yes, leave"
+    },
+    {
+      "key": "leave.no",
+      "value": "No, stay"
+    },
+    {
+      "key": "restart.question",
+      "value": "Restart the level?"
+    },
+    {
+      "key": "restart.yes",
+      "value": "Yes, restart"
+    },
+    {
+      "key": "restart.no",
+      "value": "No, go on"
+    },
+    {
+      "key": "start.title",
+      "value": "Start with {0} extra cards"
+    },
+    {
+      "key": "start.info",
+      "value": "This level is tricky.\nOne-time help: the board stays the same."
+    },
+    {
+      "key": "start.free_note",
+      "value": "Free if you own “No Ads”."
+    },
+    {
+      "key": "start.free",
+      "value": "Start with +{0} cards"
+    },
+    {
+      "key": "booster.hint",
+      "value": "Hint"
+    },
+    {
+      "key": "booster.joker",
+      "value": "Joker"
+    },
+    {
+      "key": "booster.undo",
+      "value": "Undo"
+    },
+    {
+      "key": "helper.title",
+      "value": "New helper unlocked"
+    },
+    {
+      "key": "helper.hint",
+      "value": "The hint shows the next move that leads to a win."
+    },
+    {
+      "key": "helper.joker",
+      "value": "The Joker fits every rank. Take any card with a clear path."
+    },
+    {
+      "key": "helper.undo",
+      "value": "Undo takes back your last move. Lost lives do not come back."
+    },
+    {
+      "key": "helper.gift_hint",
+      "value": "Gift: {0} free Hints"
+    },
+    {
+      "key": "helper.gift_joker",
+      "value": "Gift: {0} free Jokers"
+    },
+    {
+      "key": "helper.gift_undo",
+      "value": "Gift: {0} free Undos"
+    },
+    {
+      "key": "ui.try",
+      "value": "Try it"
+    },
+    {
+      "key": "kind.title",
+      "value": "New card"
+    },
+    {
+      "key": "kind.closed",
+      "value": "Closed card"
+    },
+    {
+      "key": "kind.closed_info",
+      "value": "You see only its arrow. The card opens when its path becomes clear."
+    },
+    {
+      "key": "kind.ice",
+      "value": "Ice card"
+    },
+    {
+      "key": "kind.ice_info",
+      "value": "The first tap breaks the ice, the second takes the card. The path must be clear."
+    },
+    {
+      "key": "ui.got_it",
+      "value": "Got it"
+    },
+    {
+      "key": "mistake.title",
+      "value": "Replay"
+    },
+    {
+      "key": "mistake.when.one",
+      "value": "Level {0} · {1} move earlier"
+    },
+    {
+      "key": "mistake.when.other",
+      "value": "Level {0} · {1} moves earlier"
+    },
+    {
+      "key": "mistake.took",
+      "value": "you took"
+    },
+    {
+      "key": "mistake.right",
+      "value": "right card"
+    },
+    {
+      "key": "mistake.drew",
+      "value": "you drew"
+    },
+    {
+      "key": "mistake.draw",
+      "value": "draw"
+    },
+    {
+      "key": "mistake.lost_here",
+      "value": "The win was lost here"
+    },
+    {
+      "key": "mistake.table",
+      "value": "Table card"
+    },
+    {
+      "key": "mistake.take_take",
+      "value": "If you had taken {0} instead of {1}, you could still have won."
+    },
+    {
+      "key": "mistake.take_draw",
+      "value": "If you had taken {0} instead of drawing, you could still have won."
+    },
+    {
+      "key": "mistake.draw_take",
+      "value": "If you had drawn a card instead of taking {0}, you could still have won."
+    },
+    {
+      "key": "ui.coins_title",
+      "value": "Coins"
+    },
+    {
+      "key": "track.title",
+      "value": "Keep the game free"
+    },
+    {
+      "key": "track.text",
+      "value": "Ads keep the game free. If you allow it, ads will suit you better. If not, the game works just the same."
+    },
+    {
+      "key": "track.same",
+      "value": "The number of ads stays the same"
+    },
+    {
+      "key": "track.change",
+      "value": "You can change it in iPhone Settings"
+    },
+    {
+      "key": "track.next",
+      "value": "Next, Apple will ask you."
+    },
+    {
+      "key": "daily.title",
+      "value": "Daily puzzle"
+    },
+    {
+      "key": "daily.streak.one",
+      "value": "{0} day in a row"
+    },
+    {
+      "key": "daily.streak.other",
+      "value": "{0} days in a row"
+    },
+    {
+      "key": "daily.same",
+      "value": "Same puzzle for everyone each day"
+    },
+    {
+      "key": "daily.today",
+      "value": "Today’s reward: {0} coins"
+    },
+    {
+      "key": "daily.next_coins",
+      "value": "{0} days in a row: +{1} coins"
+    },
+    {
+      "key": "daily.next_helper",
+      "value": "{0} days in a row: +{1} coins and a helper"
+    },
+    {
+      "key": "daily.play",
+      "value": "Today’s puzzle · {0}"
+    },
+    {
+      "key": "daily.play_old",
+      "value": "Puzzle · {0}"
+    },
+    {
+      "key": "daily.done",
+      "value": "Solved · {0}"
+    },
+    {
+      "key": "daily.name",
+      "value": "Puzzle · {0}"
+    },
+    {
+      "key": "month.1",
+      "value": "January"
+    },
+    {
+      "key": "month.2",
+      "value": "February"
+    },
+    {
+      "key": "month.3",
+      "value": "March"
+    },
+    {
+      "key": "month.4",
+      "value": "April"
+    },
+    {
+      "key": "month.5",
+      "value": "May"
+    },
+    {
+      "key": "month.6",
+      "value": "June"
+    },
+    {
+      "key": "month.7",
+      "value": "July"
+    },
+    {
+      "key": "month.8",
+      "value": "August"
+    },
+    {
+      "key": "month.9",
+      "value": "September"
+    },
+    {
+      "key": "month.10",
+      "value": "October"
+    },
+    {
+      "key": "month.11",
+      "value": "November"
+    },
+    {
+      "key": "month.12",
+      "value": "December"
+    },
+    {
+      "key": "month.year",
+      "value": "{0} {1}"
+    },
+    {
+      "key": "day.1",
+      "value": "Mo"
+    },
+    {
+      "key": "day.2",
+      "value": "Tu"
+    },
+    {
+      "key": "day.3",
+      "value": "We"
+    },
+    {
+      "key": "day.4",
+      "value": "Th"
+    },
+    {
+      "key": "day.5",
+      "value": "Fr"
+    },
+    {
+      "key": "day.6",
+      "value": "Sa"
+    },
+    {
+      "key": "day.7",
+      "value": "Su"
+    },
+    {
+      "key": "album.title",
+      "value": "Travel album"
+    },
+    {
+      "key": "album.count",
+      "value": "{0} / {1} postcards · one for each city"
+    },
+    {
+      "key": "shop.no_ads",
+      "value": "No Ads"
+    },
+    {
+      "key": "shop.no_ads_info",
+      "value": "No ads between levels. “Start with +2 cards” is free."
+    },
+    {
+      "key": "shop.starter",
+      "value": "Starter pack"
+    },
+    {
+      "key": "shop.coins",
+      "value": "{0} coins"
+    },
+    {
+      "key": "shop.helpers",
+      "value": "{0} Hints · {1} Jokers"
+    },
+    {
+      "key": "shop.once",
+      "value": "One time"
+    },
+    {
+      "key": "shop.coins_title",
+      "value": "Coins"
+    },
+    {
+      "key": "shop.popular",
+      "value": "Popular"
+    },
+    {
+      "key": "shop.best",
+      "value": "Best value"
+    },
+    {
+      "key": "shop.owned",
+      "value": "Owned"
+    },
+    {
+      "key": "starter.forever",
+      "value": "forever"
+    },
+    {
+      "key": "starter.coins",
+      "value": "coins"
+    },
+    {
+      "key": "starter.hints",
+      "value": "Hints"
+    },
+    {
+      "key": "starter.jokers",
+      "value": "Jokers"
+    },
+    {
+      "key": "starter.info",
+      "value": "One purchase per player. You can also find it later in the Shop."
     },
     {
       "key": "settings.music",
@@ -201,8 +745,152 @@
       "value": "Language"
     },
     {
+      "key": "settings.restore",
+      "value": "Restore purchases"
+    },
+    {
+      "key": "settings.privacy",
+      "value": "Privacy policy"
+    },
+    {
+      "key": "settings.terms",
+      "value": "Terms of use"
+    },
+    {
       "key": "settings.version",
       "value": "Version {0}"
+    },
+    {
+      "key": "settings.ads",
+      "value": "Ad choices"
+    },
+    {
+      "key": "lang.en",
+      "value": "English"
+    },
+    {
+      "key": "lang.de",
+      "value": "Deutsch"
+    },
+    {
+      "key": "lang.fr",
+      "value": "Français"
+    },
+    {
+      "key": "lang.es",
+      "value": "Español"
+    },
+    {
+      "key": "lang.pt-BR",
+      "value": "Português (BR)"
+    },
+    {
+      "key": "lang.it",
+      "value": "Italiano"
+    },
+    {
+      "key": "lang.ru",
+      "value": "Русский"
+    },
+    {
+      "key": "lang.tr",
+      "value": "Türkçe"
+    },
+    {
+      "key": "lang.ja",
+      "value": "日本語"
+    },
+    {
+      "key": "lang.ko",
+      "value": "한국어"
+    },
+    {
+      "key": "lang.az",
+      "value": "Azərbaycan"
+    },
+    {
+      "key": "restore.title",
+      "value": "Restore purchases"
+    },
+    {
+      "key": "restore.ok",
+      "value": "Restored"
+    },
+    {
+      "key": "restore.ok_info",
+      "value": "“No Ads” is active again."
+    },
+    {
+      "key": "ui.ok",
+      "value": "OK"
+    },
+    {
+      "key": "restore.none",
+      "value": "Nothing to restore"
+    },
+    {
+      "key": "restore.none_info",
+      "value": "There are no purchases to restore on this Apple account."
+    },
+    {
+      "key": "restore.offline",
+      "value": "No connection"
+    },
+    {
+      "key": "restore.offline_info",
+      "value": "Check your internet and try again."
+    },
+    {
+      "key": "ui.close",
+      "value": "Close"
+    },
+    {
+      "key": "ui.try_again",
+      "value": "Try again"
+    },
+    {
+      "key": "ui.draw",
+      "value": "Draw ({0})"
+    },
+    {
+      "key": "ui.retry",
+      "value": "Try again"
+    },
+    {
+      "key": "win.coins",
+      "value": "+{0} coins"
+    },
+    {
+      "key": "win.city",
+      "value": "City complete!"
+    },
+    {
+      "key": "ui.joker",
+      "value": "Joker"
+    },
+    {
+      "key": "booster.price",
+      "value": "{0} coins"
+    },
+    {
+      "key": "booster.unlocked",
+      "value": "New: {0}! You get {1} for free."
+    },
+    {
+      "key": "home.play",
+      "value": "Play  -  Level {0}"
+    },
+    {
+      "key": "home.settings",
+      "value": "Settings"
+    },
+    {
+      "key": "ui.back",
+      "value": "Back"
+    },
+    {
+      "key": "ui.menu",
+      "value": "Menu"
     },
     {
       "key": "ui.on",
@@ -211,22 +899,6 @@
     {
       "key": "ui.off",
       "value": "Off"
-    },
-    {
-      "key": "lang.en",
-      "value": "English"
-    },
-    {
-      "key": "lang.az",
-      "value": "Azərbaycan"
-    },
-    {
-      "key": "msg.blocked_tutorial",
-      "value": "The arrow's path is blocked by the red card. Take that one first."
-    },
-    {
-      "key": "msg.no_winning_move_restart",
-      "value": "No winning move from here. Restart the level."
     },
     {
       "key": "confirm.leave",
@@ -241,68 +913,24 @@
       "value": "Yes"
     },
     {
-      "key": "ui.no",
-      "value": "No"
-    },
-    {
       "key": "lose.cards_left",
       "value": "{0} cards left on the board"
-    },
-    {
-      "key": "msg.no_winning_move_joker",
-      "value": "No winning move from here. A Joker can save the level."
-    },
-    {
-      "key": "msg.no_winning_move_undo",
-      "value": "No winning move from here. Undo can save the level."
-    },
-    {
-      "key": "msg.no_winning_move_both",
-      "value": "No winning move from here. Try a Joker or Undo."
     },
     {
       "key": "levels.locked",
       "value": "Finish level {0} first."
     },
     {
-      "key": "tag.hard",
-      "value": "Hard"
-    },
-    {
-      "key": "tag.extreme",
-      "value": "Extreme"
-    },
-    {
       "key": "tag.coins",
       "value": "Coins ×{0}"
-    },
-    {
-      "key": "win.stock_left",
-      "value": "Cards left in the stock: {0}"
     },
     {
       "key": "win.three_stars",
       "value": "3 stars: {0} or more"
     },
     {
-      "key": "streak.intro",
-      "value": "Fill the bar without drawing: same suit ×2, same colour ×1.5."
-    },
-    {
       "key": "streak.x2",
       "value": "×2"
-    },
-    {
-      "key": "streak.x15",
-      "value": "×1.5"
-    },
-    {
-      "key": "streak.coins",
-      "value": "Streak! +{0} coins"
-    },
-    {
-      "key": "streak.joker",
-      "value": "Streak! 1 free Joker"
     },
     {
       "key": "offer.almost",
@@ -339,18 +967,6 @@
     {
       "key": "offer.start_gift",
       "value": "start with +{0} cards"
-    },
-    {
-      "key": "tab.shop",
-      "value": "Shop"
-    },
-    {
-      "key": "tab.home",
-      "value": "Home"
-    },
-    {
-      "key": "tab.album",
-      "value": "Album"
     }
   ]
 }

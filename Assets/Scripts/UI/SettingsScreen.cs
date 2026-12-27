@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace CardArrows.UI
 {
     /// <summary>Settings (GDD 13): music, sounds, vibration, language. Privacy and purchases come in M6.</summary>
-    public sealed class SettingsScreen : IScreen
+    public sealed class SettingsScreen : IOldScreen
     {
         readonly App _app;
         public SettingsScreen(App app) { _app = app; }

@@ -1,5 +1,6 @@
 using System;
 using System.Collections.Generic;
+using CardArrows.Meta;
 using UnityEngine;
 
 namespace CardArrows.UI
@@ -38,6 +39,17 @@ namespace CardArrows.UI
             if (!_current.TryGetValue(key, out s) && !_english.TryGetValue(key, out s)) s = key;
             return args.Length == 0 ? s : string.Format(s, args);
         }
+
+        /// <summary>Text whose words change with the number n: looks for key.one, key.few, key.many or key.other.</summary>
+        public static string Many(string key, int n, params object[] args)
+        {
+            if (_current == null) Load(LanguageFromSystem());
+            string form = key + "." + Plurals.FormOf(Current, n);
+            return T(_current.ContainsKey(form) ? form : key + ".other", args);
+        }
+
+        /// <summary>Name of a city; every screen gets it here.</summary>
+        public static string City(int cityIndex) { return T("city." + Cities.Keys[cityIndex]); }
 
         static Dictionary<string, string> Read(string lang)
         {

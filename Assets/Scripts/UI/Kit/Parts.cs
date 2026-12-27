@@ -1,4 +1,5 @@
 using System;
+using CardArrows.Core;
 using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
@@ -118,10 +119,8 @@ namespace CardArrows.UI
             var bar = Kit.Slice(parent, name, Art.Ui("progress_bar_v1"), h / 158f, x, y, w, h);
             float inset = h * 0.27f;
             var room = Kit.Rect(bar.transform, "Room", inset, inset, w - 2 * inset, h - 2 * inset);
-            var fill = Kit.Slice(Kit.Fill(room, "Fill"), Shapes.Rounded(4), 4f / ((h - 2 * inset) / 2));
+            var fill = Kit.Slice(Kit.Fill(room, "Fill"), GoldFill(h - 2 * inset), 1f);
             fill.rectTransform.pivot = new Vector2(0, 0.5f);
-            fill.gameObject.AddComponent<Mask>().showMaskGraphic = true;
-            Kit.Pic(Kit.Fill(fill.transform, "Shine"), GoldFill);
             SetFill(fill.rectTransform, value);
             return fill.rectTransform;
         }
@@ -136,9 +135,9 @@ namespace CardArrows.UI
             fill.offsetMax = new Vector2(-(room.x - Mathf.Max(room.y, room.x * value)), 0);   // never shorter than it is high
         }
 
-        static Sprite GoldFill
+        static Sprite GoldFill(float height)
         {
-            get { return Shapes.Gradient(new Shapes.Stop(0, Theme.Hex(0xFBE7A6)), new Shapes.Stop(0.5f, Theme.Hex(0xE0B455)), new Shapes.Stop(1, Theme.Hex(0xB9862B))); }
+            return Shapes.Pill(height, new Shapes.Stop(0, Theme.Hex(0xFBE7A6)), new Shapes.Stop(0.5f, Theme.Hex(0xE0B455)), new Shapes.Stop(1, Theme.Hex(0xB9862B)));
         }
 
         /// <summary>Round soft light behind an active thing.</summary>
@@ -157,6 +156,13 @@ namespace CardArrows.UI
             var t = Kit.Line(img.transform, "Label", text, font, size, Color.white, (w - field) / 2, middle - h * 0.3f, field, h * 0.6f).Soft(font);
             t.gameObject.AddComponent<CurvedText>().Curve = 0.000265f * 1048f / w;
             return img.rectTransform;
+        }
+
+        /// <summary>The small ribbon "Hard" / "Very hard" under a level (126 x 46).</summary>
+        public static void TagRibbon(Transform parent, LevelTag tag, float x, float y)
+        {
+            bool extreme = tag == LevelTag.Extreme;
+            Ribbon(parent, extreme, Localization.T(extreme ? "tag.extreme" : "tag.hard"), FontKind.SansBold, 14, x, y, 126, 46);
         }
 
         /// <summary>Thin golden ornament line.</summary>

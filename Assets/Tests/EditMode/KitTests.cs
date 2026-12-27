@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using CardArrows.Core;
 using CardArrows.UI;
 using NUnit.Framework;
@@ -85,7 +86,7 @@ namespace CardArrows.Tests
         public void LongWordsGetSmallerInsteadOfLeavingTheButton()
         {
             Make(390, 844, 47, 34);
-            var b = Parts.Half(Stage.Screens, "Long", Parts.Look.Gold, "Weiter mit Werbung", 0, 0, null);
+            var b = Parts.Half(Stage.Screens, "Long", Parts.Look.Gold, "Werbung ansehen !", 0, 0, null);
             Canvas.ForceUpdateCanvases();
             var label = b.GetComponentInChildren<TextMeshProUGUI>();
             label.ForceMeshUpdate();
@@ -93,6 +94,31 @@ namespace CardArrows.Tests
             Assert.Less(label.fontSize, 15f);
             Assert.GreaterOrEqual(label.fontSize, Kit.MinText);
             Assert.LessOrEqual(label.textBounds.size.x, 148 - 2 * Kit.ButtonPad + 0.5f);
+        }
+
+        /// <summary>Words of the buttons that stand in pairs in a popup, 148 wide; true = with the film icon in front.</summary>
+        static readonly Dictionary<string, bool> HalfButtons = new Dictionary<string, bool>
+        {
+            { "ui.no", false }, { "ui.next", false }, { "win.double", true }, { "ui.watch_ad", true }, { "leave.yes", false }, { "leave.no", false },
+            { "restart.yes", false }, { "restart.no", false }, { "ui.close", false }, { "ui.try_again", false }, { "ui.play_again", false },
+            { "ui.got_it", false }, { "home.map", false }
+        };
+
+        [Test]
+        public void EveryWordOfAPairFitsItsButton([Values("en", "de", "fr", "es", "pt-BR", "it", "ru", "tr", "ja", "ko", "az")] string lang)
+        {
+            Make(390, 844, 47, 34);
+            Localization.Load(lang);
+            foreach (var kv in HalfButtons)
+            {
+                var b = Parts.Half(Stage.Screens, kv.Key, Parts.Look.Green, Localization.T(kv.Key), 0, 0, null);
+                if (kv.Value) Parts.AddIcon(b, UiIcon.Video, 17, 17, 6);
+                Canvas.ForceUpdateCanvases();
+                var label = b.GetComponentInChildren<TextMeshProUGUI>();
+                label.ForceMeshUpdate();
+                Assert.AreEqual(1, label.textInfo.lineCount, lang + " " + kv.Key);
+                Assert.LessOrEqual(label.textBounds.size.x, 148 - 2 * Kit.ButtonPad - (kv.Value ? 23 : 0) + 1f, lang + " " + kv.Key + ": " + label.text);
+            }
         }
 
         [Test]

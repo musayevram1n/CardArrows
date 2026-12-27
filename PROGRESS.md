@@ -10,14 +10,27 @@
 - Yeni `CardArrows.Editor.asmdef`: testlər redaktor alətlərini də yoxlaya bilsin deyə.
 - Testlər: EditMode 126/126, PlayMode 57/57 (layihənin müvəqqəti surətində, batchmode).
 
-### 2-ci bölmə: ortaq hissələr (hazırdır, şriftlər müvəqqətidir)
+### 2-ci bölmə: ortaq hissələr (hazırdır)
 - Yeni `Assets/Scripts/UI/Kit`: bütün ekranların yığıldığı hissələr. `Stage` və `ScreenFit` maketin ölçüsü ilə (390 pt en) işləyir, ona görə koddakı rəqəmlər maketdəki rəqəmlərdir. Yuxarı və aşağı hissələr telefonun təhlükəsiz sahəsinə yapışır, iPad-də oyun ortada 390-lıq sütundur.
 - Hissələr: ikonlu və yazılı düymələr, başlıq lövhəsi, lent, sikkə sayğacı, tab sətri, zolaq, pəncərə (uzunu sürüşür), açıqca, kart şəkli, rəqəm şəkilləri.
 - Mətn artıq TextMeshPro ilədir: sığmayan yazı 12 pt-ə qədər kiçilir, düymədə sətrə bölünmür. TMP-nin yalnız lazım olan faylları layihədədir.
 - `FontBaker` (**CardArrows > Bake fonts**): dil fayllarında işlənən hərfləri şrift faylına yazır.
-- **Şriftlər müvəqqətidir:** hələ bütün yazılar Noto Sans Regular ilədir (bu kompüterdə vardı). Qalın, serif, yapon və koreya şriftləri yüklənməlidir.
+- Bu bölmədə bütün yazılar müvəqqəti Noto Sans Regular ilə idi; əsl şriftlər 3-cü bölmədə gəldi.
 - Köhnə ekranlar hələ köhnə görünüşlə işləyir, yeni hissələrə 3–6-cı bölmələrdə keçir.
 - Testlər: EditMode 141/141, PlayMode 57/57.
+
+### 3-cü bölmə: fon və şəhər (hazırdır)
+- Şəhər yalnız səviyyənin nömrəsindən gəlir (`Cities.IndexOf`). Sıra: Nyu-York, İstanbul, Bakı, Roma … Rio-de-Janeyro.
+- Yeni ekranlar (`Scripts/UI/Screens`): Yükləmə, Ev, Xəritə, Albom, Şəhər tamamlandı. Köhnə səviyyə seçimi silindi, onun yerinə Xəritə var: yol aşağı sürüşür, keçilmiş hər səviyyə yenidən oynana bilir.
+- Mağaza və Gündəlik hələ yalnız başlıq və fondur, içi 6-cı bölmədə gəlir. Oyun və Ayarlar hələ köhnə görünüşdədir.
+- Gündəlik tapmacanın qaydaları (`Meta/Daily`, `Generation/DailyPuzzle`) yazılıb və testlərlə yoxlanıb.
+- Əsl şriftlər yükləndi (sahibin icazəsi ilə, `notofonts` GitHub səhifəsi, OFL): Noto Sans, Noto Serif, onların yapon və koreya variantları. Mənbələr `Assets/Editor/Fonts`-dadır, oyuna yalnız işlənən hərflər düşür.
+- 11 dilin mətnləri yazılıb (`Assets/Resources/Localization`), dil seçimi 5–6-cı bölmədə açılır.
+- Layihənin rəng rejimi Linear-dan **Gamma**-ya keçdi: yarımşəffaf qatlar və parıltılar maketdəki kimi görünür. Oyunda işıq effekti yoxdur, ona görə başqa təsiri olmur.
+- iPhone açılış ekranı: göy fon və loqo. Tətbiq ikonu `app_icon_v1`. Unity-nin öz loqo ekranı söndürülüb.
+- Xəritədə kilidli səviyyəyə toxunanda yalnız kilid titrəyir, "Əvvəlcə N-i keç" yazısı maketdə yoxdur.
+- **CardArrows > Export screen previews**: ekranları maketdəki rəqəmlərlə çəkir, yan-yana müqayisə üçün.
+- Testlər: EditMode 215/215, PlayMode 63/63. Yükləmə, Ev, Xəritə, Albom və Şəhər tamamlandı maketlə yan-yana müqayisə olunub.
 
 ## 26 dekabr axşam: UI şəkilləri oyunda
 - `Art/Incoming`-dəki `button_v1`, `plate_v1`, `tray_v1` və 8 ikon **CardArrows > Import art** ilə `Assets/Art/Resources`-a hazırlanır: `ui_button`, `ui_plate`, `ui_tray` (parıltı və artıq piksellər kəsilir, 9-slice kənarları importer qoyur), `icon_*` (192×192 şəffaf kvadrat). `icons_v1.png` (8 ikonun birgə vərəqi) istifadə olunmur, yalnız mənbə kimi saxlanılır.

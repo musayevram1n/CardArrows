@@ -9,7 +9,7 @@ using UnityEngine.UI;
 namespace CardArrows.UI
 {
     /// <summary>The play screen: board, foundation, stock, boosters, win/lose panel.</summary>
-    public sealed class GameScreen : IScreen
+    public sealed class GameScreen : IOldScreen
     {
         readonly App _app;
         readonly int _levelNumber;
@@ -112,7 +112,7 @@ namespace CardArrows.UI
         {
             var menu = UiFactory.IconButton(_root, "Menu", UiIcon.Home);
             UiFactory.Place((RectTransform)menu.transform, new Vector2(0, 1), new Vector2(0, 1), new Vector2(UiFactory.Edge, -UiFactory.Edge), new Vector2(TopButton, TopButton));
-            menu.onClick.AddListener(() => LeaveWithConfirm("confirm.leave", () => _app.ShowHome()));
+            menu.onClick.AddListener(() => LeaveWithConfirm("confirm.leave", () => _app.ShowMap()));
             _hearts = new Image[GameState.StartLives];
             for (int i = 0; i < _hearts.Length; i++)
             {
@@ -429,6 +429,7 @@ namespace CardArrows.UI
                 var reward = _app.Progress.RecordWin(_levelNumber, _level.Stars(_state));
                 string text = StarsText();
                 if (reward.Coins > 0) text += "\n" + Localization.T("win.coins", reward.Coins);
+                _cityCompleted = reward.CityCompleted;
                 if (reward.CityCompleted) text += "\n" + Localization.T("win.city");
                 RefreshCoins();
                 _app.StartCoroutine(ShowEndPanelLater(true, text.TrimStart('\n')));
@@ -537,8 +538,17 @@ namespace CardArrows.UI
         {
             EndPanel.Show(_app, _root, won, _level.Stars(_state), won ? Localization.T("win.title") : LoseTitle(), reward,
                 won ? Localization.T("ui.next") : Localization.T("ui.retry"),
-                () => _app.ShowGame(won ? Mathf.Min(_levelNumber + 1, Cities.TotalLevels) : _levelNumber),
-                Localization.T("ui.menu"), () => _app.ShowHome());
+                () => { if (won) Next(); else _app.ShowGame(_levelNumber); },
+                Localization.T("ui.menu"), () => _app.ShowMap());
+        }
+
+        bool _cityCompleted;
+
+        /// <summary>After a win: the next level, or first the page of the city that was just finished.</summary>
+        void Next()
+        {
+            if (_cityCompleted) _app.ShowCityCompleted(Cities.IndexOf(_levelNumber));
+            else _app.ShowGame(Mathf.Min(_levelNumber + 1, Cities.TotalLevels));
         }
 
         // ---------- drawing ----------

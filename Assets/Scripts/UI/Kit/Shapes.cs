@@ -78,17 +78,34 @@ namespace CardArrows.UI
             if (Cache.TryGetValue(key, out s) && s != null) return s;
             const int h = 256;
             var px = new Color32[2 * h];
+            for (int y = 0; y < h; y++) px[2 * y] = px[2 * y + 1] = At(stops, 1f - (y + 0.5f) / h);
+            return Cache[key] = Sprite.Create(Texture(px, 2, h), new Rect(0, 0, 2, h), new Vector2(0.5f, 0.5f));
+        }
+
+        static Color At(Stop[] stops, float at)
+        {
+            if (at <= stops[0].At) return stops[0].Color;
+            for (int i = 1; i < stops.Length; i++)
+                if (at <= stops[i].At) return Color.Lerp(stops[i - 1].Color, stops[i].Color, Mathf.InverseLerp(stops[i - 1].At, stops[i].At, at));
+            return stops[stops.Length - 1].Color;
+        }
+
+        /// <summary>Bar of this height with round ends and a vertical gradient; it can have any width.</summary>
+        public static Sprite Pill(float height, params Stop[] stops)
+        {
+            string key = "pill" + height;
+            foreach (var st in stops) key += "|" + st.At + ColorUtility.ToHtmlStringRGBA(st.Color);
+            Sprite s;
+            if (Cache.TryGetValue(key, out s) && s != null) return s;
+            int h = Mathf.RoundToInt(height * Px), end = h / 2 + 1, w = 2 * end + 2;
+            var px = new Color32[w * h];
             for (int y = 0; y < h; y++)
             {
-                float at = 1f - (y + 0.5f) / h;
-                Color c = stops[stops.Length - 1].Color;
-                if (at <= stops[0].At) c = stops[0].Color;
-                else
-                    for (int i = 1; i < stops.Length; i++)
-                        if (at <= stops[i].At) { c = Color.Lerp(stops[i - 1].Color, stops[i].Color, Mathf.InverseLerp(stops[i - 1].At, stops[i].At, at)); break; }
-                px[2 * y] = px[2 * y + 1] = c;
+                Color c = At(stops, 1f - (y + 0.5f) / h);
+                for (int x = 0; x < w; x++) { c.a = Art.RoundedAlpha(x + 0.5f, y + 0.5f, w, h, h / 2f); px[y * w + x] = c; }
             }
-            return Cache[key] = Sprite.Create(Texture(px, 2, h), new Rect(0, 0, 2, h), new Vector2(0.5f, 0.5f));
+            s = Sprite.Create(Texture(px, w, h), new Rect(0, 0, w, h), new Vector2(0.5f, 0.5f), 100f * h / height, 0, SpriteMeshType.FullRect, new Vector4(end, 0, end, 0));
+            return Cache[key] = s;
         }
 
         /// <summary>Dashed rounded outline of exactly this size (an empty stock).</summary>

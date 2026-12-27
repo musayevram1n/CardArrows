@@ -203,18 +203,21 @@ Hələ yazılmayıb. Nümunələr: "5 ♥ topla", "6 kartlıq seriya qur", qız�
 ### 5.2 Görünüş (razılaşma: klassik masa + şəhər teması)
 - Oyun ekranı həmişə klassik kart masasıdır.
 - Hər şəhərdə **masanın rəngi və arxa fon** dəyişir (məsələn, Bakı: tünd göy, Paris: bordo, Tokio: albalı çəhrayı).
+- Şəhəri yalnız **səviyyənin nömrəsi** təyin edir. Yükləmə, Ev, Xəritə, Gündəlik, Albom, Mağaza və Ayarlar açılmış ən yüksək səviyyənin şəhərini göstərir; oyun ekranı və onun pəncərələri oynanılan səviyyənin şəhərini.
 - Kartlar həmişə eyni klassik dizayndadır, çünki oxunaqlılıq vacibdir. Kart üzü, ox və kartın arxası şəkildir; rəqəm və işarələr kodla çəkilir.
-- Hər şəhər üçün iki şəkil: `bg_<şəhər>_v1.jpg` (yuxarı fon) və `table_<şəhər>_v1.jpg` (masa), `Assets/Art/Resources` qovluğunda. Şəhərin öz şəkli yoxdursa, Bakınınkı göstərilir. Bütün masaların qızılı çərçivəsi eyni yerdə olmalıdır (nümunə: `table_baku_v1`).
+- Hər şəhər üçün üç şəkil: fon (`bg_<şəhər>`), masa (`table_<şəhər>`) və açıqca (`postcard_<şəhər>`), `Assets/Art/Resources` qovluğunda. Fon bütün ekranı tutur, masa onun üstündə hündürlüyün 24%-indən 36%-inə qədər yumşaq görünməyə başlayır, aralarında kənar xətti yoxdur. Şəhərin öz şəkli yoxdursa, Nyu-Yorkunku göstərilir.
 
 ### 5.3 Şəhər siyahısı (v1.0)
-Bakı, İstanbul, Roma, Paris, London, Amsterdam, Barselona, Qahirə, Dubay, Mumbay, Banqkok, Tokio, Sidney, Rio-de-Janeyro, Nyu-York.
+Nyu-York, İstanbul, Bakı, Roma, Paris, London, Amsterdam, Barselona, Qahirə, Dubay, Mumbay, Banqkok, Tokio, Sidney, Rio-de-Janeyro.
+
+- 20, 40, … səviyyələrdən sonra "Şəhər tamamlandı" səhifəsi açılır (açıqca, +100 sikkə, toplanmış ulduzlar, növbəti şəhər), düyməsi yeni şəhərin xəritəsinə aparır.
+- Son şəhərdən sonra "Yeni şəhərlər tezliklə" yazılır, şəkil olmur.
 
 ### 5.4 Xəritə ekranı
-- Şaquli sürüşən yol, üzərində səviyyə dairələri.
+- Şaquli sürüşən yol, üzərində səviyyə dairələri. İndiki səviyyə yuxarıda və böyükdür; aşağıda keçilmişlər (köhnə şəhərlər də daxil), yuxarıda kilidlilər.
 - Keçilmiş səviyyələrdə ulduzlar görünür.
-- Çətin səviyyələr narıncı, Çox çətin səviyyələr qırmızı nişanla işarələnir.
-- Xəritə hazır olana qədər səviyyə seçimində "əvvəlki / növbəti şəhər" düymələri var (yalnız açılmış şəhərlər).
-- Kilidli səviyyəyə toxunanda kilid titrəyir və "Əvvəlcə N-i keç" yazılır.
+- İndiki səviyyə Çətin və ya Çox çətindirsə, altında narıncı və ya qırmızı lent olur.
+- Keçilmiş səviyyəyə toxunanda o yenidən açılır. Kilidli səviyyəyə toxunanda kilid titrəyir.
 
 ---
 

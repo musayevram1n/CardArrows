@@ -112,17 +112,18 @@ namespace CardArrows.UI
         // ---------- text ----------
 
         /// <summary>
-        /// One line of text, centred in its box by the height of its capital letters. It gets smaller (down to 12 pt) before it
+        /// One line of text, placed in its box like a line of the mockups (CSS). It gets smaller (down to 12 pt) before it
         /// would leave the box, and never wraps.
         /// </summary>
         public static TextMeshProUGUI Line(Transform parent, string name, string text, FontKind font, float size, Color color, float x, float y, float w, float h,
-                                           TextAlignmentOptions align = TextAlignmentOptions.Capline)
+                                           TextAlignmentOptions align = TextAlignmentOptions.Center)
         {
             var t = Text(Rect(parent, name, x, y, w, h), text, font, size, color, align);
             t.textWrappingMode = TextWrappingModes.NoWrap;
             t.enableAutoSizing = true;
             t.fontSizeMin = Mathf.Min(MinText, size);
             t.fontSizeMax = size;
+            t.margin = new Vector4(0, -2 * size, 0, -2 * size);   // only the width limits the size, not the height
             return t;
         }
 
