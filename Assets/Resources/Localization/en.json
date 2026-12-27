@@ -558,7 +558,7 @@
     },
     {
       "key": "daily.today",
-      "value": "Today’s reward: {0} coins"
+      "value": "Today’s reward: <b>{0} coins</b>"
     },
     {
       "key": "daily.next_coins",
@@ -678,7 +678,7 @@
     },
     {
       "key": "shop.no_ads_info",
-      "value": "No ads between levels. “Start with +2 cards” is free."
+      "value": "No ads between levels. “Start with +2 cards” is free."
     },
     {
       "key": "shop.starter",

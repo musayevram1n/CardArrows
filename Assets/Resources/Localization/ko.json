@@ -542,7 +542,7 @@
     },
     {
       "key": "daily.today",
-      "value": "오늘의 보상: 코인 {0}"
+      "value": "오늘의 보상: <b>코인 {0}</b>"
     },
     {
       "key": "daily.next_coins",

@@ -57,6 +57,26 @@ namespace CardArrows.UI
             if (IsFirstStart) ShowGame(1); else ShowHome();
         }
 
+        // ---------- ads and purchases ----------
+
+        /// <summary>Shows a rewarded ad. Before the first one the player may get our explainer and then Apple's tracking question.</summary>
+        public void WatchAd(string placement, Action<bool> onDone)
+        {
+            if (!Consent.TrackingQuestionOpen) { Ads.Show(placement, onDone); return; }
+            TrackingPopup.Show(this, () => Consent.AskTracking(() => Ads.Show(placement, onDone)));
+        }
+
+        /// <summary>Pays in the store and hands the goods over; onBought runs only after a paid purchase.</summary>
+        public void Buy(string product, Action onBought)
+        {
+            Store.Buy(product, paid =>
+            {
+                if (!paid) return;
+                Purchases.Deliver(product, Progress, Boosters);
+                onBought();
+            });
+        }
+
         // ---------- navigation ----------
 
         public void ShowGame(int level) { Show(new GameScreen(this, level)); }

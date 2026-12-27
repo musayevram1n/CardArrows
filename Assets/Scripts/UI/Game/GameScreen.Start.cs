@@ -93,7 +93,7 @@ namespace CardArrows.UI
                 next();
             };
             OpenPopup(() => HeadStartPopup.Show(_app, Title, BonusCards.HeadStart, free,
-                () => { if (free) answer(true); else _app.Ads.Show("head_start", answer); }, () => answer(false)));
+                () => { if (free) answer(true); else _app.WatchAd("head_start", answer); }, () => answer(false)));
             return true;
         }
 

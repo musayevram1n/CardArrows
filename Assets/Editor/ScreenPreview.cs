@@ -65,6 +65,20 @@ namespace CardArrows.EditorTools
             Debug.Log("[CardArrows] Screen previews written to " + dir);
         }
 
+        /// <summary>Writes a line to the log for every text that is wider or higher than its place.</summary>
+        static void CheckTexts(Stage stage, string shot)
+        {
+            foreach (var t in stage.Canvas.GetComponentsInChildren<TMPro.TMP_Text>())
+            {
+                t.ForceMeshUpdate();
+                if (t.text.Length == 0 || t.canvasRenderer.cull) continue;
+                var box = t.rectTransform.rect;
+                Vector2 need = t.textBounds.size;
+                if (t.text.Contains("{") || need.x > box.width + 1 || t.textInfo.lineCount > 1 && need.y > box.height + 8)
+                    Debug.LogWarning("[CardArrows] TEXT " + shot + " " + t.transform.parent.name + "/" + t.name + " '" + t.text + "' needs " + need + " but has " + box.size);
+            }
+        }
+
         static void Render(string file, Device d, string lang, Shot shot)
         {
             var save = new MemorySaveService();
@@ -95,6 +109,7 @@ namespace CardArrows.EditorTools
                 shot.Before(app);
                 shot.Show(app);
                 Canvas.ForceUpdateCanvases();
+                CheckTexts(app.Stage, Path.GetFileNameWithoutExtension(file));
                 cam.Render();
 
                 RenderTexture.active = rt;

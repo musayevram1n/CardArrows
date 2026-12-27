@@ -24,6 +24,13 @@ namespace CardArrows.EditorTools
 
         static void None() { }
 
+        /// <summary>Solved days of December 2026, each on its own day.</summary>
+        static void SolveDays(App app, params int[] days)
+        {
+            foreach (int d in days) app.Daily.RecordSolved(new DateTime(2026, 12, d), new DateTime(2026, 12, d));
+            app.Progress.TrySpend(app.Progress.Coins - 1268);
+        }
+
         // ---------- the game screen ----------
 
         /// <summary>A level without its welcome popups; "then" changes the running game, "over" opens a popup.</summary>
@@ -159,6 +166,15 @@ namespace CardArrows.EditorTools
                 { "16c", Over(app => { app.Store.Buy(Products.NoAds, ok => { }); app.ShowSettings(); Press(app, "Restore"); }) },
                 { "16d", Over(app => { app.ShowSettings(); Press(app, "Restore"); }) },
                 { "16e", Over(app => { app.Store = new MockIapService(new MemorySaveService()) { Offline = true }; app.ShowSettings(); Press(app, "Restore"); }) },
+                { "12", Over(app => TrackingPopup.Show(app, None)) },
+                { "13", new Shot { Before = app => { SolveDays(app, 1, 2, 3, 5, 6, 8, 9, 10, 11, 14, 15, 16, 17, 18, 20, 21, 23, 24, 25); }, Show = app => app.ShowDaily() } },
+                { "13_solved", new Shot { Before = app => SolveDays(app, 24, 25, 26), Show = app => app.ShowDaily() } },
+                { "13_old", new Shot { Before = app => SolveDays(app, 25), Show = app => { app.ShowDaily(); Button(app.Stage.Screens, "Day 22/Choose").onClick.Invoke(); } } },
+                { "13_six", new Shot { Before = app => { app.Clock = () => new DateTime(2026, 8, 31); foreach (int d in new[] { 1, 2, 25, 28, 29, 30 }) app.Daily.RecordSolved(new DateTime(2026, 8, d), new DateTime(2026, 8, d)); }, Show = app => app.ShowDaily() } },
+                { "15", new Shot { Level = 16, Show = app => app.ShowShop() } },
+                { "15a", new Shot { Level = 16, Show = app => { app.ShowHome(); StarterPopup.Show(app, None); } } },
+                { "15b", new Shot { Level = 16, Before = app => app.Purchases.RemoveAds = true, Show = app => app.ShowShop() } },
+                { "15_early", new Shot { Level = 5, Coins = 240, Show = app => app.ShowShop() } },
                 { "14", new Shot { Level = 22, Coins = 2340, Show = app => app.ShowAlbum() } },
                 { "17", new Shot { Level = 21, Show = app => app.ShowCityCompleted(0) } },
             };
@@ -167,6 +183,8 @@ namespace CardArrows.EditorTools
             {
                 int city = i, level = Cities.FirstLevel(i);
                 all["city_loading_" + (i + 1)] = new Shot { Level = level, Show = app => app.Show(new LoadingScreen(app, null)) };
+                all["city_game_" + (i + 1)] = Game(level, 0, 1268, null);
+                all["city_pause_" + (i + 1)] = Game(level, 0, 1268, (app, g) => Press(g, "Home"));
                 all["city_home_" + (i + 1)] = new Shot { Level = level, Show = app => app.ShowHome() };
                 all["city_map_" + (i + 1)] = new Shot { Level = level, Show = app => app.ShowMap() };
                 all["city_album_" + (i + 1)] = new Shot { Level = level, Show = app => app.ShowAlbum() };

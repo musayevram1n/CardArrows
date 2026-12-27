@@ -514,7 +514,7 @@
     },
     {
       "key": "track.text",
-      "value": "Reklamlar oyunu ücretsiz tutar. İzin verirsen reklamlar sana daha uygun olur. Vermezsen de oyun aynı çalışır."
+      "value": "Reklamlar oyunu ücretsiz tutar. İzin verirsen reklamlar sana daha uygun olur. Vermezsen de oyun aynı çalışır."
     },
     {
       "key": "track.same",
@@ -542,7 +542,7 @@
     },
     {
       "key": "daily.today",
-      "value": "Bugünkü ödül: {0} para"
+      "value": "Bugünkü ödül: <b>{0} para</b>"
     },
     {
       "key": "daily.next_coins",
@@ -662,7 +662,7 @@
     },
     {
       "key": "shop.no_ads_info",
-      "value": "Bölümler arasında reklam yok. “+2 kart” ücretsiz."
+      "value": "Bölümler arasında reklam yok. “+2 kart” ücretsiz."
     },
     {
       "key": "shop.starter",

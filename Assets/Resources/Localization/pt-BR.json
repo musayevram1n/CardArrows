@@ -558,7 +558,7 @@
     },
     {
       "key": "daily.today",
-      "value": "Prêmio de hoje: {0} moedas"
+      "value": "Prêmio de hoje: <b>{0} moedas</b>"
     },
     {
       "key": "daily.next_coins",
@@ -678,7 +678,7 @@
     },
     {
       "key": "shop.no_ads_info",
-      "value": "Sem anúncios entre níveis. “+2 cartas” grátis."
+      "value": "Sem anúncios entre níveis. “+2 cartas” grátis."
     },
     {
       "key": "shop.starter",

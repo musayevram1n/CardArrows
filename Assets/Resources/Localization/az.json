@@ -514,7 +514,7 @@
     },
     {
       "key": "track.text",
-      "value": "Oyunu reklamlar pulsuz saxlayır. İcazə versən, reklamlar sənə daha uyğun olacaq. Verməsən də oyun eyni işləyəcək."
+      "value": "Oyunu reklamlar pulsuz saxlayır. İcazə versən, reklamlar sənə daha uyğun olacaq. Verməsən də oyun eyni işləyəcək."
     },
     {
       "key": "track.same",
@@ -542,7 +542,7 @@
     },
     {
       "key": "daily.today",
-      "value": "Bugünkü mükafat: {0} sikkə"
+      "value": "Bugünkü mükafat: <b>{0} sikkə</b>"
     },
     {
       "key": "daily.next_coins",
@@ -662,7 +662,7 @@
     },
     {
       "key": "shop.no_ads_info",
-      "value": "Səviyyələr arasında reklam olmur. “+2 kartla başla” pulsuzdur."
+      "value": "Səviyyələr arasında reklam olmur. “+2 kartla başla” pulsuzdur."
     },
     {
       "key": "shop.starter",

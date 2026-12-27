@@ -292,7 +292,7 @@ Rəqəmlər ilkindir, test zamanı tənzimlənəcək.
 4. Çətinlik bot rəqəmləri ilə qurulur, satış üçün yox.
 5. Bütün vasitələr oynayaraq qazanılır.
 6. Hədiyyələrin çoxu reklamsızdır.
-7. "Reklamları sil" alanlar əlavə dəyər alır (məsələn, 6.3 b pulsuzdur).
+7. "Reklamsız" alanlar əlavə dəyər alır (məsələn, 6.3 b pulsuzdur).
 
 ---
 
@@ -308,16 +308,23 @@ Rəqəmlər ilkindir, test zamanı tənzimlənəcək.
 ### 7.2 Pullu alışlar
 | Məhsul | Məzmun |
 |---|---|
-| **Reklamı sil** (birdəfəlik) | Interstitial reklamları silir. Mükafatlı reklamlar könüllü olaraq qalır. |
-| **Sikkə paketləri** | Kiçik, orta, böyük |
-| **Başlanğıc paketi** | Reklamı sil + sikkə + kömək vasitələri endirimlə. Bir dəfə, 15-ci səviyyədən sonra təklif olunur, 48 saat keçərlidir. |
+| **Reklamsız** (birdəfəlik) | Interstitial reklamları silir, "+2 kartla başla" pulsuz olur. Mükafatlı reklamlar könüllü olaraq qalır. |
+| **Sikkə paketləri** | 500, 1200 ("Populyar"), 3000 ("Ən sərfəli") |
+| **Başlanğıc paketi** | Reklamsız + 1000 sikkə + 3 İpucu + 3 Joker. Hər oyunçuya bir dəfə satılır. |
+
+- Başlanğıc paketi 15-ci səviyyədən sonra bir dəfə pəncərə kimi açılır, sonra Mağazada qalır. 15-ci səviyyəyə qədər Mağazada yoxdur. **Geri sayım yoxdur.**
+- Oyunçunun "Reklamsız"ı varsa, paket göstərilmir. Paket alınandan sonra yox olur, "Reklamsız" qutusunda "✓ Alınıb" yazılır.
+- Mağazada həmişə App Store-un öz qiymət yazısı görünür (oyunçunun ölkəsi və valyutası). Maketdəki qiymətlər nümunədir.
 
 Qiymətlər buraxılışdan əvvəl rəqiblərə baxılaraq təyin ediləcək (orientir: solitaire oyunlarında paketlər əsasən 1,99–9,99 $ arasındadır).
 
 ### 7.3 Texniki
 - Reklam: **Google AdMob** (Unity plugin). Sonra lazım olsa, mediasiya əlavə olunur.
 - Alışlar: **Unity IAP**. Apple Small Business Program-a mütləq qoşulmaq lazımdır (komissiya 15%).
-- Ayarlarda "Alışları bərpa et" düyməsi (Apple tələbidir).
+- Ayarlarda "Alışları bərpa et" düyməsi (Apple tələbidir). Üç cavab var: bərpa olundu, alış tapılmadı, bağlantı yoxdur. Yalnız "Reklamsız" qayıdır (Başlanğıc paketi ilə alınmış olsa da); sikkə və köməklər qayıtmır.
+- **Razılıq sırası (M6):** oyun hər açılanda Google UMP məlumatı yenilənir. İlk reklam lazım olanda (8-ci səviyyədən sonra, heç vaxt ilk açılışda yox): əvvəl Google-un forması (tələb olunan ölkələrdə), sonra bizim izah ekranımız, sonra Apple-ın sorğusu. Google formasında imtina olunubsa, son ikisi göstərilmir. Reklam yalnız `CanRequestAds()` doğru olanda istənilir.
+- GameAnalytics başlamazdan əvvəl `EnableAdvertisingIdTracking(false)` çağırılır. Razılıq tələb olunan yerdə yalnız razılıqdan sonra başlayır.
+- AdMob-da əsas dil ingiliscədir (Azərbaycan dili əsas dil kimi siyahıda yoxdur).
 
 ---
 
@@ -326,7 +333,8 @@ Qiymətlər buraxılışdan əvvəl rəqiblərə baxılaraq təyin ediləcək (o
 - Hamı üçün eyni paylama (8 paylama dövrəsi burada yoxdur).
 - Çətinlik: orta.
 - Mükafat: 50 sikkə. Ardıcıl günlər üçün seriya: 3-cü gün +25, 7-ci gün +100 və kömək vasitəsi.
-- Təqvim ekranı: həll olunmuş günlər işarələnir. Keçmiş 7 günü reklamla açıb həll etmək olar.
+- Təqvim ekranı: həll olunmuş günlər işarələnir. Keçmiş 7 günü reklamla açıb həll etmək olar: günə toxunanda o seçilir, aşağıdakı düymə yaşıl olur ("▶ Tapmaca · 22"). Açılmış gün yenidən oynananda ikinci reklam istənmir. Keçmiş gün 50 sikkə verir, seriyaya sayılmır.
+- Təqvimin altındakı sətir növbəti seriya mükafatını göstərir (3-cü gün: +25, 7-ci gün: +100 və bir İpucu). Hər 7 gündən sonra sayma yenidən başlayır.
 - Gündəlik tapmaca 7-ci səviyyədən sonra açılır.
 
 ---
@@ -375,16 +383,18 @@ Qiymətlər buraxılışdan əvvəl rəqiblərə baxılaraq təyin ediləcək (o
 **v1.0 (11 dil):** ingilis (əsas), alman, fransız, ispan, portuqal (Braziliya), italyan, rus, türk, yapon, koreya, Azərbaycan.
 
 - Oyundakı mətnlər bir lüğət faylında saxlanılır (açar → tərcümə).
-- Dil cihazın dilinə görə avtomatik seçilir, ayarlarda dəyişmək olar.
+- Dil cihazın dilinə görə avtomatik seçilir, ayarlarda dəyişmək olar. Ayarlarda yalnız cari dil görünür; toxunanda 11 dilin siyahısı açılır, hər dil öz adı ilə yazılır.
+- Şriftlər: Noto Sans və Noto Serif, yapon və koreya dilləri üçün onların JP və KR variantları (OFL lisenziyası).
 - App Store səhifəsi (təsvir, açar sözlər, ekran görüntülərindəki yazılar) hər dil üçün ayrıca hazırlanır.
 - Sonrakı yeniləmələr üçün namizədlər: indoneziya, rumın, polyak, holland, Çin.
 
 ---
 
 ## 13. Ayarlar, gizlilik, Apple tələbləri
-- **Ayarlar ekranı:** musiqi, səslər, vibrasiya, dil, alışları bərpa et, gizlilik siyasəti, istifadə şərtləri, versiya nömrəsi.
+- **Ayarlar ekranı:** musiqi, səslər, vibrasiya, dil, alışları bərpa et, gizlilik siyasəti, istifadə şərtləri, versiya nömrəsi. Bu, ayrıca ekran yox, pəncərədir. "Reklam seçimləri" sətri yalnız Google bunu tələb edən ölkələrdə görünür və Google-un formasını açır.
+- **Linklər:** gizlilik siyasəti və istifadə şərtlərinin ünvanı `Assets/Resources/Config/links.json` faylındadır, sonuna `?lang=<dil>` əlavə olunur. Ünvan boşdursa, link görünmür.
 - **Gizlilik siyasəti:** GitHub Pages-də (pulsuz), App Store Connect-də linki göstərilir.
-- **ATT (izləmə icazəsi):** ilk reklamdan əvvəl, təxminən 8-ci səviyyədən sonra. Əvvəlcə öz izah ekranımız göstərilir, sonra Apple-ın sistem sorğusu.
+- **ATT (izləmə icazəsi):** ilk reklamdan əvvəl, təxminən 8-ci səviyyədən sonra. Əvvəlcə öz izah ekranımız göstərilir, sonra Apple-ın sistem sorğusu. İzah ekranı deyir: seçim iPhone Ayarlarında dəyişir, reklamların sayı dəyişmir. "Məcburi reklam yoxdur" yazılmır, çünki 11-ci səviyyədən səviyyələr arası reklam var.
 - **Yaş reytinqi:** hədəf 4+. Reklam şəbəkəsinin tələbinə görə dəyişə bilər.
 - **App Privacy (Apple forması):** reklam identifikatoru, istifadə məlumatları, diaqnostika (AdMob və GameAnalytics səbəbindən).
 - Uşaqlara yönəlik deyil (Kids kateqoriyası seçilmir).
@@ -392,28 +402,32 @@ Qiymətlər buraxılışdan əvvəl rəqiblərə baxılaraq təyin ediləcək (o
 ---
 
 ## 14. Ekranlar
-1. **Yükləmə** (qısa, loqo)
-2. **Xəritə** (əsas ekran): səviyyə yolu, sikkə, gündəlik tapmaca düyməsi, ayarlar, mağaza
-3. **Oyun:** yuxarıda canlar, səviyyə nömrəsi, fasilə. Onların altında bir sətirlik mesaj. Aşağıda masa: lövhə və alt sıra (masa kartı, koloda, kömək vasitələri).
-   - Yuxarıda şəhərin mənzərəsi, aşağıda masa, aralarında 140 vahidlik yumşaq keçid.
-   - Bütün kartların nisbəti həmişə **5:7**-dir.
-   - **Alt sıra bütün səviyyələrdə eynidir** (yeri, ölçüsü, aralıqları): lövhənin ölçüsündən asılı deyil, yalnız ekrandan asılıdır. 5 yer bərabər aralıqla düzülür: İpucu, masa kartı, Joker, koloda (Çək), Geri al. Hər düymənin öz yeri var; hələ açılmayan düymənin yeri boş qalır.
-   - Masa kartı və koloda ən böyük lövhənin (6×7) kartı ölçüsündədir. Lövhə alt sıranın üstündə ona sığan ən böyük ölçüdədir, kiçik lövhələrin kartları daha böyük olur. Lövhə ilə alt sıra arasındakı boşluq ən azı kartlar arası boşluğun 1,5 qatıdır.
-   - **Görünüş (şəkillər):** yuxarıda solda ev ikonlu kvadrat düymə (Menyu), ortada qızılı ornamentli lövhə üstündə "Səviyyə N" (serif şrift, açıq qızılı), sağda dairəvi ox ikonlu düymə (Yenidən başla). Onların altında solda ürəklər (itirilmiş can boz), sağda sikkə ikonu və sayı, ortada seriya zolağı: qızılı haşiyəli zolaq, sağında növbəti mükafat (sikkə "+15" və ya Joker "+1").
-   - Alt sıranın arxasında tünd panel var. İpucu (lampa), Joker (təlxək papağı), Geri al (geri ox) qızılı çərçivəli kvadrat düymələrdir, yazısızdır. Düymənin altında kiçik tünd-qırmızı nişan: say (məsələn "3"), bitibsə sikkə ikonu və qiymət. Koloda kartının sağ-yuxarı küncündə dairəvi nişanda qalan kart sayı.
-   - Qələbə pəncərəsində və səviyyə seçimində ulduzlar şəkildir; qazanılmamış ulduz boz görünür.
-   - Kartlar və düymələr masanın qızılı çərçivəsinə dəymir. 6×7 lövhə + alt sıra çərçivənin içində mərkəzdədir. iPhone SE-də kart eni ən azı 44 pt-dir.
-   - Bütün düymələrin toxunma sahəsi ən azı 44×44 pt-dir. Elementlər ekran kənarından ən azı 8 pt aralıdır.
-   - Bütün ekranlar və pop-up-lar təhlükəsiz zonanın (safe area: kəsik, home indicator) içindədir.
-   - **Menyu / Yenidən başla** səviyyənin ortasında təsdiq soruşur: "Səviyyədən çıxırsan? İrəliləyiş itəcək." (Bəli / Xeyr). Hələ heç bir hərəkət edilməyibsə (kart götürülməyib, çəkilməyib, joker işlənməyib, can itməyib) soruşmadan çıxır.
-4. **Qələbə:** ulduzlar, sikkə, "ikiqat al" (reklam), "Növbəti"
-5. **Uduzma:** "Lövhədə N kart qaldı", "+3 kart ilə davam et" (reklam / sikkə), eyni ölçüdə "Xeyr"
-6. **Fasilə:** davam et, yenidən başla, ayarlar, xəritəyə qayıt
-7. **Mağaza:** sikkə paketləri, reklamı sil, başlanğıc paketi
-8. **Gündəlik tapmaca təqvimi**
-9. **Səyahət albomu**
-10. **Ayarlar**
-11. **Yeni kart növü və ya kömək vasitəsi açıldı** (pop-up)
+**Vizual standart:** `docs/art_bible.md`. **Yerləşmə və ölçülər:** `docs/mockups/` (32 maket) və `docs/mockups/layout/`. Şəkillərin siyahısı: `Art/Incoming/ASSETS_FINAL.md`. Maketlə bu sənəd fərqlənirsə, maket düzgündür.
+
+1. **Yükləmə:** cari şəhərin mənzərəsi, loqo, zolaq.
+2. **Ev:** cari səviyyə böyük kartda, şəhərdəki irəliləyiş, "Oyna"; Gündəlik, Xəritə, Albom düymələri. Aşağıda üç bölmə: Mağaza, Ev, Albom.
+3. **Şəhər xəritəsi:** səviyyələrin yolu. Aşağı sürüşdürəndə əvvəlki şəhərlər görünür, keçilmiş səviyyəni yenidən oynamaq olar.
+4. **Oyun:** yuxarıda Ev düyməsi, "Səviyyə N", Yenidən başla. Altında canlar, seriya zolağı və növbəti mükafat, sikkə. Aşağıda lövhə və alt sıra.
+   - Yuxarıda şəhərin mənzərəsi, aşağıda şəhərin masası, aralarında yumşaq keçid.
+   - Bütün kartların nisbəti həmişə **5:7**-dir, lövhə ona sığan ən böyük ölçüdədir. Kart eni ən azı 44 pt-dir.
+   - **Alt sıra bütün səviyyələrdə eynidir**, yalnız ekrandan asılıdır. 5 yer: İpucu, masa kartı, Joker, koloda (Çək), Geri al. Hələ açılmayan köməyin yerində solğun kilid görünür; toxunanda hansı səviyyədə açılacağı yazılır.
+   - Düymənin altında tünd-qırmızı nişan: say, bitibsə sikkə və qiymət. Kolodanın küncündə qalan kart sayı.
+   - Mesaj sətri canların altındadır. Adi səviyyədə boşdur, yalnız cavab lazım olanda görünür. Kiçik telefonda ikinci sıranın yerində çıxır.
+   - Təhlükəsiz zonası 700 pt-dən qısa olan telefonlarda (375×667) düymələr və alt sıra kiçilir ki, kartlar böyük qalsın.
+   - Ev düyməsi Fasiləni açır. **Xəritəyə qayıt / Yenidən başla** səviyyənin ortasında təsdiq soruşur. Hələ heç bir hərəkət edilməyibsə soruşmadan keçir.
+5. **Fasilə:** davam et, yenidən başla, ayarlar, xəritəyə qayıt
+6. **Qələbə:** ulduzlar, kolodada qalan kart və 3 ulduz üçün lazım olan say, sikkə, "ikiqat al" (reklam), "Növbəti"
+7. **Uduzma:** qalan kartlar, "+3 kart ilə davam et" (reklam / sikkə), eyni ölçüdə "Xeyr", "Səhvimi göstər" (bax: 6.3)
+8. **Çətin / Çox çətin lenti:** səviyyə başlayanda təxminən 2 saniyə görünür, toxunanda bağlanır
+9. **Yeni kömək və ya yeni kart növü** (pəncərə)
+10. **Gündəlik tapmaca təqvimi**
+11. **Səyahət albomu:** 3 sütun, sürüşür, kartların üstündə şəhər adları
+12. **Şəhər tamamlandı**
+13. **Mağaza** və **Başlanğıc paketi** pəncərəsi
+14. **Ayarlar** və dil siyahısı (pəncərə)
+15. **Reklam izahı** (Apple-ın sorğusundan əvvəl)
+
+Bütün düymələrin toxunma sahəsi ən azı 44×44 pt-dir. Yazılar və düymələr təhlükəsiz zonanın (safe area) içindədir; yalnız aşağıdakı bölmə zolağı home indicator zonasına girir.
 
 ---
 

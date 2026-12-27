@@ -42,6 +42,15 @@
 - Unity menyusu **CardArrows > Mock**: "Reklam seçimləri" sətrini və mağazanın əlçatmaz olduğu halı sınamaq üçün.
 - Testlər: EditMode 239/239, PlayMode 98/98 (hər ekran iPhone SE, 12 Pro, 15 Pro, Pro Max və iPad ölçüsündə, 4 dildə). 03–11 və 16 ekranları maketlə yan-yana müqayisə olunub.
 
+### 5–7-ci bölmə: mətnlər, yeni davranışlar, GDD (hazırdır)
+- **Gündəlik tapmaca:** təqvim, ardıcıl günlər, keçmiş 7 gün reklamla (günə toxunanda seçilir, düymə yaşıl olur), 6 sətirli aylar üçün daha sıx düzülüş.
+- **Mağaza:** Reklamsız, Başlanğıc paketi (15-ci səviyyədən), üç sikkə paketi. Qiymətlər `IIapService`-dən gəlir, indi nümunədir (`MockIapService`). Başlanğıc paketi 15-ci səviyyə udulandan sonra bir dəfə pəncərə kimi açılır.
+- **Reklam izahı (12):** hazırdır, amma oyunda özü açılmır, çünki Apple-ın əsl sorğusu M6-da gəlir. Görmək üçün: menyu **CardArrows > Mock > Tracking question before the next ad**, sonra hər hansı reklam düyməsi.
+- M6 üçün razılıq qaydaları (Google UMP → izah → Apple sorğusu) `IConsentService` faylında və GDD 7.3-də yazılıb.
+- Rəqəmlərdə minlik boşluğu maketdəki enliyə gətirildi (1 268).
+- Testlər: EditMode 239/239, PlayMode 104/104. 12, 13, 15, 15a, 15b maketlə yan-yana müqayisə olunub.
+- GDD yeniləndi: 2.7, 4.3, 6.2, 6.3, 7.2, 7.3, 8, 12, 13, 14.
+
 ## 26 dekabr axşam: UI şəkilləri oyunda
 - `Art/Incoming`-dəki `button_v1`, `plate_v1`, `tray_v1` və 8 ikon **CardArrows > Import art** ilə `Assets/Art/Resources`-a hazırlanır: `ui_button`, `ui_plate`, `ui_tray` (parıltı və artıq piksellər kəsilir, 9-slice kənarları importer qoyur), `icon_*` (192×192 şəffaf kvadrat). `icons_v1.png` (8 ikonun birgə vərəqi) istifadə olunmur, yalnız mənbə kimi saxlanılır.
 - Yeni `SliceScale`: 9-slice şəklin küncləri elementin hündürlüyünə görə miqyaslanır, kiçik düymədə də, böyük paneldə də qızılı çərçivə eyni nisbətdə görünür.

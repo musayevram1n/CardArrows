@@ -74,7 +74,7 @@ namespace CardArrows.UI
         /// <summary>The same coins once more for an ad (GDD 6.1).</summary>
         void OnDouble()
         {
-            _app.Ads.Show("double", watched =>
+            _app.WatchAd("double", watched =>
             {
                 if (!watched) return;
                 _app.Progress.AddCoins(_win.Coins);
@@ -86,11 +86,12 @@ namespace CardArrows.UI
             });
         }
 
-        /// <summary>After a win: the next level, or first the page of the city that was just finished.</summary>
-        void Next()
+        /// <summary>After a win: once the Starter pack, then the next level, or first the page of the city that was just finished.</summary>
+        void Next() { if (IsDaily) _app.ShowDaily(); else StarterPopup.ShowOnce(_app, GoOn); }
+
+        void GoOn()
         {
-            if (IsDaily) _app.ShowDaily();
-            else if (_cityCompleted) _app.ShowCityCompleted(City);
+            if (_cityCompleted) _app.ShowCityCompleted(City);
             else if (_levelNumber >= Cities.TotalLevels) _app.ShowMap();
             else _app.ShowGame(_levelNumber + 1);
         }
@@ -122,7 +123,7 @@ namespace CardArrows.UI
             string title = d.Gift > 0 && d.CardsLeft <= ContinueRules.AlmostCards ? "lose.almost" : d.Lives ? "lose.lives" : "lose.moves";
             var actions = new LosePopup.Actions
             {
-                Ad = () => _app.Ads.Show("continue", watched => { if (watched) Continue(); }),
+                Ad = () => _app.WatchAd("continue", watched => { if (watched) Continue(); }),
                 Pay = () => { if (_app.Progress.TrySpend(ContinueRules.Price(_continues))) Continue(); },
                 No = () => { _offerRefused = true; ShowLose(); },
                 Again = Again, Map = Leave, Mistake = ShowMistake

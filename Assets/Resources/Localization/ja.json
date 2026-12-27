@@ -542,7 +542,7 @@
     },
     {
       "key": "daily.today",
-      "value": "今日の報酬: {0}コイン"
+      "value": "今日の報酬: <b>{0}コイン</b>"
     },
     {
       "key": "daily.next_coins",

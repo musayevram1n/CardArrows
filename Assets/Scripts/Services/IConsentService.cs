@@ -13,6 +13,10 @@ namespace CardArrows.Services
         bool PrivacyOptionsRequired { get; }
         /// <summary>Ads may be requested only when this is true.</summary>
         bool CanRequestAds { get; }
+        /// <summary>Apple's tracking question was not asked yet and may be asked now: the first ad after level 8, and no refusal in Google's form.</summary>
+        bool TrackingQuestionOpen { get; }
+        /// <summary>Opens Apple's question; onDone runs after any answer.</summary>
+        void AskTracking(Action onDone);
         /// <summary>Opens Google's own form.</summary>
         void ShowPrivacyOptions(Action onDone);
     }

@@ -558,7 +558,7 @@
     },
     {
       "key": "daily.today",
-      "value": "Heutige Belohnung: {0} Münzen"
+      "value": "Heutige Belohnung: <b>{0} Münzen</b>"
     },
     {
       "key": "daily.next_coins",
@@ -678,7 +678,7 @@
     },
     {
       "key": "shop.no_ads_info",
-      "value": "Keine Werbung zwischen den Leveln. „+2 Karten“ gratis."
+      "value": "Keine Werbung zwischen den Leveln. „+2 Karten“ gratis."
     },
     {
       "key": "shop.starter",

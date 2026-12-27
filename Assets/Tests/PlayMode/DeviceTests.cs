@@ -89,15 +89,18 @@ namespace CardArrows.Tests
             var cam = Emulate(d);
             Localization.Load(lang);
             for (int l = 1; l <= 45; l++) App_.Progress.RecordWin(l, 2);
+            App_.Daily.RecordSolved(App_.Today, App_.Today);
             yield return null;
 
             var problems = new List<string>();
-            foreach (string screen in new[] { "game 1", "game 3", "game 20", "game 300", "settings", "home", "map", "album" })
+            foreach (string screen in new[] { "game 1", "game 3", "game 20", "game 300", "settings", "home", "map", "album", "shop", "daily" })
             {
                 if (screen.StartsWith("game")) yield return OpenLevel(int.Parse(screen.Substring(5)));
                 else if (screen == "home") App_.ShowHome();
                 else if (screen == "map") App_.ShowMap();
                 else if (screen == "album") App_.ShowAlbum();
+                else if (screen == "shop") App_.ShowShop();
+                else if (screen == "daily") App_.ShowDaily();
                 else App_.ShowSettings();
                 if (screen == "settings") yield return new WaitForSecondsRealtime(0.4f);   // it opens with a movement
                 yield return null;
@@ -113,11 +116,12 @@ namespace CardArrows.Tests
         {
             // Allowed area in pixels: inside the screen, and out of the notch / home indicator zones.
             float m = 4 * d.Scale - 0.5f, minY = d.Bottom - 0.5f, maxY = d.H - d.Top + 0.5f;
-            bool scrolls = screen == "map" || screen == "album";
+            bool scrolls = screen == "map" || screen == "album" || screen == "shop";
             var layer = screen == "settings" ? App_.Stage.Popups : App_.Stage.Screens;
             foreach (var t in layer.GetComponentsInChildren<TMP_Text>())
             {
                 if (t.GetComponentInParent<RectMask2D>() != null) continue;
+                if (t.text.Contains("{")) problems.Add(screen + ": a number is missing in '" + t.text + "'");
                 Rect r = PixelRect(t.rectTransform, cam);
                 float w = Mathf.Min(r.width, t.preferredWidth * r.width / Mathf.Max(1, t.rectTransform.rect.width));
                 if (r.center.x - w / 2 < m || r.center.x + w / 2 > d.W - m || r.center.y < minY || r.center.y > maxY) problems.Add(screen + ": '" + t.text + "' is outside " + r);

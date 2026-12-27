@@ -93,6 +93,16 @@ namespace CardArrows.Meta
             return r;
         }
 
+        /// <summary>The calendar can go back from this month: an earlier one (up to a year) has a solved day or a day to play.</summary>
+        public bool HasMonthBefore(DateTime month, DateTime today)
+        {
+            var last = new DateTime(month.Year, month.Month, 1).AddDays(-1);
+            if (CanPlay(last, today)) return true;
+            for (int i = 0; i < 12; i++, last = new DateTime(last.Year, last.Month, 1).AddDays(-1))
+                if (_progress.Save.GetInt(KeyOf(last), 0) != 0) return true;
+            return false;
+        }
+
         /// <summary>One number per day: 20261226.</summary>
         public static int Id(DateTime day) { return day.Year * 10000 + day.Month * 100 + day.Day; }
 

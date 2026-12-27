@@ -8,8 +8,8 @@ namespace CardArrows.Tests
         [Test]
         public void ThousandsAreSeparatedTheWayOfTheLanguage()
         {
-            Assert.AreEqual("1\u202f268", Numbers.Format(1268, "az"));
-            Assert.AreEqual("1\u202f268", Numbers.Format(1268, "ru"));
+            Assert.AreEqual("1\u00a0268", Numbers.Format(1268, "az"));
+            Assert.AreEqual("1\u00a0268", Numbers.Format(1268, "ru"));
             Assert.AreEqual("1,268", Numbers.Format(1268, "en"));
             Assert.AreEqual("1.268", Numbers.Format(1268, "de"));
             Assert.AreEqual("1268", Numbers.Format(1268, "es"));

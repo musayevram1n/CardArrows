@@ -2,10 +2,10 @@ using System.Text;
 
 namespace CardArrows.Meta
 {
-    /// <summary>Writes whole numbers the way a language does: 1,268 / 1.268 / 1 268 (with a thin space that never breaks a line).</summary>
+    /// <summary>Writes whole numbers the way a language does: 1,268 / 1.268 / 1 268 (with a space that never breaks a line).</summary>
     public static class Numbers
     {
-        const char ThinSpace = '\u202f';
+        const char Space = '\u00a0';
 
         public static string Format(int number, string language)
         {
@@ -14,7 +14,7 @@ namespace CardArrows.Meta
             int from = 4;   // the shortest number that gets a separator
             switch (language)
             {
-                case "az": case "ru": case "fr": separator = ThinSpace; break;
+                case "az": case "ru": case "fr": separator = Space; break;
                 case "de": case "it": case "tr": case "pt-BR": separator = '.'; break;
                 case "es": separator = '.'; from = 5; break;   // Spanish writes 1268, but 12.345
                 default: separator = ','; break;

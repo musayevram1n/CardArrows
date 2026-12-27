@@ -136,6 +136,17 @@ namespace CardArrows.UI
             return img.rectTransform;
         }
 
+        /// <summary>
+        /// Picture of something to buy, filling a square with its visible part. The files have 28 empty pixels on every side.
+        /// </summary>
+        public static Image Goods(Transform parent, string file, float x, float y, float side)
+        {
+            float width = file == "shop_chest" ? 428 : file == "shop_coins_l" ? 623 : file == "shop_coins_m" ? 528 : file == "shop_coins_s" ? 290 : 400;
+            var sprite = Art.Get("Shop/" + file);
+            float height = width * sprite.rect.height / sprite.rect.width, scale = side / (Mathf.Max(width, height) - 2 * 28);
+            return Kit.Pic(parent, "Picture", sprite, x + (side - width * scale) / 2, y + (side - height * scale) / 2, width * scale, height * scale);
+        }
+
         /// <summary>Navy box with a gold frame (Shop, Daily, City completed).</summary>
         public static RectTransform InfoBox(Transform parent, string name, float x, float y, float w, float h)
         {

@@ -26,6 +26,7 @@ namespace CardArrows.Tests
             Assert.AreEqual(coins + 2 * paid, App_.Progress.Coins);
             Assert.IsNull(FindIn(Popup(WinPopup.Name), "Double"), "only once");
             PressIn(WinPopup.Name, "Next");
+            if (Popup(StarterPopup.Name) != null) PressIn(StarterPopup.Name, "No");   // shown once after level 15
             Assert.AreEqual(16, Game.Level.Number);
         }
 
@@ -39,6 +40,7 @@ namespace CardArrows.Tests
             StringAssert.Contains(Localization.T("win.title"), AllText(Popup(WinPopup.Name)));
             Assert.GreaterOrEqual(App_.Progress.Coins - coins, Economy.CityCompleteBonus);
             PressIn(WinPopup.Name, "Next");
+            if (Popup(StarterPopup.Name) != null) PressIn(StarterPopup.Name, "No");   // shown once after level 15
             Assert.IsInstanceOf<CityCompletedScreen>(App_.Current);
         }
 

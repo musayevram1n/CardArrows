@@ -558,7 +558,7 @@
     },
     {
       "key": "daily.today",
-      "value": "Récompense du jour : {0} pièces"
+      "value": "Récompense du jour : <b>{0} pièces</b>"
     },
     {
       "key": "daily.next_coins",
@@ -678,7 +678,7 @@
     },
     {
       "key": "shop.no_ads_info",
-      "value": "Pas de pub entre les niveaux. « +2 cartes » gratuit."
+      "value": "Pas de pub entre les niveaux. « +2 cartes » gratuit."
     },
     {
       "key": "shop.starter",
