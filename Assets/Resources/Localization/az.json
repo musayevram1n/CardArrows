@@ -339,6 +339,18 @@
     {
       "key": "offer.start_gift",
       "value": "+{0} kartla başla"
+    },
+    {
+      "key": "tab.shop",
+      "value": "Mağaza"
+    },
+    {
+      "key": "tab.home",
+      "value": "Ev"
+    },
+    {
+      "key": "tab.album",
+      "value": "Albom"
     }
   ]
 }

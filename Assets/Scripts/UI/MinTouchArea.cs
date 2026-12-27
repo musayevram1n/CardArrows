@@ -14,6 +14,14 @@ namespace CardArrows.UI
         /// <summary>44 pt in canvas units on the iPhone SE, where a point is largest compared to the canvas.</summary>
         public const float MinUnits = 128f;
 
+        /// <summary>44 pt in the units of the Stage: a unit is never smaller than 0.92 pt.</summary>
+        public const float StageUnits = 48f;
+
+        float _min = MinUnits;
+
+        /// <summary>For buttons on the Stage, whose units are points.</summary>
+        public void UseStageUnits() { _min = StageUnits; Apply(); }
+
         void OnEnable() { Apply(); }
         void OnRectTransformDimensionsChange() { Apply(); }
 
@@ -22,7 +30,7 @@ namespace CardArrows.UI
             Image img;
             if (!TryGetComponent(out img)) return;
             var size = ((RectTransform)transform).rect.size;
-            float x = Mathf.Max(0f, (MinUnits - size.x) / 2f), y = Mathf.Max(0f, (MinUnits - size.y) / 2f);
+            float x = Mathf.Max(0f, (_min - size.x) / 2f), y = Mathf.Max(0f, (_min - size.y) / 2f);
             img.raycastPadding = new Vector4(-x, -y, -x, -y);   // negative = larger than the image
         }
     }

@@ -339,6 +339,18 @@
     {
       "key": "offer.start_gift",
       "value": "start with +{0} cards"
+    },
+    {
+      "key": "tab.shop",
+      "value": "Shop"
+    },
+    {
+      "key": "tab.home",
+      "value": "Home"
+    },
+    {
+      "key": "tab.album",
+      "value": "Album"
     }
   ]
 }

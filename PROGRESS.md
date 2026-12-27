@@ -10,6 +10,15 @@
 - Yeni `CardArrows.Editor.asmdef`: testlər redaktor alətlərini də yoxlaya bilsin deyə.
 - Testlər: EditMode 126/126, PlayMode 57/57 (layihənin müvəqqəti surətində, batchmode).
 
+### 2-ci bölmə: ortaq hissələr (hazırdır, şriftlər müvəqqətidir)
+- Yeni `Assets/Scripts/UI/Kit`: bütün ekranların yığıldığı hissələr. `Stage` və `ScreenFit` maketin ölçüsü ilə (390 pt en) işləyir, ona görə koddakı rəqəmlər maketdəki rəqəmlərdir. Yuxarı və aşağı hissələr telefonun təhlükəsiz sahəsinə yapışır, iPad-də oyun ortada 390-lıq sütundur.
+- Hissələr: ikonlu və yazılı düymələr, başlıq lövhəsi, lent, sikkə sayğacı, tab sətri, zolaq, pəncərə (uzunu sürüşür), açıqca, kart şəkli, rəqəm şəkilləri.
+- Mətn artıq TextMeshPro ilədir: sığmayan yazı 12 pt-ə qədər kiçilir, düymədə sətrə bölünmür. TMP-nin yalnız lazım olan faylları layihədədir.
+- `FontBaker` (**CardArrows > Bake fonts**): dil fayllarında işlənən hərfləri şrift faylına yazır.
+- **Şriftlər müvəqqətidir:** hələ bütün yazılar Noto Sans Regular ilədir (bu kompüterdə vardı). Qalın, serif, yapon və koreya şriftləri yüklənməlidir.
+- Köhnə ekranlar hələ köhnə görünüşlə işləyir, yeni hissələrə 3–6-cı bölmələrdə keçir.
+- Testlər: EditMode 141/141, PlayMode 57/57.
+
 ## 26 dekabr axşam: UI şəkilləri oyunda
 - `Art/Incoming`-dəki `button_v1`, `plate_v1`, `tray_v1` və 8 ikon **CardArrows > Import art** ilə `Assets/Art/Resources`-a hazırlanır: `ui_button`, `ui_plate`, `ui_tray` (parıltı və artıq piksellər kəsilir, 9-slice kənarları importer qoyur), `icon_*` (192×192 şəffaf kvadrat). `icons_v1.png` (8 ikonun birgə vərəqi) istifadə olunmur, yalnız mənbə kimi saxlanılır.
 - Yeni `SliceScale`: 9-slice şəklin küncləri elementin hündürlüyünə görə miqyaslanır, kiçik düymədə də, böyük paneldə də qızılı çərçivə eyni nisbətdə görünür.
