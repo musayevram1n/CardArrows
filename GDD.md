@@ -48,11 +48,11 @@ Məqsəd: masadakı bütün kartları götürmək.
 Oyunçu lövhədəki karta toxunur:
 - **Yol açıq + rəqəm uyğun:** kart uçub masa kartının üstünə düşür və yeni masa kartı olur.
 - **Yol bağlı:** kart titrəyir, yolu kəsən kart qırmızı yanır, **1 can itirilir**.
-- **Yol açıq, rəqəm uyğun deyil:** kart titrəyir, can itirilmir, qısa mesaj göstərilir.
+- **Yol açıq, rəqəm uyğun deyil:** kart titrəyir, qısa mesaj göstərilir, **1 can itirilir**.
 
 ### 2.4 Canlar
-- Hər səviyyədə **3 can** var. Can yalnız yolu bağlı karta toxunanda itirilir.
-- **1–3-cü səviyyələrdə (öyrətmə) can itirilmir:** kart yenə titrəyir, yolu kəsən kart qırmızı yanır, izah göstərilir, amma can itmir.
+- Hər səviyyədə **3 can** var. Götürülə bilməyən karta hər toxunuş 1 can aparır: yolu bağlı olsa da, yolu açıq olub rəqəmi uyğun gəlməsə də.
+- **1–3-cü səviyyələrdə (öyrətmə) can itirilmir:** kart yenə titrəyir, yolu kəsən kart qırmızı yanır, izah göstərilir, amma can itmir (hər iki növ səhvdə).
 - **1–3-cü səviyyələrdə heç bir hərəkət səviyyəni udulmaz etmir.**
 - **Ümumi enerji sistemi YOXDUR** ("30 dəqiqə gözlə" tipli). Oyunçu istədiyi qədər oynaya bilər.
 
@@ -192,7 +192,7 @@ Hər yeni növ ilk dəfə çıxanda qısa izahlı ekran göstərilir.
 
 - Yerləri paylamadan hesablanır və həmişə eynidir. Yalnız başlanğıcda yolu bağlı olan kart üzü aşağı ola bilər. Bir kart həm üzü aşağı, həm buzlu olmur.
 - Üzü aşağı kartın oxu görünür, rəqəmi və işarəsi yox. Yolu açılan kimi çevrilir.
-- Buzu qırmaq hərəkət sayılmır: can getmir, seriya pozulmur, "Geri al" onu geri qaytarmır.
+- Buzu qırmaq hərəkət sayılmır: can getmir (rəqəm uyğun olmasa da), seriya pozulmur, "Geri al" onu geri qaytarmır. Buz qırılandan sonra rəqəmi uyğun gəlməyən karta toxunuş 1 can aparır.
 - Gündəlik tapmacada xüsusi kart yoxdur.
 
 ### 4.4 Səviyyə tapşırıqları (gələcək, M3)

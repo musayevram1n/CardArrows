@@ -130,17 +130,23 @@ namespace CardArrows.UI
                     _app.Play(Anim.Pop(view.Rect));
                     break;
                 case MoveResult.Blocked:
-                    _app.Play(Anim.Wiggle(view.Rect));
-                    if (_state.Lives < _top.Lives.Length) _app.Play(Anim.Pop(_top.Lives[_state.Lives].transform, 0.4f, 0.35f));
+                    ShowWrongTap(view);
                     ShowBlocked(_board[_state.LastBlockerX, _state.LastBlockerY]);
                     break;
                 case MoveResult.WrongRank:
-                    _message.Say(Localization.T("msg.wrong_rank", Theme.Ranks[card.Rank], Theme.Ranks[oldTop.Rank]), MistakeMessageSeconds);
-                    _app.Play(Anim.Wiggle(view.Rect));
+                    ShowWrongTap(view);
+                    _message.Say(Localization.T(_state.ForgiveMistakes ? "msg.wrong_rank_tutorial" : "msg.wrong_rank", Theme.Ranks[card.Rank], Theme.Ranks[oldTop.Rank]), MistakeMessageSeconds);
                     break;
             }
             AfterMove();
             if (_activeHint.HasValue) ShowHint(_activeHint.Value);   // ice: the same card needs one more tap
+        }
+
+        /// <summary>The wrong card shakes, and the heart that was lost pops.</summary>
+        void ShowWrongTap(BoardCard view)
+        {
+            _app.Play(Anim.Wiggle(view.Rect));
+            if (_state.Lives < _top.Lives.Length) _app.Play(Anim.Pop(_top.Lives[_state.Lives].transform, 0.4f, 0.35f));
         }
 
         /// <summary>The card in the way gets a red frame as long as the message is shown.</summary>
@@ -148,7 +154,7 @@ namespace CardArrows.UI
         {
             _board.ShowBlocker(blocker);
             var board = _board;
-            _message.Say(Localization.T(_state.ForgiveBlocked ? "msg.blocked_tutorial" : "msg.blocked"), MistakeMessageSeconds, () => board.ShowBlocker(null));
+            _message.Say(Localization.T(_state.ForgiveMistakes ? "msg.blocked_tutorial" : "msg.blocked"), MistakeMessageSeconds, () => board.ShowBlocker(null));
         }
 
         void Fly(BoardCard view)

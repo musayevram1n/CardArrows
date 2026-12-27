@@ -190,6 +190,10 @@
     },
     {
       "key": "msg.wrong_rank",
+      "value": "{0}, {1} ile ardışık değil. Bir can kaybettin."
+    },
+    {
+      "key": "msg.wrong_rank_tutorial",
       "value": "{0}, {1} ile ardışık değil."
     },
     {

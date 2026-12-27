@@ -190,6 +190,10 @@
     },
     {
       "key": "msg.wrong_rank",
+      "value": "{0}은(는) {1}과(와) 이어지지 않아요. 목숨 -1"
+    },
+    {
+      "key": "msg.wrong_rank_tutorial",
       "value": "{0}은(는) {1}과(와) 이어지지 않아요."
     },
     {

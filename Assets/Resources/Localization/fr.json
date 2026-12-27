@@ -190,6 +190,10 @@
     },
     {
       "key": "msg.wrong_rank",
+      "value": "{0} n’est pas voisin de {1}. Une vie perdue."
+    },
+    {
+      "key": "msg.wrong_rank_tutorial",
       "value": "{0} n’est pas voisin de {1}."
     },
     {

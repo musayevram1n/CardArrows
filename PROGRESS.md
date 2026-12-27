@@ -72,8 +72,9 @@ Hər şəklin və yazının yeri maketin ölçü faylı ilə rəqəmlə, 32 ekra
 - **"+2 kart" pəncərəsi:** arxada masa yox, maketdəki kimi yalnız şəhər görünür (`Stage.WithoutTable`).
 - **Konfeti fişəng kimidir** (`Fireworks`): Qələbə pəncərəsi və "Şəhər tamamlandı" açılanda partlayır, parçalar süzülüb sönür, sonra tək-tək yeniləri partlayır. Heç nə yerində donub qalmır. Maketdəki kimi sabit parçalar (`Confetti`) yalnız yoxlama şəkillərindədir.
 - **Gizlilik və istifadə şərtləri** sətri Ayarlarda həmişə görünür.
-- Testlər: EditMode 251/251, PlayMode 108/108.
+- Testlər: EditMode 253/253, PlayMode 110/110.
 - **Əl işarəsi** indiki kimi qalır: özü yalnız 1-ci və 3-cü səviyyədə çıxır, 2, 4 və 5-ci səviyyədə kartlar yalnız işıqlanır.
+- **Hər səhv kart 1 can aparır:** yolu bağlı kart da, yolu açıq olub rəqəmi uyğun gəlməyən kart da (əvvəl ikincisi pulsuz idi). 1–3-cü səviyyələrdə can yenə getmir.
 
 ### Nə qalıb
 - Real iPhone-da yoxlama: GitHub → Actions → "iOS test build". Açılış ekranı, ikon, vibrasiya və sürət yalnız telefonda görünür.
@@ -92,7 +93,7 @@ Hər şəklin və yazının yeri maketin ölçü faylı ilə rəqəmlə, 32 ekra
 - Ekran şəkilləri `Logs/ScreenPreview`: `se_*`, `12pro_*`, `15pro_*`, `15promax_*` və `layout_*`.
 
 ## 26 dekabr: sahibin qərarları
-- **Canlar:** hər səviyyədə 3 can, hər səhv (yolu bağlı karta toxunmaq) 1 can aparır. Canlar bitəndə təklif artıq **+3 can** verir (əvvəl +1 idi), canlar yenidən dolur. Səbəb: +1 can çox kiçik kömək idi, sahib dolu canla davam istədi.
+- **Canlar:** hər səviyyədə 3 can, hər səhv (yolu bağlı karta toxunmaq; 27 dekabrdan rəqəmi uyğun gəlməyən kart da) 1 can aparır. Canlar bitəndə təklif artıq **+3 can** verir (əvvəl +1 idi), canlar yenidən dolur. Səbəb: +1 can çox kiçik kömək idi, sahib dolu canla davam istədi.
 - **Sarı işıqlandırma** yalnız 1–3-cü səviyyələrdə (əvvəl 1–10). Səbəb: 4–10-da oyunçunu darıxdırırdı, oyunun özünü öyrənməli olduğu yeri göstərirdi.
 - **Kolodanın ölçüsü dəyişmədi.** Səbəb: planlı həll onsuz da 4–8 çəkiş işlədir, ehtiyat cəmi 1–2 kartdır; 3 ulduz üçün 3–4 kart qalmalıdır.
 - **Aşağı sıra sabitdir:** İpucu, masa kartı, Joker, Çək, Geri al bütün səviyyələrdə eyni yerdə və eyni ölçüdədir. Ölçü 6×7 lövhənin kartıdır (iPhone SE-də ≥44 pt). Kiçik lövhələrin kartları indi aşağı sıradakılardan böyükdür; uçan kart yolda ölçüsünü masa kartına uyğunlaşdırır.

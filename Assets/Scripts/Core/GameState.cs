@@ -6,7 +6,7 @@ namespace CardArrows.Core
     {
         Taken,          // card flew to the foundation
         Blocked,        // arrow path blocked: a life is lost
-        WrongRank,      // path clear but rank does not match: no life lost
+        WrongRank,      // path clear but rank does not match: a life is lost too
         IceBroken,      // first tap on an ice card with a clear path: the card stays, the ice is gone
         EmptyCell,      // nothing there
         GameOver        // game already finished
@@ -149,8 +149,8 @@ namespace CardArrows.Core
             return g;
         }
 
-        /// <summary>Tutorial levels: a blocked tap is shown as a mistake but costs no life (so no star is lost).</summary>
-        public bool ForgiveBlocked { get; set; }
+        /// <summary>Tutorial levels: a wrong tap is shown as a mistake but costs no life.</summary>
+        public bool ForgiveMistakes { get; set; }
 
         /// <param name="profile">Hidden luck of this deal (GDD 2.9); null = the stock is drawn exactly as dealt.</param>
         public GameState(Board board, FaceCard top, IEnumerable<FaceCard> stock, int lives = StartLives, LuckProfile profile = null, uint luckSeed = 0)
@@ -178,7 +178,7 @@ namespace CardArrows.Core
             _deck = o._deck;
             DrawOnlyWhenStuck = o.DrawOnlyWhenStuck;
             BonusCards = o.BonusCards;
-            ForgiveBlocked = o.ForgiveBlocked;
+            ForgiveMistakes = o.ForgiveMistakes;
             HasProgress = o.HasProgress;
             Closed = o.Closed;
             Ice = o.Ice;
@@ -243,13 +243,12 @@ namespace CardArrows.Core
             int bx, by;
             if (Board.FindBlocker(x, y, c.Arrow, out bx, out by))
             {
-                if (!ForgiveBlocked) { Lives--; HasProgress = true; }
                 LastBlockerX = bx; LastBlockerY = by;
-                UpdateStatus();
+                LoseLife();
                 return MoveResult.Blocked;
             }
             if (IsIce(x, y)) { Ice &= ~Bit(x, y); HasProgress = true; return MoveResult.IceBroken; }
-            if (!Top.Accepts(c.Rank)) return MoveResult.WrongRank;
+            if (!Top.Accepts(c.Rank)) { LoseLife(); return MoveResult.WrongRank; }
 
             Push(MoveKind.Take, x, y);
             HasProgress = true;
@@ -258,6 +257,15 @@ namespace CardArrows.Core
             OpenClearCards();
             UpdateStatus();
             return MoveResult.Taken;
+        }
+
+        /// <summary>Every wrong tap costs one life (GDD 2.4).</summary>
+        void LoseLife()
+        {
+            if (ForgiveMistakes) return;
+            Lives--;
+            HasProgress = true;
+            UpdateStatus();
         }
 
         /// <summary>Flips the next stock card onto the foundation. False if stock is empty or game is over.</summary>

@@ -75,7 +75,7 @@ namespace CardArrows.Generation
             var luck = IsTutorial ? LuckProfile.Tutorial : LuckProfile.For(Seed, Tag);
             return new GameState(Board, Top, Stock, GameState.StartLives, luck, Seed)
             {
-                ForgiveBlocked = IsTutorial,
+                ForgiveMistakes = IsTutorial,
                 DrawOnlyWhenStuck = IsTutorial
             };
         }

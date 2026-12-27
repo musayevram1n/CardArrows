@@ -190,6 +190,10 @@
     },
     {
       "key": "msg.wrong_rank",
+      "value": "{0} não é vizinho de {1}. Você perdeu uma vida."
+    },
+    {
+      "key": "msg.wrong_rank_tutorial",
       "value": "{0} não é vizinho de {1}."
     },
     {

@@ -84,6 +84,7 @@ namespace CardArrows.Tests
             Assert.AreEqual(2, g.Lives);
             Assert.AreEqual(MoveResult.IceBroken, g.TryTake(1, 0));
             Assert.IsFalse(g.CanUndo, "breaking ice is no move");
+            Assert.AreEqual(2, g.Lives, "breaking ice costs no life");
             Assert.AreEqual(MoveResult.Taken, g.TryTake(1, 0));
         }
     }

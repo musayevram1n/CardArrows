@@ -43,13 +43,13 @@ namespace CardArrows.Tests
         }
 
         [Test]
-        public void WrongRankIsNoProgress()
+        public void WrongRankCostsALifeSoItIsProgress()
         {
             var b = new Board(2, 2);
             b.Set(0, 0, new Card(9, 0, Direction.Up));
             var g = new GameState(b, new FaceCard(2, 1), new[] { new FaceCard(8, 1) });
             Assert.AreEqual(MoveResult.WrongRank, g.TryTake(0, 0));
-            Assert.IsFalse(g.HasProgress);
+            Assert.IsTrue(g.HasProgress);
         }
     }
 }

@@ -190,6 +190,10 @@
     },
     {
       "key": "msg.wrong_rank",
+      "value": "{0} kartı {1} ilə ardıcıl deyil. Bir can itirdin."
+    },
+    {
+      "key": "msg.wrong_rank_tutorial",
       "value": "{0} kartı {1} ilə ardıcıl deyil."
     },
     {

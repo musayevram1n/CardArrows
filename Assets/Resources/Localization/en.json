@@ -190,6 +190,10 @@
     },
     {
       "key": "msg.wrong_rank",
+      "value": "{0} is not next to {1}. You lost a life."
+    },
+    {
+      "key": "msg.wrong_rank_tutorial",
       "value": "{0} is not next to {1}."
     },
     {

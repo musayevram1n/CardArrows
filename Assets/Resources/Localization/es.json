@@ -190,6 +190,10 @@
     },
     {
       "key": "msg.wrong_rank",
+      "value": "{0} no va junto a {1}. Pierdes una vida."
+    },
+    {
+      "key": "msg.wrong_rank_tutorial",
       "value": "{0} no va junto a {1}."
     },
     {
